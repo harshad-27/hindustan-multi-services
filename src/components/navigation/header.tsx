@@ -32,8 +32,11 @@ export function Header() {
   }, []);
 
   useEffect(() => {
-    setIsOpen(false);
-    setProductsOpen(false);
+    const timer = setTimeout(() => {
+      setIsOpen(false);
+      setProductsOpen(false);
+    }, 0);
+    return () => clearTimeout(timer);
   }, [pathname]);
 
   return (

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { Phone, MapPin } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import { PRODUCTS } from "@/constants/products";
 

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { z } from "zod";
-import { generateBookingRef } from "@/lib/utils";
+import { createBooking } from "@/features/bookings/repository";
 
 const bookingSchema = z.object({
   customerName: z.string().min(2),
@@ -28,16 +28,45 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     const data = bookingSchema.parse(body);
 
-    const bookingRef = generateBookingRef();
+    const booking = await createBooking({
+      customerName: data.customerName,
+      customerPhone: data.customerPhone,
+      customerEmail: data.customerEmail || undefined,
+      customerType: data.customerType,
+      address: {
+        fullAddress: data.fullAddress,
+        building: data.building,
+        flat: data.flat,
+        landmark: data.landmark ?? "",
+        area: data.area,
+        city: data.city,
+        pinCode: data.pinCode,
+        mapsLink: null,
+      },
+      products: data.products,
+      approximateArea: data.approximateArea,
+      installationTimeline: data.installationTimeline,
+      notes: data.notes,
+      visitDate: data.visitDate,
+      visitSlot: data.visitSlot,
+      paymentMethod: data.paymentMethod,
+    });
 
-    // TODO Phase 4: persist to Supabase, create Razorpay order for online payment
-    // For now return the booking reference
-    return NextResponse.json({ bookingRef, status: "pending" }, { status: 201 });
+    return NextResponse.json(
+      { bookingRef: booking.booking_ref, status: "pending" },
+      { status: 201 }
+    );
   } catch (error) {
     if (error instanceof z.ZodError) {
       return NextResponse.json(
         { error: "Invalid booking data", details: error.issues },
         { status: 400 }
+      );
+    }
+    if (error instanceof Error && error.message === "SLOT_FULL") {
+      return NextResponse.json(
+        { error: "Selected slot is no longer available. Please choose another." },
+        { status: 409 }
       );
     }
     console.error("[bookings/POST]", error);
