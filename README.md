@@ -1,36 +1,105 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Hindustan Multi Services — Website
+
+Production-grade website for **Hindustan Multi Services**, a home safety and space-saving solutions company based in Pune, Maharashtra.
+
+**Live:** [hindustanmultiservices.com](https://hindustanmultiservices.com)
+
+---
+
+## Tech Stack
+
+- **Framework:** Next.js 16 App Router
+- **Language:** TypeScript (strict)
+- **Styling:** Tailwind CSS v4
+- **UI:** shadcn/ui + Lucide React
+- **Database:** Supabase PostgreSQL
+- **Auth:** Supabase Auth
+- **Payments:** Razorpay
+- **Email:** Resend
+- **Hosting:** Vercel
+
+---
 
 ## Getting Started
 
-First, run the development server:
-
 ```bash
+# Install dependencies
+npm install
+
+# Copy environment variables
+cp .env.example .env.local
+# Fill in your values in .env.local
+
+# Run development server
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+---
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Environment Variables
 
-## Learn More
+See `.env.example` for all required variables. Never commit `.env.local`.
 
-To learn more about Next.js, take a look at the following resources:
+---
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Project Structure
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+```
+src/
+  app/
+    (website)/     # Public website pages
+    (admin)/       # Admin dashboard (Phase 7)
+    api/           # API route handlers
+  components/
+    navigation/    # Header, mobile nav
+    layout/        # Footer
+    booking/       # Multi-step booking form
+    ui/            # Shared UI primitives
+  config/          # Site configuration
+  constants/       # Products, categories, enums
+  features/        # Feature modules (Phase 4+)
+  lib/             # Supabase, Razorpay, utils
+  types/           # Shared TypeScript types
+  styles/          # Global CSS + design tokens
+supabase/
+  migrations/      # Database migrations (Phase 4)
+```
 
-## Deploy on Vercel
+---
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Development Phases
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+| Phase | Status | Description |
+|-------|--------|-------------|
+| 0 | ✅ | Discovery & planning |
+| 1 | ✅ | Foundation — Next.js, TypeScript, Tailwind, config |
+| 2 | ✅ | Design system — tokens, Header, Footer, Button |
+| 3 | ✅ | Public website — all pages, booking form |
+| 4 | 🔜 | Backend — Supabase, leads API, admin auth |
+| 5 | 🔜 | Booking platform — slots, availability, persistence |
+| 6 | 🔜 | Payments — Razorpay, webhooks, cash collection |
+| 7 | 🔜 | Analytics — GA4, GTM, consent, admin dashboard |
+| 8 | 🔜 | SEO & performance — schema, Core Web Vitals |
+| 9 | 🔜 | QA & UAT |
+| 10 | 🔜 | Production launch |
+
+---
+
+## Commands
+
+```bash
+npm run dev       # Development server
+npm run build     # Production build
+npm run start     # Start production server
+npm run lint      # ESLint
+```
+
+---
+
+## Business
+
+- **Phone/WhatsApp:** +91 84466 88226
+- **Service Areas:** Pune, PCMC, Lonavala
+- **Established:** 2016
