@@ -1,5 +1,4 @@
 import { supabaseAdmin } from "@/lib/supabase/admin";
-import type { Lead } from "@/types";
 
 export interface CreateLeadInput {
   name: string;

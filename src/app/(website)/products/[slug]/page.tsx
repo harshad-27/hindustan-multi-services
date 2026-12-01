@@ -5,6 +5,7 @@ import { ArrowRight, CheckCircle2, Shield, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { PRODUCTS, PRODUCT_CATEGORIES } from "@/constants/products";
 import { siteConfig } from "@/config/site";
+import { ProductSchema, BreadcrumbSchema } from "@/components/seo/structured-data";
 
 // Static product content — extend with Supabase data in Phase 4
 const PRODUCT_DETAILS: Record<
@@ -139,6 +140,18 @@ export default async function ProductDetailPage({
 
   return (
     <>
+      <ProductSchema
+        name={product.name}
+        description={details.description}
+        url={`${siteConfig.url}/products/${slug}`}
+      />
+      <BreadcrumbSchema
+        items={[
+          { name: "Home", url: siteConfig.url },
+          { name: "Products", url: `${siteConfig.url}/products` },
+          { name: product.name, url: `${siteConfig.url}/products/${slug}` },
+        ]}
+      />
       {/* Breadcrumb + Header */}
       <section className="bg-forest py-14">
         <div className="container-site">
