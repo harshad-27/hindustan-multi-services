@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter, Manrope } from "next/font/google";
 import "@/styles/globals.css";
 import { siteConfig } from "@/config/site";
+import { LocalBusinessSchema } from "@/components/seo/structured-data";
 
 const inter = Inter({
   subsets: ["latin"],
@@ -63,6 +64,9 @@ export default function RootLayout({
 }) {
   return (
     <html lang="en" className={`${inter.variable} ${manrope.variable}`}>
+      <head>
+        <LocalBusinessSchema />
+      </head>
       <body>{children}</body>
     </html>
   );

@@ -6,24 +6,28 @@
   --font-body: var(--font-inter), sans-serif;
   --font-sans: var(--font-inter), sans-serif;
 
-  /* Brand Colors */
-  --color-forest: #123D32;
-  --color-forest-deep: #0B2C24;
-  --color-ivory: #F7F5EF;
-  --color-ivory-sand: #E9E0D2;
-  --color-brass: #B98A4B;
-  --color-charcoal: #202724;
-  --color-muted: #6D7772;
+  /* Brand Colors — using oklch for opacity modifier support */
+  --color-forest: oklch(25.8% 0.063 163);
+  --color-forest-deep: oklch(19.5% 0.055 163);
+  --color-ivory: oklch(97.2% 0.008 80);
+  --color-ivory-sand: oklch(90.5% 0.018 75);
+  --color-brass: oklch(62.5% 0.085 65);
+  --color-charcoal: oklch(18.5% 0.012 155);
+  --color-muted: oklch(51.2% 0.012 155);
 
   /* Semantic */
-  --color-background: #F7F5EF;
-  --color-foreground: #202724;
-  --color-border: #E2DDD5;
-  --color-input: #E2DDD5;
-  --color-ring: #123D32;
+  --color-border: oklch(88.5% 0.012 75);
+  --color-input: oklch(88.5% 0.012 75);
+  --color-ring: oklch(25.8% 0.063 163);
+  --color-background: oklch(97.2% 0.008 80);
+  --color-foreground: oklch(18.5% 0.012 155);
+
+  /* Spacing */
+  --spacing-13: 3.25rem;
 
   /* Max width */
   --width-site: 1200px;
+  --max-width-site: 1200px;
 
   /* Border radius */
   --radius: 0.5rem;
@@ -109,23 +113,4 @@
   .font-body {
     font-family: var(--font-body);
   }
-
-  .bg-forest { background-color: var(--color-forest); }
-  .bg-forest-deep { background-color: var(--color-forest-deep); }
-  .bg-ivory { background-color: var(--color-ivory); }
-  .bg-ivory-sand { background-color: var(--color-ivory-sand); }
-  .bg-brass { background-color: var(--color-brass); }
-  .bg-charcoal { background-color: var(--color-charcoal); }
-
-  .text-forest { color: var(--color-forest); }
-  .text-forest-deep { color: var(--color-forest-deep); }
-  .text-ivory { color: var(--color-ivory); }
-  .text-brass { color: var(--color-brass); }
-  .text-charcoal { color: var(--color-charcoal); }
-  .text-muted { color: var(--color-muted); }
-
-  .border-border { border-color: var(--color-border); }
-  .border-forest { border-color: var(--color-forest); }
-
-  .ring-forest { --tw-ring-color: var(--color-forest); }
 }
