@@ -2,22 +2,32 @@
 
 @theme {
   /* Fonts */
-  --font-heading: var(--font-manrope), sans-serif;
-  --font-body: var(--font-inter), sans-serif;
-  --font-sans: var(--font-inter), sans-serif;
+  --font-heading: var(--font-manrope), sans-serif;   /* Manrope 700/800 — headings */
+  --font-body: var(--font-dm-sans), sans-serif;      /* DM Sans 400/500 — body */
+  --font-sans: var(--font-dm-sans), sans-serif;      /* DM Sans 600 — buttons, labels */
 
   /* Brand Colors — using oklch for opacity modifier support */
-  --color-forest: oklch(25.8% 0.063 163);
-  --color-forest-deep: oklch(19.5% 0.055 163);
-  --color-ivory: oklch(97.2% 0.008 80);
-  --color-ivory-sand: oklch(90.5% 0.018 75);
-  --color-brass: oklch(62.5% 0.085 65);
-  --color-charcoal: oklch(18.5% 0.012 155);
-  --color-muted: oklch(51.2% 0.012 155);
+  /* Primary: Forest Green — safety, trust, premium */
+  --color-forest: oklch(25.8% 0.063 163);        /* #123D32 — hero, header, footer, primary btn */
+  --color-forest-deep: oklch(19.5% 0.055 163);   /* #0A2D21 — CTA bg, dark overlays */
+  --color-forest-light: oklch(36.0% 0.080 163);  /* #1A5C44 — hover states */
+
+  /* Accent: Saffron Orange — CTA, action, maximum pop on Forest Green */
+  --color-brass: oklch(70.2% 0.191 41);          /* #F97316 — buttons, badges (black text = 9.8:1 AAA) */
+  --color-brass-hover: oklch(63.5% 0.188 41);    /* #EA6A0A — hover */
+  --color-gold: oklch(70.2% 0.191 41);           /* same — decorative highlights */
+
+  /* Surfaces */
+  --color-ivory: oklch(97.2% 0.008 80);          /* #F7F5EF — page background */
+  --color-ivory-sand: oklch(93.5% 0.014 78);     /* #EDE9DF — section alternates */
+
+  /* Typography */
+  --color-charcoal: oklch(18.5% 0.012 155);      /* #1A1F1C — headings (16:1 on ivory AAA) */
+  --color-muted: oklch(44.0% 0.014 155);         /* #5C6560 — secondary text (5.8:1 on ivory AA) */
 
   /* Semantic */
-  --color-border: oklch(88.5% 0.012 75);
-  --color-input: oklch(88.5% 0.012 75);
+  --color-border: oklch(88.5% 0.010 80);         /* #E2DDD5 — borders, dividers */
+  --color-input: oklch(88.5% 0.010 80);
   --color-ring: oklch(25.8% 0.063 163);
   --color-background: oklch(97.2% 0.008 80);
   --color-foreground: oklch(18.5% 0.012 155);

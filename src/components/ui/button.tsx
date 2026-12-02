@@ -11,7 +11,7 @@ const buttonVariants = cva(
         default: "bg-forest text-ivory hover:bg-forest-deep",
         outline: "border border-forest text-forest bg-transparent hover:bg-forest hover:text-ivory",
         ghost: "text-forest hover:bg-forest/10",
-        brass: "bg-brass text-white hover:opacity-90",
+        brass: "bg-brass text-charcoal font-semibold hover:bg-[oklch(63.5%_0.188_41)]",
         secondary: "bg-ivory-sand text-charcoal hover:opacity-80",
         destructive: "bg-red-600 text-white hover:bg-red-700",
         link: "text-forest underline-offset-4 hover:underline p-0 h-auto",
