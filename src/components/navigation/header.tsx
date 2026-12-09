@@ -50,7 +50,7 @@ export function Header() {
       {/* Announcement */}
       <div
         ref={announcementRef}
-        className="bg-forest text-ivory/80 text-[11px] font-medium py-2.5 text-center px-4 tracking-wide"
+        className="fixed top-0 left-0 right-0 z-[51] bg-forest text-ivory/80 text-[11px] font-medium py-2.5 text-center px-4 tracking-wide"
       >
         Manufacturing in Pune since 2016 —{" "}
         <a href={`tel:${siteConfig.phone}`} className="text-brass hover:text-brass/80 transition-colors font-semibold">
@@ -63,10 +63,10 @@ export function Header() {
       <header
         ref={headerRef}
         className={cn(
-          "sticky top-0 z-50 w-full transition-all duration-500",
+          "fixed left-0 right-0 z-50 w-full transition-all duration-500",
           isScrolled
-            ? "bg-white/92 backdrop-blur-xl border-b border-border/60 shadow-[0_1px_0_0_rgba(0,0,0,0.06)]"
-            : "bg-white border-b border-border"
+            ? "top-0 bg-white/92 backdrop-blur-xl border-b border-border/60 shadow-[0_1px_0_0_rgba(0,0,0,0.06)]"
+            : "top-[36px] bg-transparent border-b border-transparent"
         )}
       >
         <div className="container-site">
@@ -79,10 +79,14 @@ export function Header() {
                 <div className="absolute inset-0 bg-forest-light opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
               </div>
               <div className="hidden sm:flex flex-col">
-                <span className="font-heading font-bold text-charcoal text-[13px] leading-tight tracking-tight group-hover:text-forest transition-colors duration-200">
+                <span className={cn("font-heading font-bold text-[13px] leading-tight tracking-tight transition-colors duration-300",
+                  isScrolled ? "text-charcoal group-hover:text-forest" : "text-ivory group-hover:text-ivory/70"
+                )}>
                   Hindustan Multi Services
                 </span>
-                <span className="text-subtle text-[10px] leading-tight tracking-widest uppercase">
+                <span className={cn("text-[10px] leading-tight tracking-widest uppercase transition-colors duration-300",
+                  isScrolled ? "text-subtle" : "text-ivory/40"
+                )}>
                   Since 2016
                 </span>
               </div>
@@ -102,8 +106,8 @@ export function Header() {
                       className={cn(
                         "flex items-center gap-1 px-4 py-2 text-[13px] font-medium rounded-lg transition-all duration-200 cursor-pointer",
                         pathname.startsWith("/products")
-                          ? "text-forest bg-forest/6"
-                          : "text-ink hover:text-forest hover:bg-forest/5"
+                          ? isScrolled ? "text-forest bg-forest/6" : "text-ivory bg-ivory/10"
+                          : isScrolled ? "text-ink hover:text-forest hover:bg-forest/5" : "text-ivory/70 hover:text-ivory hover:bg-ivory/8"
                       )}
                     >
                       {link.label}
@@ -149,13 +153,13 @@ export function Header() {
                     className={cn(
                       "relative px-4 py-2 text-[13px] font-medium rounded-lg transition-all duration-200",
                       pathname === link.href
-                        ? "text-forest bg-forest/6"
-                        : "text-ink hover:text-forest hover:bg-forest/5"
+                        ? isScrolled ? "text-forest bg-forest/6" : "text-ivory bg-ivory/10"
+                        : isScrolled ? "text-ink hover:text-forest hover:bg-forest/5" : "text-ivory/70 hover:text-ivory hover:bg-ivory/8"
                     )}
                   >
                     {link.label}
                     {pathname === link.href && (
-                      <span className="absolute bottom-1 left-4 right-4 h-[2px] bg-forest rounded-full" />
+                      <span className={cn("absolute bottom-1 left-4 right-4 h-[2px] rounded-full", isScrolled ? "bg-forest" : "bg-brass")} />
                     )}
                   </TransitionLink>
                 )
@@ -166,13 +170,15 @@ export function Header() {
             <div className="hidden lg:flex items-center gap-3 shrink-0">
               <a
                 href={`tel:${siteConfig.phone}`}
-                className="flex items-center gap-2 text-[13px] font-medium text-ink hover:text-forest transition-colors"
+                className={cn("flex items-center gap-2 text-[13px] font-medium transition-colors",
+                  isScrolled ? "text-ink hover:text-forest" : "text-ivory/60 hover:text-ivory"
+                )}
               >
                 <Phone className="w-3.5 h-3.5" />
                 {siteConfig.phoneDisplay}
               </a>
               <TransitionLink href="/book-site-visit"
-                className="bg-forest text-ivory text-[13px] font-semibold px-5 py-2.5 rounded-xl hover:bg-forest-mid transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-px"
+                className="bg-brass text-charcoal text-[13px] font-bold px-5 py-2.5 uppercase tracking-[0.08em] hover:bg-brass-hover transition-colors duration-200"
               >
                 Book Site Visit
               </TransitionLink>
@@ -180,7 +186,9 @@ export function Header() {
 
             {/* Mobile toggle */}
             <button
-              className="lg:hidden p-2 rounded-lg text-ink hover:text-forest hover:bg-forest/5 transition-colors"
+              className={cn("lg:hidden p-2 rounded-lg transition-colors",
+                isScrolled ? "text-ink hover:text-forest hover:bg-forest/5" : "text-ivory/70 hover:text-ivory hover:bg-ivory/8"
+              )}
               onClick={() => setIsOpen(!isOpen)}
               aria-label={isOpen ? "Close menu" : "Open menu"}
             >
