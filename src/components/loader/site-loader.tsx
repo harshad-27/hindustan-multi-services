@@ -79,16 +79,15 @@ export function SiteLoader({ onDismiss }: { onDismiss: () => void }) {
     tl.to(words,    { yPercent: -105, duration: 0.25, ease: "power3.in", stagger: { each: 0.05, from: "end" } }, "<");
     tl.to([brand, tagline, progressFill], { opacity: 0, duration: 0.2, ease: "power2.in" }, "<");
 
-    // 2.0s — fire hero animations (0.4s before curtain ends)
+    // Fire hero start and begin curtain simultaneously
+    // No gap — hero animates exactly as curtain lifts
     tl.call(callHeroStart);
-
-    // 2.0s — curtain slides up (0.7s)
     tl.to(overlay, {
       yPercent: -100,
-      duration: 0.7,
-      ease: "power4.inOut",
+      duration: 0.65,
+      ease: "power2.inOut",   // moves immediately from frame 1, no slow start
       onComplete: onDismiss,
-    }, "<+0.3");
+    }, "<");                   // "<" = same position as tl.call, zero gap
 
     // Register so layout can call tl.play()
     setPlayFn(() => tl.play());

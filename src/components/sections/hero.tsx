@@ -56,15 +56,16 @@ export function HeroSection() {
     // Register hero start — called directly by loader GSAP timeline
     // Synchronous, zero React overhead
     setHeroStart(() => {
+      // All fire immediately when curtain starts lifting
       line1Ref.current?.start();
       line2Ref.current?.start();
       line3Ref.current?.start();
 
-      gsap.to(eyebrowRef.current,    { opacity: 1, y: 0, duration: 0.55, ease: "power3.out" });
-      gsap.to(subRef.current,        { opacity: 1, y: 0, duration: 0.6,  ease: "power3.out", delay: 0.85 });
-      gsap.to(ctaRef.current,        { opacity: 1, y: 0, duration: 0.55, ease: "power3.out", delay: 1.05 });
-      gsap.to(statsRef.current,      { opacity: 1, y: 0, duration: 0.5,  ease: "power3.out", delay: 1.2  });
-      gsap.to(scrollHintRef.current, { opacity: 1, y: 0, duration: 0.4,  ease: "power3.out", delay: 1.45 });
+      gsap.to(eyebrowRef.current,    { opacity: 1, y: 0, duration: 0.5,  ease: "power3.out" });
+      gsap.to(subRef.current,        { opacity: 1, y: 0, duration: 0.55, ease: "power3.out", delay: 0.7  });
+      gsap.to(ctaRef.current,        { opacity: 1, y: 0, duration: 0.5,  ease: "power3.out", delay: 0.9  });
+      gsap.to(statsRef.current,      { opacity: 1, y: 0, duration: 0.5,  ease: "power3.out", delay: 1.05 });
+      gsap.to(scrollHintRef.current, { opacity: 1, y: 0, duration: 0.4,  ease: "power3.out", delay: 1.3  });
     });
 
     // Parallax scrub — independent
