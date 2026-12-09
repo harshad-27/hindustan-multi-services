@@ -6,23 +6,26 @@ import { Footer } from "@/components/layout/footer";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll";
 import { CustomCursor } from "@/components/gsap/custom-cursor";
 import { SiteLoader } from "@/components/loader/site-loader";
+import { LoaderProvider, useLoader } from "@/context/loader-context";
 
 function WebsiteShell({ children }: { children: React.ReactNode }) {
-  const [loaderDone, setLoaderDone] = useState(false);
+  const { markLoaderDone } = useLoader();
+  const [loaderUnmounted, setLoaderUnmounted] = useState(false);
 
   const handleLoaderComplete = useCallback(() => {
     document.body.style.overflow = "";
-    setLoaderDone(true);
-  }, []);
+    markLoaderDone();          // signal hero to start animations
+    setLoaderUnmounted(true);  // unmount loader DOM
+  }, [markLoaderDone]);
 
-  // Lock scroll immediately on mount (before loader renders)
-  if (typeof document !== "undefined" && !loaderDone) {
+  // Lock scroll while loader is active
+  if (typeof document !== "undefined" && !loaderUnmounted) {
     document.body.style.overflow = "hidden";
   }
 
   return (
     <>
-      {!loaderDone && <SiteLoader onComplete={handleLoaderComplete} />}
+      {!loaderUnmounted && <SiteLoader onComplete={handleLoaderComplete} />}
       <div className="flex min-h-screen flex-col">
         <Header />
         <main className="flex-1 pb-16 lg:pb-0">{children}</main>
@@ -34,9 +37,11 @@ function WebsiteShell({ children }: { children: React.ReactNode }) {
 
 export default function WebsiteLayout({ children }: { children: React.ReactNode }) {
   return (
-    <SmoothScrollProvider>
-      <CustomCursor />
-      <WebsiteShell>{children}</WebsiteShell>
-    </SmoothScrollProvider>
+    <LoaderProvider>
+      <SmoothScrollProvider>
+        <CustomCursor />
+        <WebsiteShell>{children}</WebsiteShell>
+      </SmoothScrollProvider>
+    </LoaderProvider>
   );
 }
