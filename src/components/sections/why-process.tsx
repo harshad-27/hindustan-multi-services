@@ -21,14 +21,14 @@ export function WhyUsSection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(".why-left", { opacity: 0, x: -50 }, {
+      gsap.fromTo(".why-left", { opacity: 0, x: -40 }, {
         opacity: 1, x: 0, duration: 0.9, ease: "power3.out",
         scrollTrigger: { trigger: sectionRef.current, start: "top 75%", once: true },
       });
-      gsap.fromTo(".why-item", { opacity: 0, y: 30 }, {
-        opacity: 1, y: 0, duration: 0.6, ease: "power3.out",
-        stagger: 0.08,
-        scrollTrigger: { trigger: ".why-grid", start: "top 80%", once: true },
+      gsap.fromTo(".why-row", { opacity: 0, x: 20 }, {
+        opacity: 1, x: 0, duration: 0.5, ease: "power3.out",
+        stagger: 0.07,
+        scrollTrigger: { trigger: ".why-list", start: "top 80%", once: true },
       });
     }, sectionRef);
     return () => ctx.revert();
@@ -37,19 +37,21 @@ export function WhyUsSection() {
   return (
     <section ref={sectionRef} className="section-padding bg-ivory overflow-hidden">
       <div className="container-site">
-        <div className="grid lg:grid-cols-[1fr_1.4fr] gap-16 items-start">
+        <div className="grid lg:grid-cols-[1fr_1.5fr] gap-16 items-start">
+
+          {/* Left */}
           <div className="why-left opacity-0 lg:sticky lg:top-32">
             <p className="label-eyebrow mb-5">Why Us</p>
             <h2 className="font-display text-[clamp(2rem,4vw,3.2rem)] text-charcoal leading-[1.05] tracking-[-0.025em] mb-6">
               Why homeowners<br />
               choose <em className="text-forest not-italic">us</em>
             </h2>
-            <p className="text-muted text-[14px] leading-relaxed mb-8 max-w-[340px]">
+            <p className="text-muted text-[14px] leading-relaxed mb-8 max-w-[320px]">
               Since 2016, we've helped families across Pune make their homes safer and more beautiful — with products we manufacture ourselves.
             </p>
             <Link
               href="/about"
-              className="inline-flex items-center gap-2 text-[13px] font-semibold text-forest border border-forest/25 px-5 py-2.5 rounded-xl hover:bg-forest hover:text-ivory transition-all duration-300"
+              className="inline-flex items-center gap-2 text-[12px] font-bold text-forest uppercase tracking-[0.12em] hover:opacity-60 transition-opacity duration-200"
             >
               Our Story
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
@@ -58,17 +60,20 @@ export function WhyUsSection() {
             </Link>
           </div>
 
-          <div className="why-grid grid grid-cols-1 sm:grid-cols-2 gap-4">
+          {/* Right — numbered list rows */}
+          <div className="why-list border-t border-border">
             {reasons.map((r) => (
               <div
                 key={r.num}
-                className="why-item group bg-white rounded-2xl p-6 border border-border hover:border-forest/20 hover:shadow-md transition-all duration-300 opacity-0"
+                className="why-row group flex gap-6 py-6 border-b border-border hover:pl-2 transition-all duration-300 opacity-0"
               >
-                <span className="text-[11px] font-bold text-brass/70 tracking-widest mb-3 block">{r.num}</span>
-                <h3 className="font-heading font-semibold text-charcoal text-[14px] mb-2 group-hover:text-forest transition-colors duration-200">
-                  {r.title}
-                </h3>
-                <p className="text-muted text-[13px] leading-relaxed">{r.desc}</p>
+                <span className="text-[11px] font-bold text-subtle tracking-widest pt-0.5 shrink-0 w-6">{r.num}</span>
+                <div>
+                  <h3 className="font-heading font-semibold text-charcoal text-[15px] mb-1.5 group-hover:text-forest transition-colors duration-200">
+                    {r.title}
+                  </h3>
+                  <p className="text-muted text-[13px] leading-relaxed">{r.desc}</p>
+                </div>
               </div>
             ))}
           </div>
@@ -90,12 +95,12 @@ export function ProcessSection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(".process-head", { opacity: 0, y: 40 }, {
+      gsap.fromTo(".process-head", { opacity: 0, y: 32 }, {
         opacity: 1, y: 0, duration: 0.8, ease: "power3.out",
         scrollTrigger: { trigger: sectionRef.current, start: "top 78%", once: true },
       });
-      gsap.fromTo(".process-step", { opacity: 0, y: 50 }, {
-        opacity: 1, y: 0, duration: 0.7, ease: "power3.out",
+      gsap.fromTo(".process-step", { opacity: 0, y: 40 }, {
+        opacity: 1, y: 0, duration: 0.6, ease: "power3.out",
         stagger: 0.12,
         scrollTrigger: { trigger: ".process-grid", start: "top 82%", once: true },
       });
@@ -105,19 +110,16 @@ export function ProcessSection() {
 
   return (
     <section ref={sectionRef} className="section-padding bg-forest relative overflow-hidden">
-      {/* Dot grid */}
       <div
-        className="absolute inset-0 opacity-[0.04]"
+        className="absolute inset-0 opacity-[0.035]"
         style={{
           backgroundImage: "radial-gradient(circle, rgba(255,255,255,1) 1px, transparent 1px)",
           backgroundSize: "36px 36px",
         }}
       />
-      {/* Glow */}
-      <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-brass/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="container-site relative z-10">
-        <div className="process-head text-center mb-16 opacity-0">
+        <div className="process-head mb-16 opacity-0">
           <p className="label-eyebrow text-brass/80 mb-4">How It Works</p>
           <h2 className="font-display text-[clamp(2rem,4.5vw,3.5rem)] text-ivory leading-[1.05] tracking-[-0.025em]">
             From visit to<br />
@@ -125,19 +127,16 @@ export function ProcessSection() {
           </h2>
         </div>
 
-        <div className="process-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {steps.map((step, i) => (
-            <div key={step.num} className="process-step relative opacity-0">
-              {i < steps.length - 1 && (
-                <div className="hidden lg:block absolute top-8 left-full w-full h-px bg-ivory/8 z-0" />
-              )}
-              <div className="relative z-10 bg-white/5 border border-white/8 rounded-2xl p-6 hover:bg-white/8 transition-colors duration-300 backdrop-blur-sm">
-                <div className="w-12 h-12 bg-brass/15 rounded-xl flex items-center justify-center mb-5">
-                  <span className="font-heading font-bold text-brass text-[13px]">{step.num}</span>
-                </div>
-                <h3 className="font-heading font-semibold text-ivory text-[14px] mb-2">{step.title}</h3>
-                <p className="text-ivory/45 text-[13px] leading-relaxed">{step.desc}</p>
-              </div>
+        {/* Horizontal timeline — no cards, just columns with top line */}
+        <div className="process-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-ivory/10">
+          {steps.map((step) => (
+            <div
+              key={step.num}
+              className="process-step group pt-8 pb-4 lg:pr-10 opacity-0 border-b lg:border-b-0 lg:border-r border-ivory/10 last:border-r-0 last:border-b-0"
+            >
+              <span className="text-[11px] font-bold text-brass/60 tracking-widest block mb-6">{step.num}</span>
+              <h3 className="font-heading font-semibold text-ivory text-[15px] mb-3 leading-snug">{step.title}</h3>
+              <p className="text-ivory/40 text-[13px] leading-relaxed">{step.desc}</p>
             </div>
           ))}
         </div>

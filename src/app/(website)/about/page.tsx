@@ -93,22 +93,19 @@ export default function AboutPage() {
               </div>
             </div>
             <div className="story-right opacity-0">
-              <div className="bg-forest rounded-3xl p-10 relative overflow-hidden">
-                <div className="absolute top-0 right-0 w-48 h-48 bg-brass/8 rounded-full -translate-y-16 translate-x-16" />
-                <div className="relative z-10">
-                  <div className="grid grid-cols-2 gap-6">
-                    {[
-                      { value: "2016", label: "Established" },
-                      { value: "8+", label: "Years Experience" },
-                      { value: "500+", label: "Homes Secured" },
-                      { value: "3", label: "Service Cities" },
-                    ].map((s) => (
-                      <div key={s.label} className="bg-white/6 rounded-2xl p-5 border border-white/8">
-                        <span className="font-display font-bold text-[2rem] text-brass leading-none block mb-1">{s.value}</span>
-                        <span className="text-ivory/50 text-[11px] font-semibold tracking-wide uppercase">{s.label}</span>
-                      </div>
-                    ))}
-                  </div>
+              <div className="bg-forest p-10">
+                <div className="grid grid-cols-2 gap-px bg-ivory/10">
+                  {[
+                    { value: "2016", label: "Established" },
+                    { value: "8+", label: "Years Experience" },
+                    { value: "500+", label: "Homes Secured" },
+                    { value: "3", label: "Service Cities" },
+                  ].map((s) => (
+                    <div key={s.label} className="bg-forest p-7">
+                      <span className="font-display font-bold text-[2.4rem] text-brass leading-none block mb-2">{s.value}</span>
+                      <span className="text-ivory/45 text-[11px] font-semibold tracking-[0.15em] uppercase">{s.label}</span>
+                    </div>
+                  ))}
                 </div>
               </div>
             </div>
@@ -123,11 +120,11 @@ export default function AboutPage() {
           <h2 className="font-display text-[clamp(1.8rem,3.5vw,2.8rem)] text-charcoal leading-[1.05] tracking-[-0.025em] mb-12">
             What drives us
           </h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border">
             {values.map((v) => (
-              <div key={v.num} className="value-card bg-ivory rounded-2xl p-8 border border-border hover:border-forest/20 hover:shadow-md transition-all duration-300 opacity-0">
-                <span className="text-[11px] font-bold text-brass/70 tracking-widest mb-4 block">{v.num}</span>
-                <h3 className="font-display font-bold text-[1.6rem] text-charcoal tracking-[-0.02em] mb-3">{v.title}</h3>
+              <div key={v.num} className="value-card bg-ivory hover:bg-white transition-colors duration-300 p-10 opacity-0">
+                <span className="text-[11px] font-bold text-brass/70 tracking-widest mb-6 block">{v.num}</span>
+                <h3 className="font-display font-bold text-[2rem] text-charcoal tracking-[-0.025em] mb-4 leading-none">{v.title}</h3>
                 <p className="text-muted text-[13px] leading-relaxed">{v.desc}</p>
               </div>
             ))}

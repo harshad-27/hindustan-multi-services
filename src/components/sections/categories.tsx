@@ -20,25 +20,14 @@ const trustItems = [
   "Pune · PCMC · Lonavala",
 ];
 
-const categoryIcons: Record<string, string> = {
-  "safety": "◈",
-  "insect-protection": "◎",
-  "doors-partitions": "▣",
-  "blinds": "▤",
-  "drying-systems": "◉",
-  "protection-nets": "⬡",
-  "sports-nets": "◆",
-  "construction-nets": "▲",
-};
-
 export function TrustMarquee() {
   return (
     <div className="bg-forest border-y border-forest-mid overflow-hidden py-4">
       <div className="flex animate-marquee whitespace-nowrap">
         {[...trustItems, ...trustItems].map((item, i) => (
-          <span key={i} className="inline-flex items-center gap-4 px-6 text-[12px] font-semibold text-ivory/50 uppercase tracking-[0.15em]">
+          <span key={i} className="inline-flex items-center gap-4 px-6 text-[11px] font-semibold text-ivory/40 uppercase tracking-[0.18em]">
             {item}
-            <span className="text-brass text-[8px]">✦</span>
+            <span className="w-1 h-1 bg-brass/60 rounded-full" />
           </span>
         ))}
       </div>
@@ -51,18 +40,14 @@ export function ProductCategoriesSection() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(".cat-eyebrow", { opacity: 0, y: 30 }, {
-        opacity: 1, y: 0, duration: 0.7, ease: "power3.out",
+      gsap.fromTo(".cat-header", { opacity: 0, y: 32 }, {
+        opacity: 1, y: 0, duration: 0.8, ease: "power3.out",
         scrollTrigger: { trigger: sectionRef.current, start: "top 80%", once: true },
       });
-      gsap.fromTo(".cat-heading", { opacity: 0, y: 40 }, {
-        opacity: 1, y: 0, duration: 0.8, ease: "power3.out", delay: 0.1,
-        scrollTrigger: { trigger: sectionRef.current, start: "top 80%", once: true },
-      });
-      gsap.fromTo(".cat-card", { opacity: 0, y: 50, scale: 0.95 }, {
-        opacity: 1, y: 0, scale: 1, duration: 0.65, ease: "power3.out",
-        stagger: 0.07,
-        scrollTrigger: { trigger: ".cat-grid", start: "top 82%", once: true },
+      gsap.fromTo(".cat-row", { opacity: 0, x: -20 }, {
+        opacity: 1, x: 0, duration: 0.5, ease: "power3.out",
+        stagger: 0.06,
+        scrollTrigger: { trigger: ".cat-list", start: "top 82%", once: true },
       });
     }, sectionRef);
     return () => ctx.revert();
@@ -71,41 +56,44 @@ export function ProductCategoriesSection() {
   return (
     <section ref={sectionRef} className="section-padding bg-ivory">
       <div className="container-site">
-        <div className="mb-14">
-          <p className="cat-eyebrow label-eyebrow mb-4 opacity-0">What We Offer</p>
-          <div className="flex items-end justify-between gap-6">
-            <h2 className="cat-heading font-display text-[clamp(2rem,4.5vw,3.5rem)] text-charcoal leading-[1.05] tracking-[-0.025em] max-w-[480px] opacity-0">
+        <div className="grid lg:grid-cols-[1fr_1.6fr] gap-16 items-start">
+          {/* Left — heading */}
+          <div className="cat-header opacity-0 lg:sticky lg:top-32">
+            <p className="label-eyebrow mb-5">What We Offer</p>
+            <h2 className="font-display text-[clamp(2rem,4vw,3.2rem)] text-charcoal leading-[1.05] tracking-[-0.025em] mb-6">
               Solutions for<br />
               <em className="text-forest not-italic">every space</em>
             </h2>
-            <p className="hidden md:block text-muted text-[14px] leading-relaxed max-w-[280px] text-right">
-              From balcony safety to insect protection — premium solutions tailored to your home.
+            <p className="text-muted text-[14px] leading-relaxed max-w-[300px]">
+              From balcony safety to insect protection — premium solutions manufactured in Pune.
             </p>
           </div>
-        </div>
 
-        <div className="cat-grid grid grid-cols-2 md:grid-cols-4 gap-3">
-          {PRODUCT_CATEGORIES.map((cat) => (
-            <Link
-              key={cat.slug}
-              href={`/products?category=${cat.slug}`}
-              className="cat-card group relative bg-white rounded-2xl p-6 border border-border hover:border-forest/20 transition-all duration-400 hover:shadow-lg hover:shadow-forest/6 hover:-translate-y-1 opacity-0 overflow-hidden"
-            >
-              <div className="absolute top-0 right-0 w-24 h-24 bg-forest/3 rounded-full -translate-y-8 translate-x-8 group-hover:scale-150 transition-transform duration-500" />
-              <span className="text-[1.6rem] mb-4 block text-forest/40 group-hover:text-forest/70 transition-colors duration-300">
-                {categoryIcons[cat.slug] ?? "◈"}
-              </span>
-              <h3 className="font-heading font-semibold text-charcoal text-[13px] leading-snug group-hover:text-forest transition-colors duration-200 mb-2">
-                {cat.label}
-              </h3>
-              <span className="text-muted text-[11px] font-medium flex items-center gap-1 group-hover:text-forest/70 transition-colors duration-200">
-                View
-                <svg className="w-3 h-3 group-hover:translate-x-0.5 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+          {/* Right — list, not cards */}
+          <div className="cat-list border-t border-border">
+            {PRODUCT_CATEGORIES.map((cat, i) => (
+              <Link
+                key={cat.slug}
+                href={`/products?category=${cat.slug}`}
+                className="cat-row group flex items-center justify-between py-5 border-b border-border hover:pl-3 transition-all duration-300 opacity-0"
+              >
+                <div className="flex items-center gap-5">
+                  <span className="text-[11px] font-bold text-subtle tracking-widest w-6 shrink-0">
+                    {String(i + 1).padStart(2, "0")}
+                  </span>
+                  <span className="font-heading font-semibold text-charcoal text-[15px] group-hover:text-forest transition-colors duration-200">
+                    {cat.label}
+                  </span>
+                </div>
+                <svg
+                  className="w-4 h-4 text-subtle group-hover:text-forest group-hover:translate-x-1 transition-all duration-200 shrink-0"
+                  fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}
+                >
                   <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                 </svg>
-              </span>
-            </Link>
-          ))}
+              </Link>
+            ))}
+          </div>
         </div>
       </div>
     </section>
