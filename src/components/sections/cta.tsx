@@ -40,7 +40,7 @@ export function CTASection() {
         <div className="grid lg:grid-cols-2 gap-0 border-t border-ivory/8">
 
           {/* Left — text */}
-          <div ref={leftRef} className="py-20 lg:py-28 lg:pr-16 border-b lg:border-b-0 lg:border-r border-ivory/8">
+          <div ref={leftRef} className="py-14 lg:py-20 lg:pr-16 border-b lg:border-b-0 lg:border-r border-ivory/8">
             <LineReveal className="mb-6">
               <p className="label-eyebrow text-brass/70">Get Started Today</p>
             </LineReveal>
@@ -56,7 +56,7 @@ export function CTASection() {
           </div>
 
           {/* Right — actions */}
-          <div ref={rightRef} className="py-20 lg:py-28 lg:pl-16 flex flex-col justify-center gap-5">
+          <div ref={rightRef} className="py-14 lg:py-20 lg:pl-16 flex flex-col justify-center gap-5">
             <TransitionLink
               href="/book-site-visit"
               className="group flex items-center justify-between bg-brass text-charcoal px-7 py-5 hover:bg-brass-hover transition-colors duration-200"

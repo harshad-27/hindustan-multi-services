@@ -110,10 +110,10 @@
   @media (min-width: 1280px) { .container-site { padding-inline: 4rem; } }
 
   .section-padding {
-    padding-block: 5rem;
+    padding-block: 4rem;
   }
-  @media (min-width: 768px) { .section-padding { padding-block: 8rem; } }
-  @media (min-width: 1024px) { .section-padding { padding-block: 10rem; } }
+  @media (min-width: 768px) { .section-padding { padding-block: 6rem; } }
+  @media (min-width: 1024px) { .section-padding { padding-block: 8rem; } }
 
   /* Typography */
   .font-display  { font-family: var(--font-display); }

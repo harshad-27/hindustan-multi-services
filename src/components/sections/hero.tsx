@@ -57,6 +57,11 @@ export function HeroSection() {
   const line3Ref      = useRef<MaskLineHandle>(null);
 
   useEffect(() => {
+    // Set initial hidden state via GSAP — avoids inline transform conflicting with GSAP's transform system
+    gsap.set([eyebrowRef.current, subRef.current, ctaRef.current, statsRef.current, scrollHintRef.current], {
+      opacity: 0, y: 18,
+    });
+
     const startHero = () => {
       line1Ref.current?.start();
       line2Ref.current?.start();
@@ -94,36 +99,34 @@ export function HeroSection() {
     return () => { ctx.revert(); };
   }, []);
 
-  const hiddenStyle = { opacity: 0, transform: "translateY(18px)" } as const;
-
   return (
     <section ref={sectionRef} className="relative hero-mesh grain overflow-hidden min-h-[100svh] flex items-center">
       <div className="absolute inset-0 z-0"><SafetyNetCanvas /></div>
       <div className="absolute inset-0 z-[1] bg-gradient-to-r from-forest-deep/94 via-forest-deep/60 to-transparent pointer-events-none" />
       <div className="absolute inset-0 z-[1] bg-gradient-to-t from-forest-deep/80 via-transparent to-transparent pointer-events-none" />
 
-      <div ref={contentRef} className="container-site relative z-10 py-28 md:py-36">
+      <div ref={contentRef} className="container-site relative z-10 py-20 md:py-28">
         <div className="max-w-[760px]">
 
-          <div ref={eyebrowRef} className="flex items-center gap-3 mb-10" style={hiddenStyle}>
+          <div ref={eyebrowRef} className="flex items-center gap-3 mb-7">
             <span className="w-8 h-px bg-brass" />
             <span className="label-eyebrow text-brass/80">
               Pune · PCMC · Lonavala · Est. {siteConfig.established}
             </span>
           </div>
 
-          <div className="mb-10">
-            <MaskLine ref={line1Ref} text="Safety"     delay={0}    className="font-display text-[clamp(3.5rem,9vw,7.5rem)] text-ivory tracking-[-0.03em]" />
-            <MaskLine ref={line2Ref} text="& Space"    delay={0.14} className="font-display italic text-[clamp(3.5rem,9vw,7.5rem)] text-brass tracking-[-0.03em]" />
-            <MaskLine ref={line3Ref} text="Solutions." delay={0.28} className="font-display text-[clamp(3.5rem,9vw,7.5rem)] text-ivory tracking-[-0.03em]" />
+          <div className="mb-7">
+            <MaskLine ref={line1Ref} text="Safety"     delay={0}    className="font-display text-[clamp(3rem,7.5vw,6.5rem)] text-ivory tracking-[-0.03em]" />
+            <MaskLine ref={line2Ref} text="& Space"    delay={0.14} className="font-display italic text-[clamp(3rem,7.5vw,6.5rem)] text-brass tracking-[-0.03em]" />
+            <MaskLine ref={line3Ref} text="Solutions." delay={0.28} className="font-display text-[clamp(3rem,7.5vw,6.5rem)] text-ivory tracking-[-0.03em]" />
           </div>
 
-          <p ref={subRef} className="text-ivory/55 text-[15px] md:text-[17px] leading-relaxed max-w-[460px] mb-10" style={hiddenStyle}>
+          <p ref={subRef} className="text-ivory/55 text-[14px] md:text-[16px] leading-relaxed max-w-[460px] mb-8">
             Invisible Grills, Mosquito Mesh, Crystal Folding Doors, Blinds,
             Cloth Drying Systems and Safety Nets — manufactured in Pune, installed in your home.
           </p>
 
-          <div ref={ctaRef} className="flex flex-col sm:flex-row gap-3 mb-16" style={hiddenStyle}>
+          <div ref={ctaRef} className="flex flex-col sm:flex-row gap-3 mb-12">
             <TransitionLink href="/book-site-visit"
               className="group inline-flex items-center gap-4 bg-brass text-charcoal text-[13px] font-bold px-7 py-4 uppercase tracking-[0.1em] hover:bg-brass-hover transition-colors duration-200">
               Book Free Site Visit
@@ -137,7 +140,7 @@ export function HeroSection() {
             </TransitionLink>
           </div>
 
-          <div ref={statsRef} className="flex flex-wrap gap-10" style={hiddenStyle}>
+          <div ref={statsRef} className="flex flex-wrap gap-10">
             {[
               { value: "8+",   label: "Years in Pune"  },
               { value: "500+", label: "Homes Secured"  },
@@ -152,7 +155,7 @@ export function HeroSection() {
         </div>
       </div>
 
-      <div ref={scrollHintRef} className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10" style={hiddenStyle}>
+      <div ref={scrollHintRef} className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10">
         <span className="text-ivory/20 text-[9px] font-bold tracking-[0.3em] uppercase">Scroll</span>
         <div className="w-px h-10 bg-gradient-to-b from-ivory/20 to-transparent animate-float" />
       </div>
