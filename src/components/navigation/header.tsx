@@ -25,13 +25,11 @@ export function Header() {
   const [productsOpen, setProductsOpen] = useState(false);
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
-  const announcementRef = useRef<HTMLDivElement>(null);
 
   // GSAP entrance
   useEffect(() => {
     const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
-    tl.fromTo(announcementRef.current, { yPercent: -100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.6 })
-      .fromTo(headerRef.current, { yPercent: -100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7 }, "-=0.3");
+    tl.fromTo(headerRef.current, { yPercent: -100, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.7 });
   }, []);
 
   useEffect(() => {
@@ -47,18 +45,6 @@ export function Header() {
 
   return (
     <>
-      {/* Announcement */}
-      <div
-        ref={announcementRef}
-        className="bg-forest text-ivory/80 text-[11px] font-medium py-2.5 text-center px-4 tracking-wide"
-      >
-        Manufacturing in Pune since 2016 —{" "}
-        <a href={`tel:${siteConfig.phone}`} className="text-brass hover:text-brass/80 transition-colors font-semibold">
-          {siteConfig.phoneDisplay}
-        </a>
-        {" "}· Free consultation
-      </div>
-
       {/* Header */}
       <header
         ref={headerRef}

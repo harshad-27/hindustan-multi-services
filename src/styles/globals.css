@@ -65,7 +65,7 @@
     scroll-behavior: auto; /* Lenis handles smooth scroll */
     font-size: 16px;
     -webkit-text-size-adjust: 100%;
-    --header-h: 104px; /* announcement 36px + header 68px */
+    --header-h: 68px; /* header only */
   }
 
   body {
