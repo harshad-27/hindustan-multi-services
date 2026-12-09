@@ -4,7 +4,6 @@ import { useState, useCallback, useEffect } from "react";
 import { Header } from "@/components/navigation/header";
 import { Footer } from "@/components/layout/footer";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll";
-import { CustomCursor } from "@/components/gsap/custom-cursor";
 import { SiteLoader } from "@/components/loader/site-loader";
 import { LoaderProvider, useLoader } from "@/context/loader-context";
 import { playIntro, resetBridge, markBridgeDone } from "@/lib/loader-bridge";
@@ -53,7 +52,6 @@ export default function WebsiteLayout({ children }: { children: React.ReactNode 
   return (
     <LoaderProvider>
       <SmoothScrollProvider>
-        <CustomCursor />
         <WebsiteShell>{children}</WebsiteShell>
       </SmoothScrollProvider>
     </LoaderProvider>
