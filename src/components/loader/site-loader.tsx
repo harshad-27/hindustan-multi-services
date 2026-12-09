@@ -2,40 +2,28 @@
 
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
-import { triggerHeroStart } from "@/lib/loader-bridge";
+import { callHeroStart, setPlayFn } from "@/lib/loader-bridge";
 
-interface SiteLoaderProps {
-  onComplete: () => void;
-}
+const COLS = 14, ROWS = 9, VW = 1400, VH = 900;
+const CW = VW / COLS, CH = VH / ROWS;
 
-const COLS = 14;
-const ROWS = 9;
-const VW   = 1400;
-const VH   = 900;
-const CW   = VW / COLS;
-const CH   = VH / ROWS;
+const H_LINES: [number,number,number,number][] = [];
+const V_LINES: [number,number,number,number][] = [];
+const D_LINES: [number,number,number,number][] = [];
+const NODES:   [number,number][] = [];
 
-// Pre-computed at module level — zero runtime cost
-const H_LINES: [number, number, number, number][] = [];
-const V_LINES: [number, number, number, number][] = [];
-const D_LINES: [number, number, number, number][] = [];
-
-for (let r = 0; r <= ROWS; r++) H_LINES.push([0, r * CH, VW, r * CH]);
-for (let c = 0; c <= COLS; c++) V_LINES.push([c * CW, 0, c * CW, VH]);
-for (let r = 0; r < ROWS; r++) {
-  for (let c = 0; c < COLS; c++) {
-    if ((r + c) % 2 === 0) D_LINES.push([c * CW, r * CH, (c + 1) * CW, (r + 1) * CH]);
-  }
-}
-
-const NODES: [number, number][] = [];
+for (let r = 0; r <= ROWS; r++) H_LINES.push([0, r*CH, VW, r*CH]);
+for (let c = 0; c <= COLS; c++) V_LINES.push([c*CW, 0, c*CW, VH]);
+for (let r = 0; r < ROWS; r++)
+  for (let c = 0; c < COLS; c++)
+    if ((r+c) % 2 === 0) D_LINES.push([c*CW, r*CH, (c+1)*CW, (r+1)*CH]);
 for (let r = 0; r <= ROWS; r++)
   for (let c = 0; c <= COLS; c++)
-    NODES.push([c * CW, r * CH]);
+    NODES.push([c*CW, r*CH]);
 
 const BRAND_WORDS = ["Hindustan", "Multi", "Services"];
 
-export function SiteLoader({ onComplete }: SiteLoaderProps) {
+export function SiteLoader({ onDismiss }: { onDismiss: () => void }) {
   const overlayRef      = useRef<HTMLDivElement>(null);
   const hGroupRef       = useRef<SVGGElement>(null);
   const vGroupRef       = useRef<SVGGElement>(null);
@@ -46,7 +34,7 @@ export function SiteLoader({ onComplete }: SiteLoaderProps) {
   const counterRef      = useRef<HTMLSpanElement>(null);
   const progressBarRef  = useRef<HTMLDivElement>(null);
   const progressFillRef = useRef<HTMLDivElement>(null);
-  const wordRefs        = useRef<(HTMLSpanElement | null)[]>([]);
+  const wordRefs        = useRef<(HTMLSpanElement|null)[]>([]);
 
   useEffect(() => {
     const overlay      = overlayRef.current;
@@ -69,22 +57,22 @@ export function SiteLoader({ onComplete }: SiteLoaderProps) {
     const nodes    = Array.from(nodesGroup.querySelectorAll<SVGCircleElement>("circle"));
     const allLines = [...hLines, ...vLines, ...dLines];
 
-    // Batch initial states — pathLength="1" means no getTotalLength() needed
+    // Initial states — all set before first paint via gsap.set
     gsap.set(allLines,     { strokeDasharray: 1, strokeDashoffset: 1, opacity: 1 });
     gsap.set(nodes,        { scale: 0, transformOrigin: "center center", opacity: 0 });
     gsap.set(words,        { yPercent: 110, opacity: 1 });
     gsap.set([brand, tagline, counter, progressBar], { opacity: 0 });
     gsap.set(progressFill, { scaleX: 0, transformOrigin: "left center" });
 
-    const tl = gsap.timeline({ defaults: { ease: "power2.inOut" } });
+    const tl = gsap.timeline({ paused: true });
 
-    // ── Draw net ──────────────────────────────────────────────────────────
-    tl.to(hLines, { strokeDashoffset: 0, duration: 0.9, stagger: { each: 0.065, from: "start" } }, 0);
-    tl.to(vLines, { strokeDashoffset: 0, duration: 0.9, stagger: { each: 0.055, from: "start" } }, 0.18);
-    tl.to(dLines, { strokeDashoffset: 0, duration: 0.4, ease: "power1.out", stagger: { each: 0.012, from: "random" } }, 0.65);
+    // Draw net
+    tl.to(hLines, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut", stagger: { each: 0.065, from: "start" } }, 0);
+    tl.to(vLines, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut", stagger: { each: 0.055, from: "start" } }, 0.18);
+    tl.to(dLines, { strokeDashoffset: 0, duration: 0.4, ease: "power1.out",   stagger: { each: 0.012, from: "random" } }, 0.65);
     tl.to(nodes,  { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)", stagger: { each: 0.01, from: "edges" } }, 0.75);
 
-    // ── UI reveal ─────────────────────────────────────────────────────────
+    // UI reveal
     tl.to([brand, tagline, counter, progressBar], { opacity: 1, duration: 0.45, ease: "power2.out" }, 0.95);
     tl.to(words, { yPercent: 0, duration: 0.7, ease: "power4.out", stagger: { each: 0.1 } }, 1.0);
     tl.to(progressFill, { scaleX: 1, duration: 2.2, ease: "power1.inOut" }, 0.95);
@@ -95,83 +83,61 @@ export function SiteLoader({ onComplete }: SiteLoaderProps) {
       onUpdate() { if (counter) counter.textContent = String(Math.round(obj.val)); },
     }, 0.95);
 
-    // ── Hold ──────────────────────────────────────────────────────────────
-    tl.to({}, { duration: 0.2 });
+    // Hold
+    tl.to({}, { duration: 0.15 });
 
-    // ── Exit: dissolve net + UI ───────────────────────────────────────────
+    // Exit net
     tl.to(nodes,    { scale: 0, opacity: 0, duration: 0.4, ease: "power3.in", stagger: { each: 0.007, from: "center" } });
     tl.to(allLines, { opacity: 0, duration: 0.35, ease: "power2.in", stagger: { each: 0.007, from: "center" } }, "<+0.06");
     tl.to(words,    { yPercent: -110, duration: 0.3, ease: "power3.in", stagger: { each: 0.06, from: "end" } }, "<");
     tl.to([tagline, counter, progressBar], { opacity: 0, duration: 0.25, ease: "power2.in" }, "<");
 
-    // ── KEY: trigger hero animations 0.35s BEFORE curtain finishes ────────
-    // Hero starts animating while curtain is still sliding up.
-    // By the time curtain is fully gone, hero text is already mid-reveal.
-    tl.call(() => { triggerHeroStart(); }, [], "+=0.02");
+    // ── CRITICAL: fire hero start 0.4s before curtain finishes ──────────
+    // Curtain = 0.9s. Hero fires at curtain+0.5s = 0.4s before curtain ends.
+    // User sees: curtain lifting → hero text already mid-animation. Zero gap.
+    tl.call(callHeroStart);
 
-    // ── Curtain slides up (0.85s) ─────────────────────────────────────────
+    // Curtain slides up
     tl.to(overlay, {
       yPercent: -100,
-      duration: 0.85,
+      duration: 0.9,
       ease: "power4.inOut",
-      onComplete,
-    }, "<+0.35");
+      onComplete: onDismiss,
+    }, "<+0.5");
+
+    // Register play function — layout calls this once hero is also mounted
+    setPlayFn(() => tl.play());
 
     return () => { tl.kill(); };
-  }, [onComplete]);
+  }, [onDismiss]);
 
   return (
-    <div
-      ref={overlayRef}
-      className="fixed inset-0 z-[9999] bg-forest-deep overflow-hidden select-none"
-      aria-label="Loading"
-    >
-      <svg
-        viewBox={`0 0 ${VW} ${VH}`}
-        preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 w-full h-full"
-        fill="none"
-        aria-hidden="true"
-      >
+    <div ref={overlayRef} className="fixed inset-0 z-[9999] bg-forest-deep overflow-hidden select-none" aria-label="Loading">
+      <svg viewBox={`0 0 ${VW} ${VH}`} preserveAspectRatio="xMidYMid slice"
+        className="absolute inset-0 w-full h-full" fill="none" aria-hidden="true">
         <g ref={hGroupRef}>
-          {H_LINES.map(([x1, y1, x2, y2], i) => (
-            <line key={i} x1={x1} y1={y1} x2={x2} y2={y2}
-              pathLength="1" stroke="rgba(245,158,11,0.2)" strokeWidth="0.9" strokeLinecap="round" />
-          ))}
+          {H_LINES.map(([x1,y1,x2,y2],i) => <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} pathLength="1" stroke="rgba(245,158,11,0.2)" strokeWidth="0.9" strokeLinecap="round" />)}
         </g>
         <g ref={vGroupRef}>
-          {V_LINES.map(([x1, y1, x2, y2], i) => (
-            <line key={i} x1={x1} y1={y1} x2={x2} y2={y2}
-              pathLength="1" stroke="rgba(245,158,11,0.2)" strokeWidth="0.9" strokeLinecap="round" />
-          ))}
+          {V_LINES.map(([x1,y1,x2,y2],i) => <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} pathLength="1" stroke="rgba(245,158,11,0.2)" strokeWidth="0.9" strokeLinecap="round" />)}
         </g>
         <g ref={dGroupRef}>
-          {D_LINES.map(([x1, y1, x2, y2], i) => (
-            <line key={i} x1={x1} y1={y1} x2={x2} y2={y2}
-              pathLength="1" stroke="rgba(245,158,11,0.12)" strokeWidth="0.6" strokeLinecap="round" />
-          ))}
+          {D_LINES.map(([x1,y1,x2,y2],i) => <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} pathLength="1" stroke="rgba(245,158,11,0.12)" strokeWidth="0.6" strokeLinecap="round" />)}
         </g>
         <g ref={nodesGroupRef}>
-          {NODES.map(([cx, cy], i) => (
-            <circle key={i} cx={cx} cy={cy} r="3.5" fill="rgba(245,158,11,0.5)" />
-          ))}
+          {NODES.map(([cx,cy],i) => <circle key={i} cx={cx} cy={cy} r="3.5" fill="rgba(245,158,11,0.5)" />)}
         </g>
       </svg>
 
-      <div className="absolute inset-0 pointer-events-none" style={{
-        background: "radial-gradient(ellipse 65% 65% at 50% 50%, transparent 25%, rgba(7,31,24,0.8) 100%)",
-      }} />
+      <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 65% 65% at 50% 50%, transparent 25%, rgba(7,31,24,0.8) 100%)" }} />
 
-      {/* Brand — bottom left */}
       <div className="absolute bottom-12 left-10 md:left-16 z-10">
-        <div ref={brandRef} className="mb-2.5" aria-label="Hindustan Multi Services">
-          <div className="flex gap-x-[0.28em]" aria-hidden="true">
+        <div ref={brandRef} className="mb-2.5">
+          <div className="flex gap-x-[0.28em]">
             {BRAND_WORDS.map((word, i) => (
               <span key={i} className="inline-block overflow-hidden leading-none">
-                <span
-                  ref={(el) => { wordRefs.current[i] = el; }}
-                  className="inline-block font-display font-bold text-ivory text-[clamp(1.8rem,3.8vw,3rem)] tracking-[-0.025em] leading-none"
-                >
+                <span ref={(el) => { wordRefs.current[i] = el; }}
+                  className="inline-block font-display font-bold text-ivory text-[clamp(1.8rem,3.8vw,3rem)] tracking-[-0.025em] leading-none">
                   {word}
                 </span>
               </span>
@@ -183,13 +149,11 @@ export function SiteLoader({ onComplete }: SiteLoaderProps) {
         </p>
       </div>
 
-      {/* Counter — bottom right */}
       <div className="absolute bottom-10 right-10 md:right-16 z-10 flex items-end gap-1 leading-none">
         <span ref={counterRef} className="font-display font-bold text-[clamp(4rem,7vw,6rem)] text-ivory/8 leading-none tabular-nums">0</span>
         <span className="font-display font-bold text-[clamp(1.2rem,2.5vw,2rem)] text-ivory/8 leading-none mb-1">%</span>
       </div>
 
-      {/* Progress — full-width bottom */}
       <div ref={progressBarRef} className="absolute bottom-0 left-0 right-0 h-[2px] bg-ivory/5 z-10">
         <div ref={progressFillRef} className="h-full bg-brass" />
       </div>

@@ -1,24 +1,23 @@
-"use client";
-
 /**
- * Instead of React state (which requires re-render cycles),
- * we use a direct callback registry. The loader calls
- * triggerHeroStart() which immediately invokes whatever
- * the hero has registered — zero React overhead.
+ * Loader bridge — pure module-level refs, zero React overhead.
+ * 
+ * Pattern: layout mounts both loader and hero, then calls playIntro().
+ * playIntro() runs the master GSAP timeline which coordinates both.
  */
 
-type Callback = () => void;
+type VoidFn = () => void;
 
-let heroStartCallback: Callback | null = null;
+// Hero registers its start function here
+let _heroStart: VoidFn | null = null;
 
-export function registerHeroStart(cb: Callback) {
-  heroStartCallback = cb;
-}
+// Layout calls this once both loader and hero are mounted
+let _playFn: VoidFn | null = null;
 
-export function triggerHeroStart() {
-  heroStartCallback?.();
-}
-
-export function unregisterHeroStart() {
-  heroStartCallback = null;
+export function setHeroStart(fn: VoidFn) { _heroStart = fn; }
+export function setPlayFn(fn: VoidFn)    { _playFn = fn; }
+export function callHeroStart()          { _heroStart?.(); }
+export function playIntro()              { _playFn?.(); }
+export function resetBridge() {
+  _heroStart = null;
+  _playFn = null;
 }
