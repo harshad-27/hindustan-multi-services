@@ -4,19 +4,15 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { callHeroStart, setPlayFn } from "@/lib/loader-bridge";
 
-const COLS = 14, ROWS = 9, VW = 1400, VH = 900;
+const COLS = 12, ROWS = 8, VW = 1200, VH = 800;
 const CW = VW / COLS, CH = VH / ROWS;
 
 const H_LINES: [number,number,number,number][] = [];
 const V_LINES: [number,number,number,number][] = [];
-const D_LINES: [number,number,number,number][] = [];
 const NODES:   [number,number][] = [];
 
 for (let r = 0; r <= ROWS; r++) H_LINES.push([0, r*CH, VW, r*CH]);
 for (let c = 0; c <= COLS; c++) V_LINES.push([c*CW, 0, c*CW, VH]);
-for (let r = 0; r < ROWS; r++)
-  for (let c = 0; c < COLS; c++)
-    if ((r+c) % 2 === 0) D_LINES.push([c*CW, r*CH, (c+1)*CW, (r+1)*CH]);
 for (let r = 0; r <= ROWS; r++)
   for (let c = 0; c <= COLS; c++)
     NODES.push([c*CW, r*CH]);
@@ -27,12 +23,9 @@ export function SiteLoader({ onDismiss }: { onDismiss: () => void }) {
   const overlayRef      = useRef<HTMLDivElement>(null);
   const hGroupRef       = useRef<SVGGElement>(null);
   const vGroupRef       = useRef<SVGGElement>(null);
-  const dGroupRef       = useRef<SVGGElement>(null);
   const nodesGroupRef   = useRef<SVGGElement>(null);
   const brandRef        = useRef<HTMLDivElement>(null);
   const taglineRef      = useRef<HTMLParagraphElement>(null);
-  const counterRef      = useRef<HTMLSpanElement>(null);
-  const progressBarRef  = useRef<HTMLDivElement>(null);
   const progressFillRef = useRef<HTMLDivElement>(null);
   const wordRefs        = useRef<(HTMLSpanElement|null)[]>([]);
 
@@ -40,121 +33,130 @@ export function SiteLoader({ onDismiss }: { onDismiss: () => void }) {
     const overlay      = overlayRef.current;
     const hGroup       = hGroupRef.current;
     const vGroup       = vGroupRef.current;
-    const dGroup       = dGroupRef.current;
     const nodesGroup   = nodesGroupRef.current;
     const brand        = brandRef.current;
     const tagline      = taglineRef.current;
-    const counter      = counterRef.current;
-    const progressBar  = progressBarRef.current;
     const progressFill = progressFillRef.current;
     const words        = wordRefs.current.filter(Boolean) as HTMLSpanElement[];
 
-    if (!overlay || !hGroup || !vGroup || !dGroup || !nodesGroup || !words.length) return;
+    if (!overlay || !hGroup || !vGroup || !nodesGroup || !words.length) return;
 
-    const hLines   = Array.from(hGroup.querySelectorAll<SVGLineElement>("line"));
-    const vLines   = Array.from(vGroup.querySelectorAll<SVGLineElement>("line"));
-    const dLines   = Array.from(dGroup.querySelectorAll<SVGLineElement>("line"));
-    const nodes    = Array.from(nodesGroup.querySelectorAll<SVGCircleElement>("circle"));
-    const allLines = [...hLines, ...vLines, ...dLines];
+    const hLines = Array.from(hGroup.querySelectorAll<SVGLineElement>("line"));
+    const vLines = Array.from(vGroup.querySelectorAll<SVGLineElement>("line"));
+    const nodes  = Array.from(nodesGroup.querySelectorAll<SVGCircleElement>("circle"));
+    const allLines = [...hLines, ...vLines];
 
-    // Initial states — all set before first paint via gsap.set
-    gsap.set(allLines,     { strokeDasharray: 1, strokeDashoffset: 1, opacity: 1 });
-    gsap.set(nodes,        { scale: 0, transformOrigin: "center center", opacity: 0 });
-    gsap.set(words,        { yPercent: 110, opacity: 1 });
-    gsap.set([brand, tagline, counter, progressBar], { opacity: 0 });
-    gsap.set(progressFill, { scaleX: 0, transformOrigin: "left center" });
+    // ── Initial states ────────────────────────────────────────────────────
+    gsap.set(allLines,              { strokeDasharray: 1, strokeDashoffset: 1 });
+    gsap.set(nodes,                 { scale: 0, transformOrigin: "center center", opacity: 0 });
+    gsap.set(words,                 { yPercent: 105 });
+    gsap.set([brand, tagline],      { opacity: 0 });
+    gsap.set(progressFill,          { scaleX: 0, transformOrigin: "left center" });
 
-    const tl = gsap.timeline({ paused: true });
+    // ── Timeline (paused — layout plays it) ───────────────────────────────
+    const tl = gsap.timeline({ paused: true, defaults: { ease: "power2.inOut" } });
 
-    // Draw net
-    tl.to(hLines, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut", stagger: { each: 0.065, from: "start" } }, 0);
-    tl.to(vLines, { strokeDashoffset: 0, duration: 0.9, ease: "power2.inOut", stagger: { each: 0.055, from: "start" } }, 0.18);
-    tl.to(dLines, { strokeDashoffset: 0, duration: 0.4, ease: "power1.out",   stagger: { each: 0.012, from: "random" } }, 0.65);
-    tl.to(nodes,  { scale: 1, opacity: 1, duration: 0.3, ease: "back.out(2)", stagger: { each: 0.01, from: "edges" } }, 0.75);
+    // 0.0s — horizontal lines sweep across (fast)
+    tl.to(hLines, { strokeDashoffset: 0, duration: 0.55, stagger: { each: 0.04, from: "start" } }, 0);
+    // 0.1s — vertical lines drop down
+    tl.to(vLines, { strokeDashoffset: 0, duration: 0.55, stagger: { each: 0.035, from: "start" } }, 0.1);
+    // 0.35s — nodes pulse in
+    tl.to(nodes,  { scale: 1, opacity: 1, duration: 0.25, ease: "back.out(2)", stagger: { each: 0.008, from: "center" } }, 0.35);
 
-    // UI reveal
-    tl.to([brand, tagline, counter, progressBar], { opacity: 1, duration: 0.45, ease: "power2.out" }, 0.95);
-    tl.to(words, { yPercent: 0, duration: 0.7, ease: "power4.out", stagger: { each: 0.1 } }, 1.0);
-    tl.to(progressFill, { scaleX: 1, duration: 2.2, ease: "power1.inOut" }, 0.95);
+    // 0.5s — brand + tagline fade in
+    tl.to([brand, tagline], { opacity: 1, duration: 0.35, ease: "power2.out" }, 0.5);
+    // 0.52s — brand words unmask
+    tl.to(words, { yPercent: 0, duration: 0.55, ease: "power4.out", stagger: { each: 0.08 } }, 0.52);
+    // 0.5s — progress bar fills over 1.0s
+    tl.to(progressFill, { scaleX: 1, duration: 1.0, ease: "power1.inOut" }, 0.5);
 
-    const obj = { val: 0 };
-    tl.to(obj, {
-      val: 100, duration: 1.6, ease: "power1.inOut",
-      onUpdate() { if (counter) counter.textContent = String(Math.round(obj.val)); },
-    }, 0.95);
+    // 1.6s — brief hold
+    tl.to({}, { duration: 0.1 });
 
-    // Hold
-    tl.to({}, { duration: 0.15 });
+    // 1.7s — exit: net fades, brand drops
+    tl.to(allLines, { opacity: 0, duration: 0.3, ease: "power2.in", stagger: { each: 0.005, from: "center" } });
+    tl.to(nodes,    { scale: 0, opacity: 0, duration: 0.25, ease: "power2.in", stagger: { each: 0.005, from: "center" } }, "<");
+    tl.to(words,    { yPercent: -105, duration: 0.25, ease: "power3.in", stagger: { each: 0.05, from: "end" } }, "<");
+    tl.to([brand, tagline, progressFill], { opacity: 0, duration: 0.2, ease: "power2.in" }, "<");
 
-    // Exit net
-    tl.to(nodes,    { scale: 0, opacity: 0, duration: 0.4, ease: "power3.in", stagger: { each: 0.007, from: "center" } });
-    tl.to(allLines, { opacity: 0, duration: 0.35, ease: "power2.in", stagger: { each: 0.007, from: "center" } }, "<+0.06");
-    tl.to(words,    { yPercent: -110, duration: 0.3, ease: "power3.in", stagger: { each: 0.06, from: "end" } }, "<");
-    tl.to([tagline, counter, progressBar], { opacity: 0, duration: 0.25, ease: "power2.in" }, "<");
-
-    // ── CRITICAL: fire hero start 0.4s before curtain finishes ──────────
-    // Curtain = 0.9s. Hero fires at curtain+0.5s = 0.4s before curtain ends.
-    // User sees: curtain lifting → hero text already mid-animation. Zero gap.
+    // 2.0s — fire hero animations (0.4s before curtain ends)
     tl.call(callHeroStart);
 
-    // Curtain slides up
+    // 2.0s — curtain slides up (0.7s)
     tl.to(overlay, {
       yPercent: -100,
-      duration: 0.9,
+      duration: 0.7,
       ease: "power4.inOut",
       onComplete: onDismiss,
-    }, "<+0.5");
+    }, "<+0.3");
 
-    // Register play function — layout calls this once hero is also mounted
+    // Register so layout can call tl.play()
     setPlayFn(() => tl.play());
 
     return () => { tl.kill(); };
   }, [onDismiss]);
 
   return (
-    <div ref={overlayRef} className="fixed inset-0 z-[9999] bg-forest-deep overflow-hidden select-none" aria-label="Loading">
-      <svg viewBox={`0 0 ${VW} ${VH}`} preserveAspectRatio="xMidYMid slice"
-        className="absolute inset-0 w-full h-full" fill="none" aria-hidden="true">
+    <div
+      ref={overlayRef}
+      className="fixed inset-0 z-[9999] bg-forest-deep overflow-hidden select-none"
+      aria-label="Loading"
+    >
+      {/* Full-viewport net */}
+      <svg
+        viewBox={`0 0 ${VW} ${VH}`}
+        preserveAspectRatio="xMidYMid slice"
+        className="absolute inset-0 w-full h-full"
+        fill="none"
+        aria-hidden="true"
+      >
         <g ref={hGroupRef}>
-          {H_LINES.map(([x1,y1,x2,y2],i) => <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} pathLength="1" stroke="rgba(245,158,11,0.2)" strokeWidth="0.9" strokeLinecap="round" />)}
+          {H_LINES.map(([x1,y1,x2,y2], i) => (
+            <line key={i} x1={x1} y1={y1} x2={x2} y2={y2}
+              pathLength="1" stroke="rgba(245,158,11,0.18)" strokeWidth="1" strokeLinecap="round" />
+          ))}
         </g>
         <g ref={vGroupRef}>
-          {V_LINES.map(([x1,y1,x2,y2],i) => <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} pathLength="1" stroke="rgba(245,158,11,0.2)" strokeWidth="0.9" strokeLinecap="round" />)}
-        </g>
-        <g ref={dGroupRef}>
-          {D_LINES.map(([x1,y1,x2,y2],i) => <line key={i} x1={x1} y1={y1} x2={x2} y2={y2} pathLength="1" stroke="rgba(245,158,11,0.12)" strokeWidth="0.6" strokeLinecap="round" />)}
+          {V_LINES.map(([x1,y1,x2,y2], i) => (
+            <line key={i} x1={x1} y1={y1} x2={x2} y2={y2}
+              pathLength="1" stroke="rgba(245,158,11,0.18)" strokeWidth="1" strokeLinecap="round" />
+          ))}
         </g>
         <g ref={nodesGroupRef}>
-          {NODES.map(([cx,cy],i) => <circle key={i} cx={cx} cy={cy} r="3.5" fill="rgba(245,158,11,0.5)" />)}
+          {NODES.map(([cx,cy], i) => (
+            <circle key={i} cx={cx} cy={cy} r="3" fill="rgba(245,158,11,0.45)" />
+          ))}
         </g>
       </svg>
 
-      <div className="absolute inset-0 pointer-events-none" style={{ background: "radial-gradient(ellipse 65% 65% at 50% 50%, transparent 25%, rgba(7,31,24,0.8) 100%)" }} />
+      {/* Vignette */}
+      <div className="absolute inset-0 pointer-events-none" style={{
+        background: "radial-gradient(ellipse 70% 70% at 50% 50%, transparent 20%, rgba(7,31,24,0.85) 100%)",
+      }} />
 
-      <div className="absolute bottom-12 left-10 md:left-16 z-10">
-        <div ref={brandRef} className="mb-2.5">
-          <div className="flex gap-x-[0.28em]">
+      {/* Brand — bottom left */}
+      <div className="absolute bottom-10 left-10 md:left-14 z-10">
+        <div ref={brandRef} className="mb-2" style={{ opacity: 0 }}>
+          <div className="flex gap-x-[0.25em] overflow-hidden">
             {BRAND_WORDS.map((word, i) => (
               <span key={i} className="inline-block overflow-hidden leading-none">
-                <span ref={(el) => { wordRefs.current[i] = el; }}
-                  className="inline-block font-display font-bold text-ivory text-[clamp(1.8rem,3.8vw,3rem)] tracking-[-0.025em] leading-none">
+                <span
+                  ref={(el) => { wordRefs.current[i] = el; }}
+                  className="inline-block font-display font-bold text-ivory text-[clamp(2rem,4vw,3.2rem)] tracking-[-0.025em] leading-none"
+                >
                   {word}
                 </span>
               </span>
             ))}
           </div>
         </div>
-        <p ref={taglineRef} className="text-ivory/30 text-[10px] tracking-[0.28em] uppercase font-medium">
+        <p ref={taglineRef} className="text-ivory/30 text-[10px] tracking-[0.25em] uppercase font-medium" style={{ opacity: 0 }}>
           Quality · Safety · Service · Since 2016
         </p>
       </div>
 
-      <div className="absolute bottom-10 right-10 md:right-16 z-10 flex items-end gap-1 leading-none">
-        <span ref={counterRef} className="font-display font-bold text-[clamp(4rem,7vw,6rem)] text-ivory/8 leading-none tabular-nums">0</span>
-        <span className="font-display font-bold text-[clamp(1.2rem,2.5vw,2rem)] text-ivory/8 leading-none mb-1">%</span>
-      </div>
-
-      <div ref={progressBarRef} className="absolute bottom-0 left-0 right-0 h-[2px] bg-ivory/5 z-10">
+      {/* Progress — full-width bottom */}
+      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-ivory/8 z-10">
         <div ref={progressFillRef} className="h-full bg-brass" />
       </div>
     </div>

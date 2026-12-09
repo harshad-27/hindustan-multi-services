@@ -13,34 +13,27 @@ function WebsiteShell({ children }: { children: React.ReactNode }) {
   const { markLoaderDone } = useLoader();
   const [loaderUnmounted, setLoaderUnmounted] = useState(false);
 
-  // Lock scroll immediately
   useEffect(() => {
+    // Lock scroll during loader
     document.body.style.overflow = "hidden";
-    return () => { document.body.style.overflow = ""; };
-  }, []);
 
-  // After first paint — both loader and hero useEffects have run,
-  // refs are populated, setHeroStart and setPlayFn are registered.
-  // Use rAF to ensure we're past the paint, then play.
-  useEffect(() => {
-    // Two rAFs: first ensures paint, second ensures all useEffects ran
-    let raf1: number, raf2: number;
-    raf1 = requestAnimationFrame(() => {
-      raf2 = requestAnimationFrame(() => {
-        playIntro();
-      });
+    // Single rAF — all child useEffects (loader + hero) run synchronously
+    // before the browser's next paint, so by the time rAF fires they're done
+    const raf = requestAnimationFrame(() => {
+      playIntro();
     });
+
     return () => {
-      cancelAnimationFrame(raf1);
-      cancelAnimationFrame(raf2);
+      cancelAnimationFrame(raf);
+      document.body.style.overflow = "";
       resetBridge();
     };
   }, []);
 
   const handleDismiss = useCallback(() => {
     document.body.style.overflow = "";
-    markLoaderDone();
-    setLoaderUnmounted(true);
+    markLoaderDone();         // starts Lenis
+    setLoaderUnmounted(true); // removes loader DOM
   }, [markLoaderDone]);
 
   return (
