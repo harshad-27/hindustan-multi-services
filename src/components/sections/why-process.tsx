@@ -140,7 +140,7 @@ export function ProcessSection() {
       />
 
       <div className="container-site relative z-10">
-        <div ref={headRef} className="mb-16">
+        <div ref={headRef} className="mb-10">
           <LineReveal className="mb-4">
             <p className="label-eyebrow text-brass/80">How It Works</p>
           </LineReveal>
@@ -157,7 +157,7 @@ export function ProcessSection() {
             <div
               key={step.num}
               data-step
-              className="group pt-8 pb-4 lg:pr-10 border-b lg:border-b-0 lg:border-r border-ivory/10 last:border-r-0 last:border-b-0"
+              className="group pt-8 pb-6 lg:px-8 first:pl-0 border-b lg:border-b-0 lg:border-r border-ivory/10 last:border-r-0 last:border-b-0 last:pr-0"
             >
               <span className="text-[11px] font-bold text-brass/60 tracking-widest block mb-6">{step.num}</span>
               <h3 className="font-heading font-semibold text-ivory text-[15px] mb-3 leading-snug">{step.title}</h3>
