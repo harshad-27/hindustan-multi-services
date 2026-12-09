@@ -205,7 +205,7 @@ export function ProductCategoriesSection() {
   return (
     <div ref={sectionRef} className="bg-ivory overflow-hidden" style={{ height: "100svh" }}>
       {/* Section header — fixed inside pinned section */}
-      <div ref={headerRef} className="container-site pt-16 pb-8 flex items-end justify-between">
+      <div ref={headerRef} className="container-site pt-16 pb-8">
         <div>
           <LineReveal className="mb-3">
             <p className="label-eyebrow">What We Offer</p>
@@ -218,15 +218,12 @@ export function ProductCategoriesSection() {
             stagger={0.06}
           />
         </div>
-        <p className="hidden md:block text-muted text-[13px] max-w-[220px] text-right leading-relaxed">
-          Drag or scroll to explore all categories
-        </p>
       </div>
 
       {/* Horizontal track */}
       <div
         ref={trackRef}
-        className="flex gap-px bg-border pl-[max(1.25rem,calc((100vw-1280px)/2+4rem))] pr-8"
+        className="flex gap-px bg-border pl-[1.25rem] sm:pl-[2rem] lg:pl-[3rem] xl:pl-[max(4rem,calc((100vw-1280px)/2+4rem))] pr-[1.25rem] sm:pr-[2rem] lg:pr-[3rem] xl:pr-[max(4rem,calc((100vw-1280px)/2+4rem))]"
         style={{ cursor: "grab", willChange: "transform", width: "max-content" }}
       >
         {PRODUCT_CATEGORIES.map((cat, i) => (
