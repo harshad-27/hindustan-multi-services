@@ -10,8 +10,9 @@ export function SafetyNetCanvas() {
     const mount = mountRef.current;
     if (!mount) return;
 
-    let W = mount.clientWidth;
-    let H = mount.clientHeight;
+    // Use window dimensions directly — section is always 100vw
+    let W = window.innerWidth;
+    let H = mount.clientHeight || window.innerHeight;
 
     // ── Option B: 1 unit = 1 pixel ───────────────────────────────────────────
     // fov is calculated so that at cameraZ distance, the viewport is exactly W×H px
@@ -154,8 +155,8 @@ export function SafetyNetCanvas() {
 
     // ── Resize ────────────────────────────────────────────────────────────────
     const onResize = () => {
-      W = mount.clientWidth;
-      H = mount.clientHeight;
+      W = window.innerWidth;
+      H = mount.clientHeight || window.innerHeight;
 
       camera.fov = makeFov(H);
       camera.aspect = W / H;
