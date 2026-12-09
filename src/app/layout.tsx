@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Manrope } from "next/font/google";
+import { DM_Sans, Manrope, Playfair_Display } from "next/font/google";
 import "@/styles/globals.css";
 import { siteConfig } from "@/config/site";
 import { LocalBusinessSchema } from "@/components/seo/structured-data";
@@ -14,7 +14,15 @@ const dmSans = DM_Sans({
 const manrope = Manrope({
   subsets: ["latin"],
   variable: "--font-manrope",
-  weight: ["700", "800"],
+  weight: ["600", "700", "800"],
+  display: "swap",
+});
+
+const playfair = Playfair_Display({
+  subsets: ["latin"],
+  variable: "--font-playfair",
+  weight: ["700", "800", "900"],
+  style: ["normal", "italic"],
   display: "swap",
 });
 
@@ -26,16 +34,15 @@ export const metadata: Metadata = {
   },
   description: siteConfig.description,
   keywords: [
-    "invisible grill",
-    "mosquito mesh",
+    "invisible grill pune",
+    "mosquito mesh pune",
     "crystal folding door",
-    "safety net",
+    "safety net pune",
     "cloth drying system",
-    "pigeon net",
-    "Pune",
+    "pigeon net pune",
     "PCMC",
     "Lonavala",
-    "home safety solutions",
+    "home safety solutions pune",
   ],
   authors: [{ name: siteConfig.name }],
   creator: siteConfig.name,
@@ -52,20 +59,12 @@ export const metadata: Metadata = {
     title: `${siteConfig.name} | ${siteConfig.tagline}`,
     description: siteConfig.description,
   },
-  robots: {
-    index: true,
-    follow: true,
-    googleBot: { index: true, follow: true },
-  },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true } },
 };
 
-export default function RootLayout({
-  children,
-}: {
-  children: React.ReactNode;
-}) {
+export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${manrope.variable}`}>
+    <html lang="en" className={`${dmSans.variable} ${manrope.variable} ${playfair.variable}`}>
       <head>
         <LocalBusinessSchema />
       </head>
