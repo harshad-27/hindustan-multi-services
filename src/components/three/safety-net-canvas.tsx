@@ -183,7 +183,7 @@ export function SafetyNetCanvas() {
       renderer.dispose();
       lineGeo.dispose(); lineMat.dispose();
       dotGeo.dispose();  dotMat.dispose();
-      if (mount.contains(renderer.domElement)) mount.removeChild(renderer.domElement);
+      mount.innerHTML = "";
     };
   }, []);
 
