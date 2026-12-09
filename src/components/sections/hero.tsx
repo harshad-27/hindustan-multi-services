@@ -1,55 +1,44 @@
 "use client";
 
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, forwardRef, useImperativeHandle } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SafetyNetCanvas } from "@/components/three/safety-net-canvas";
 import { siteConfig } from "@/config/site";
-import { useLoader } from "@/context/loader-context";
+import { registerHeroStart, unregisterHeroStart } from "@/lib/loader-bridge";
 
-function MaskLine({
-  text,
-  className,
-  delay = 0,
-  ready,
-}: {
+// ── MaskLine with imperative handle ──────────────────────────────────────────
+interface MaskLineHandle {
+  start: () => void;
+}
+
+const MaskLine = forwardRef<MaskLineHandle, {
   text: string;
   className?: string;
   delay?: number;
-  ready: boolean;
-}) {
-  const ref = useRef<HTMLDivElement>(null);
+}>(function MaskLine({ text, className, delay = 0 }, ref) {
+  const divRef = useRef<HTMLDivElement>(null);
 
-  // Set initial state on mount — always hidden
   useEffect(() => {
-    const el = ref.current;
+    const el = divRef.current;
     if (!el) return;
     gsap.set(el.querySelectorAll("[data-w]"), { yPercent: 115, skewY: 3, opacity: 0 });
   }, []);
 
-  // Animate when ready — no extra delay beyond what's passed in
-  useEffect(() => {
-    if (!ready) return;
-    const el = ref.current;
-    if (!el) return;
-    const words = el.querySelectorAll<HTMLSpanElement>("[data-w]");
-    if (!words.length) return;
-
-    const t = gsap.to(words, {
-      yPercent: 0,
-      skewY: 0,
-      opacity: 1,
-      duration: 1.0,
-      ease: "power4.out",
-      stagger: 0.08,
-      delay,
-    });
-    return () => { t.kill(); };
-  }, [ready, delay]);
+  useImperativeHandle(ref, () => ({
+    start() {
+      const el = divRef.current;
+      if (!el) return;
+      gsap.to(el.querySelectorAll("[data-w]"), {
+        yPercent: 0, skewY: 0, opacity: 1,
+        duration: 1.0, ease: "power4.out",
+        stagger: 0.08, delay,
+      });
+    },
+  }));
 
   return (
-    <div ref={ref} className={className} aria-label={text}>
+    <div ref={divRef} className={className} aria-label={text}>
       {text.split(" ").map((word, i) => (
         <span key={i} className="inline-block overflow-hidden leading-[0.95] mr-[0.22em] last:mr-0">
           <span data-w className="inline-block">{word}</span>
@@ -57,10 +46,10 @@ function MaskLine({
       ))}
     </div>
   );
-}
+});
 
+// ── HeroSection ───────────────────────────────────────────────────────────────
 export function HeroSection() {
-  const { loaderDone } = useLoader();
   const sectionRef    = useRef<HTMLElement>(null);
   const contentRef    = useRef<HTMLDivElement>(null);
   const eyebrowRef    = useRef<HTMLDivElement>(null);
@@ -68,8 +57,11 @@ export function HeroSection() {
   const ctaRef        = useRef<HTMLDivElement>(null);
   const statsRef      = useRef<HTMLDivElement>(null);
   const scrollHintRef = useRef<HTMLDivElement>(null);
+  const line1Ref      = useRef<MaskLineHandle>(null);
+  const line2Ref      = useRef<MaskLineHandle>(null);
+  const line3Ref      = useRef<MaskLineHandle>(null);
 
-  // Set all hero elements hidden immediately on mount
+  // Set all elements hidden immediately
   useEffect(() => {
     gsap.set(
       [eyebrowRef.current, subRef.current, ctaRef.current, statsRef.current, scrollHintRef.current],
@@ -77,21 +69,25 @@ export function HeroSection() {
     );
   }, []);
 
-  // When loaderDone flips — start hero animations immediately, no extra delay
   useEffect(() => {
-    if (!loaderDone) return;
+    // Register direct callback — called by loader timeline, zero React overhead
+    registerHeroStart(() => {
+      // Fire mask lines immediately
+      line1Ref.current?.start();
+      line2Ref.current?.start();
+      line3Ref.current?.start();
 
-    const ctx = gsap.context(() => {
+      // Cascade the rest
       const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.to(eyebrowRef.current,    { opacity: 1, y: 0, duration: 0.6  }, 0)
+        .to(subRef.current,        { opacity: 1, y: 0, duration: 0.65 }, 0.9)
+        .to(ctaRef.current,        { opacity: 1, y: 0, duration: 0.55 }, 1.1)
+        .to(statsRef.current,      { opacity: 1, y: 0, duration: 0.55 }, 1.25)
+        .to(scrollHintRef.current, { opacity: 1, y: 0, duration: 0.45 }, 1.5);
+    });
 
-      // Eyebrow fires immediately when loaderDone — no delay
-      tl.to(eyebrowRef.current,    { opacity: 1, y: 0, duration: 0.6 }, 0)
-        .to(subRef.current,        { opacity: 1, y: 0, duration: 0.65 }, 1.0)
-        .to(ctaRef.current,        { opacity: 1, y: 0, duration: 0.55 }, 1.2)
-        .to(statsRef.current,      { opacity: 1, y: 0, duration: 0.55 }, 1.35)
-        .to(scrollHintRef.current, { opacity: 1, y: 0, duration: 0.45 }, 1.6);
-
-      // Parallax scrub
+    // Parallax scrub — independent of loader
+    const ctx = gsap.context(() => {
       gsap.to(contentRef.current, {
         yPercent: 16,
         ease: "none",
@@ -104,8 +100,11 @@ export function HeroSection() {
       });
     }, sectionRef);
 
-    return () => ctx.revert();
-  }, [loaderDone]);
+    return () => {
+      unregisterHeroStart();
+      ctx.revert();
+    };
+  }, []);
 
   return (
     <section
@@ -129,24 +128,9 @@ export function HeroSection() {
           </div>
 
           <div className="mb-10">
-            <MaskLine
-              text="Safety"
-              delay={0}
-              ready={loaderDone}
-              className="font-display text-[clamp(3.5rem,9vw,7.5rem)] text-ivory tracking-[-0.03em]"
-            />
-            <MaskLine
-              text="& Space"
-              delay={0.14}
-              ready={loaderDone}
-              className="font-display italic text-[clamp(3.5rem,9vw,7.5rem)] text-brass tracking-[-0.03em]"
-            />
-            <MaskLine
-              text="Solutions."
-              delay={0.28}
-              ready={loaderDone}
-              className="font-display text-[clamp(3.5rem,9vw,7.5rem)] text-ivory tracking-[-0.03em]"
-            />
+            <MaskLine ref={line1Ref} text="Safety"     delay={0}    className="font-display text-[clamp(3.5rem,9vw,7.5rem)] text-ivory tracking-[-0.03em]" />
+            <MaskLine ref={line2Ref} text="& Space"    delay={0.14} className="font-display italic text-[clamp(3.5rem,9vw,7.5rem)] text-brass tracking-[-0.03em]" />
+            <MaskLine ref={line3Ref} text="Solutions." delay={0.28} className="font-display text-[clamp(3.5rem,9vw,7.5rem)] text-ivory tracking-[-0.03em]" />
           </div>
 
           <p ref={subRef} className="text-ivory/55 text-[15px] md:text-[17px] leading-relaxed max-w-[460px] mb-10">
@@ -175,9 +159,9 @@ export function HeroSection() {
 
           <div ref={statsRef} className="flex flex-wrap gap-10">
             {[
-              { value: "8+", label: "Years in Pune" },
-              { value: "500+", label: "Homes Secured" },
-              { value: "12+", label: "Product Types" },
+              { value: "8+",   label: "Years in Pune"   },
+              { value: "500+", label: "Homes Secured"   },
+              { value: "12+",  label: "Product Types"   },
             ].map((s) => (
               <div key={s.label} className="flex flex-col gap-1.5">
                 <span className="font-display font-bold text-[2.4rem] text-brass leading-none">{s.value}</span>

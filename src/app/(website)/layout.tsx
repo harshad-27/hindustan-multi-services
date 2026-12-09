@@ -12,18 +12,15 @@ function WebsiteShell({ children }: { children: React.ReactNode }) {
   const { markLoaderDone } = useLoader();
   const [loaderUnmounted, setLoaderUnmounted] = useState(false);
 
-  // Lock scroll on mount, unlock when loader exits
   useEffect(() => {
     document.body.style.overflow = "hidden";
-    return () => {
-      document.body.style.overflow = "";
-    };
+    return () => { document.body.style.overflow = ""; };
   }, []);
 
   const handleLoaderComplete = useCallback(() => {
     document.body.style.overflow = "";
-    markLoaderDone();
-    setLoaderUnmounted(true);
+    markLoaderDone();        // starts Lenis
+    setLoaderUnmounted(true); // removes loader from DOM
   }, [markLoaderDone]);
 
   return (
