@@ -20,12 +20,16 @@ const MaskLine = forwardRef<MaskLineHandle, {
     start() {
       const el = divRef.current;
       if (!el) return;
+      // Reveal container, then animate words up from their CSS initial position
       gsap.set(el, { opacity: 1 });
-      gsap.fromTo(
-        el.querySelectorAll("[data-w]"),
-        { yPercent: 115, skewY: 3 },
-        { yPercent: 0, skewY: 0, duration: 1.0, ease: "power4.out", stagger: 0.08, delay }
-      );
+      gsap.to(el.querySelectorAll("[data-w]"), {
+        yPercent: 0,
+        skewY: 0,
+        duration: 1.0,
+        ease: "power4.out",
+        stagger: 0.08,
+        delay,
+      });
     },
   }));
 
@@ -33,7 +37,7 @@ const MaskLine = forwardRef<MaskLineHandle, {
     <div ref={divRef} className={className} aria-label={text} style={{ opacity: 0 }}>
       {text.split(" ").map((word, i) => (
         <span key={i} className="inline-block overflow-hidden leading-[0.95] mr-[0.22em] last:mr-0">
-          <span data-w className="inline-block">{word}</span>
+          <span data-w className="inline-block" style={{ transform: "translateY(115%) skewY(3deg)" }}>{word}</span>
         </span>
       ))}
     </div>
@@ -56,16 +60,19 @@ export function HeroSection() {
     // Register hero start — called directly by loader GSAP timeline
     // Synchronous, zero React overhead
     setHeroStart(() => {
-      // All fire immediately when curtain starts lifting
-      line1Ref.current?.start();
-      line2Ref.current?.start();
-      line3Ref.current?.start();
+      // Curtain: power3.out, 0.6s duration
+      // 50% viewport revealed at t=0.08s — text must be animating from frame 0
+      // Eyebrow + lines: delay 0 — already in motion when curtain reveals them
+      // Sub/CTA/stats: after curtain fully gone (0.6s)
+      line1Ref.current?.start();  // delay 0
+      line2Ref.current?.start();  // delay 0.14
+      line3Ref.current?.start();  // delay 0.28
 
-      gsap.to(eyebrowRef.current,    { opacity: 1, y: 0, duration: 0.5,  ease: "power3.out" });
-      gsap.to(subRef.current,        { opacity: 1, y: 0, duration: 0.55, ease: "power3.out", delay: 0.7  });
-      gsap.to(ctaRef.current,        { opacity: 1, y: 0, duration: 0.5,  ease: "power3.out", delay: 0.9  });
-      gsap.to(statsRef.current,      { opacity: 1, y: 0, duration: 0.5,  ease: "power3.out", delay: 1.05 });
-      gsap.to(scrollHintRef.current, { opacity: 1, y: 0, duration: 0.4,  ease: "power3.out", delay: 1.3  });
+      gsap.to(eyebrowRef.current,    { opacity: 1, y: 0, duration: 0.5,  ease: "power3.out", delay: 0    });
+      gsap.to(subRef.current,        { opacity: 1, y: 0, duration: 0.55, ease: "power3.out", delay: 0.65 });
+      gsap.to(ctaRef.current,        { opacity: 1, y: 0, duration: 0.5,  ease: "power3.out", delay: 0.82 });
+      gsap.to(statsRef.current,      { opacity: 1, y: 0, duration: 0.5,  ease: "power3.out", delay: 0.96 });
+      gsap.to(scrollHintRef.current, { opacity: 1, y: 0, duration: 0.4,  ease: "power3.out", delay: 1.15 });
     });
 
     // Parallax scrub — independent

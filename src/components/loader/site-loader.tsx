@@ -84,10 +84,10 @@ export function SiteLoader({ onDismiss }: { onDismiss: () => void }) {
     tl.call(callHeroStart);
     tl.to(overlay, {
       yPercent: -100,
-      duration: 0.65,
-      ease: "power2.inOut",   // moves immediately from frame 1, no slow start
+      duration: 0.6,
+      ease: "power3.out",
       onComplete: onDismiss,
-    }, "<");                   // "<" = same position as tl.call, zero gap
+    }, "<");
 
     // Register so layout can call tl.play()
     setPlayFn(() => tl.play());
