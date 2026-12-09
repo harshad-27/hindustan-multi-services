@@ -43,7 +43,7 @@ export function SafetyNetCanvas() {
     }
 
     const lineGeo = new THREE.BufferGeometry().setFromPoints(linePts);
-    const lineMat = new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.15 });
+    const lineMat = new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.28 });
     const netLines = new THREE.LineSegments(lineGeo, lineMat);
     scene.add(netLines);
 
@@ -52,7 +52,7 @@ export function SafetyNetCanvas() {
     const dotArr = new Float32Array(origPos.length * 3);
     origPos.forEach((p, i) => { dotArr[i*3]=p.x; dotArr[i*3+1]=p.y; dotArr[i*3+2]=p.z; });
     dotGeo.setAttribute("position", new THREE.BufferAttribute(dotArr, 3));
-    const dotMat = new THREE.PointsMaterial({ color: 0xf59e0b, size: 0.045, transparent: true, opacity: 0.55, sizeAttenuation: true });
+    const dotMat = new THREE.PointsMaterial({ color: 0xf59e0b, size: 0.05, transparent: true, opacity: 0.7, sizeAttenuation: true });
     const dots = new THREE.Points(dotGeo, dotMat);
     scene.add(dots);
 

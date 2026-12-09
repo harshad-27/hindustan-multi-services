@@ -46,22 +46,22 @@ export function HeroSection() {
       style={{ height: "calc(100svh - var(--header-h, 104px))" }}
     >
       <div className="absolute inset-0 z-0"><SafetyNetCanvas /></div>
-      <div className="absolute inset-0 z-[1] bg-gradient-to-r from-forest-deep/94 via-forest-deep/60 to-transparent pointer-events-none" />
-      <div className="absolute inset-0 z-[1] bg-gradient-to-t from-forest-deep/80 via-transparent to-transparent pointer-events-none" />
+      <div className="absolute inset-0 z-[1] bg-gradient-to-r from-forest-deep/92 via-forest-deep/40 to-transparent pointer-events-none" />
+      <div className="absolute inset-0 z-[1] bg-gradient-to-t from-forest-deep/70 via-transparent to-transparent pointer-events-none" />
 
-      {/* Content — flex column, top eyebrow, headline middle-bottom, sub+cta+stats at bottom */}
-      <div className="relative z-10 h-full container-site flex flex-col justify-between py-10">
+      {/* Content */}
+      <div className="relative z-10 h-full container-site flex flex-col pt-8 pb-8">
 
         {/* Eyebrow */}
-        <div ref={eyebrowRef} className="flex items-center gap-3">
+        <div ref={eyebrowRef} className="flex items-center gap-3 mb-auto">
           <span className="w-8 h-px bg-brass shrink-0" />
           <span className="label-eyebrow text-brass/70">
             Pune · PCMC · Lonavala · Est. {siteConfig.established}
           </span>
         </div>
 
-        {/* Headline — anchored to bottom of middle space */}
-        <div className="flex-1 flex items-end pb-8">
+        {/* Headline — sits in the middle, pushed down by eyebrow's mb-auto */}
+        <div className="mt-auto mb-6">
           <div>
             <div ref={line1Ref} className="font-display text-[clamp(3rem,7.5vw,6.5rem)] text-ivory tracking-[-0.03em] leading-[0.95]">
               Safety
@@ -75,7 +75,7 @@ export function HeroSection() {
           </div>
         </div>
 
-        {/* Bottom — sub + CTA left, stats right */}
+        {/* Bottom */}
         <div ref={bottomRef} className="grid grid-cols-1 md:grid-cols-[1fr_auto] gap-5 items-end">
           <div>
             <p className="text-ivory/45 text-[13px] leading-relaxed max-w-[360px] mb-5">
