@@ -125,13 +125,13 @@ export function SafetyNetCanvas() {
         const dist = Math.sqrt(dx * dx + dy * dy);
 
         // Ambient wave — always present, slow
-        const wave = Math.sin(dist * 0.03 - t * 1.8) * 18 * Math.exp(-dist * 0.003);
+        const wave = Math.sin(dist * 0.03 - t * 1.8) * 8 * Math.exp(-dist * 0.004);
 
-        // Mouse ripple — Z push visible as perspective bulge
-        const ripple = Math.exp(-dist / INFLUENCE) * 120 * Math.sin(dist * 0.04 - t * 5.0);
+        // Mouse proximity — smooth subtle Z push
+        const ripple = Math.exp(-dist / INFLUENCE) * 30 * Math.sin(dist * 0.025 - t * 2.5);
 
-        // Drag — strong pull toward camera
-        const pull = ptr.drag * Math.exp(-dist / (INFLUENCE * 0.8)) * 200;
+        // Drag — gentle pull toward camera
+        const pull = ptr.drag * Math.exp(-dist / (INFLUENCE * 0.8)) * 55;
 
         attr.setXYZ(i, o.x, o.y, wave + ripple + pull);
       }
