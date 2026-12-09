@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
+import { TransitionLink } from "@/components/transitions/transition-link";
 import { gsap } from "gsap";
 import { siteConfig } from "@/config/site";
 import { SplitTextReveal, LineReveal } from "@/components/gsap/split-text";
@@ -57,7 +57,7 @@ export function CTASection() {
 
           {/* Right — actions */}
           <div ref={rightRef} className="py-20 lg:py-28 lg:pl-16 flex flex-col justify-center gap-5">
-            <Link
+            <TransitionLink
               href="/book-site-visit"
               className="group flex items-center justify-between bg-brass text-charcoal px-7 py-5 hover:bg-brass-hover transition-colors duration-200"
             >
@@ -65,7 +65,7 @@ export function CTASection() {
               <svg className="w-5 h-5 group-hover:translate-x-1 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
               </svg>
-            </Link>
+            </TransitionLink>
             <a
               href={`tel:${siteConfig.phone}`}
               className="group flex items-center justify-between border border-ivory/15 text-ivory/60 px-7 py-5 hover:border-ivory/30 hover:text-ivory transition-all duration-200"

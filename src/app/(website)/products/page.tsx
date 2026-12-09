@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { TransitionLink } from "@/components/transitions/transition-link";
 import { PRODUCTS, PRODUCT_CATEGORIES } from "@/constants/products";
 import { siteConfig } from "@/config/site";
 
@@ -28,7 +28,7 @@ async function ProductsContent({ searchParams }: { searchParams: Promise<{ categ
         <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,1) 1px, transparent 1px)", backgroundSize: "36px 36px" }} />
         <div className="container-site relative z-10">
           <nav className="flex items-center gap-2 text-ivory/40 text-[12px] font-medium mb-8">
-            <Link href="/" className="hover:text-ivory/70 transition-colors">Home</Link>
+            <TransitionLink href="/" className="hover:text-ivory/70 transition-colors">Home</TransitionLink>
             <span>/</span>
             <span className="text-ivory/70">Products</span>
           </nav>
@@ -51,16 +51,16 @@ async function ProductsContent({ searchParams }: { searchParams: Promise<{ categ
             <aside className="lg:w-52 shrink-0">
               <p className="text-[11px] font-bold text-muted uppercase tracking-[0.15em] mb-4">Categories</p>
               <nav className="flex flex-row lg:flex-col gap-1.5 flex-wrap">
-                <Link
+                <TransitionLink
                   href="/products"
                   className={`text-[13px] font-medium px-4 py-2.5 rounded-xl transition-all duration-200 ${
                     !category ? "bg-forest text-ivory shadow-sm" : "text-ink hover:bg-white hover:text-forest hover:shadow-sm"
                   }`}
                 >
                   All Products
-                </Link>
+                </TransitionLink>
                 {PRODUCT_CATEGORIES.map((cat) => (
-                  <Link
+                  <TransitionLink
                     key={cat.slug}
                     href={`/products?category=${cat.slug}`}
                     className={`text-[13px] font-medium px-4 py-2.5 rounded-xl transition-all duration-200 ${
@@ -68,7 +68,7 @@ async function ProductsContent({ searchParams }: { searchParams: Promise<{ categ
                     }`}
                   >
                     {cat.label}
-                  </Link>
+                  </TransitionLink>
                 ))}
               </nav>
             </aside>
@@ -84,7 +84,7 @@ async function ProductsContent({ searchParams }: { searchParams: Promise<{ categ
                 {filtered.map((product) => {
                   const catLabel = PRODUCT_CATEGORIES.find((c) => c.slug === product.category)?.label;
                   return (
-                    <Link
+                    <TransitionLink
                       key={product.slug}
                       href={`/products/${product.slug}`}
                       className="group block bg-white rounded-2xl overflow-hidden border border-border hover:border-forest/20 hover:shadow-xl hover:shadow-forest/8 transition-all duration-400 hover:-translate-y-1"
@@ -111,7 +111,7 @@ async function ProductsContent({ searchParams }: { searchParams: Promise<{ categ
                           </svg>
                         </span>
                       </div>
-                    </Link>
+                    </TransitionLink>
                   );
                 })}
               </div>

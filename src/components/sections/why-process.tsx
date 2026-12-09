@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
+import { TransitionLink } from "@/components/transitions/transition-link";
 import { gsap } from "gsap";
 import { SplitTextReveal, LineReveal } from "@/components/gsap/split-text";
 
@@ -60,7 +60,7 @@ export function WhyUsSection() {
             <p className="text-muted text-[14px] leading-relaxed mb-8 max-w-[320px]">
               Since 2016, we've helped families across Pune make their homes safer and more beautiful — with products we manufacture ourselves.
             </p>
-            <Link
+            <TransitionLink
               href="/about"
               className="inline-flex items-center gap-2 text-[12px] font-bold text-forest uppercase tracking-[0.12em] hover:opacity-60 transition-opacity duration-200"
             >
@@ -68,7 +68,7 @@ export function WhyUsSection() {
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
               </svg>
-            </Link>
+            </TransitionLink>
           </div>
 
           <div ref={listRef} className="border-t border-border">

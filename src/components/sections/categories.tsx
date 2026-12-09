@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
+import { TransitionLink } from "@/components/transitions/transition-link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PRODUCT_CATEGORIES } from "@/constants/products";
@@ -230,7 +230,7 @@ export function ProductCategoriesSection() {
         style={{ cursor: "grab", willChange: "transform", width: "max-content" }}
       >
         {PRODUCT_CATEGORIES.map((cat, i) => (
-          <Link
+          <TransitionLink
             key={cat.slug}
             href={`/products?category=${cat.slug}`}
             className="group flex-shrink-0 w-[320px] md:w-[380px] bg-white hover:bg-forest transition-colors duration-500 flex flex-col" data-cat-panel
@@ -266,7 +266,7 @@ export function ProductCategoriesSection() {
                 {categoryDescriptions[cat.slug]}
               </p>
             </div>
-          </Link>
+          </TransitionLink>
         ))}
       </div>
     </div>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import Link from "next/link";
+import { TransitionLink } from "@/components/transitions/transition-link";
 import { gsap } from "gsap";
 import { PRODUCTS, PRODUCT_CATEGORIES } from "@/constants/products";
 import { SplitTextReveal, LineReveal } from "@/components/gsap/split-text";
@@ -48,7 +48,7 @@ export function FeaturedProductsSection() {
               stagger={0.07}
             />
           </div>
-          <Link
+          <TransitionLink
             href="/products"
             className="hidden sm:inline-flex items-center gap-2 text-[12px] font-bold text-forest uppercase tracking-[0.12em] hover:opacity-60 transition-opacity duration-200"
           >
@@ -56,7 +56,7 @@ export function FeaturedProductsSection() {
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
             </svg>
-          </Link>
+          </TransitionLink>
         </div>
 
         {/* 2-col grid — left: large feature, right: stacked list */}
@@ -65,7 +65,7 @@ export function FeaturedProductsSection() {
             const catLabel = PRODUCT_CATEGORIES.find((c) => c.slug === product.category)?.label;
             const isLarge = i === 0;
             return (
-              <Link
+              <TransitionLink
                 key={product.slug}
                 data-item
                 href={`/products/${product.slug}`}
@@ -117,18 +117,18 @@ export function FeaturedProductsSection() {
                     </svg>
                   </div>
                 )}
-              </Link>
+              </TransitionLink>
             );
           })}
         </div>
 
         <div className="mt-6 sm:hidden">
-          <Link href="/products" className="text-[12px] font-bold text-forest uppercase tracking-[0.12em] inline-flex items-center gap-2 hover:opacity-60 transition-opacity">
+          <TransitionLink href="/products" className="text-[12px] font-bold text-forest uppercase tracking-[0.12em] inline-flex items-center gap-2 hover:opacity-60 transition-opacity">
             View All Products
             <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
             </svg>
-          </Link>
+          </TransitionLink>
         </div>
       </div>
     </section>

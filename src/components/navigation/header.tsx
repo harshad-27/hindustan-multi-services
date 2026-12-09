@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import Link from "next/link";
+import { TransitionLink } from "@/components/transitions/transition-link";
 import { usePathname } from "next/navigation";
 import { Menu, X, Phone } from "lucide-react";
 import { gsap } from "gsap";
@@ -72,7 +73,7 @@ export function Header() {
           <div className="flex h-[68px] items-center justify-between gap-8">
 
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-3 shrink-0 group">
+            <TransitionLink href="/" className="flex items-center gap-3 shrink-0 group">
               <div className="relative w-9 h-9 bg-forest rounded-xl flex items-center justify-center overflow-hidden">
                 <span className="font-display font-black text-brass text-base leading-none">H</span>
                 <div className="absolute inset-0 bg-forest-light opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
@@ -85,7 +86,7 @@ export function Header() {
                   Since 2016
                 </span>
               </div>
-            </Link>
+            </TransitionLink>
 
             {/* Desktop Nav */}
             <nav className="hidden lg:flex items-center gap-1 flex-1 justify-center">
@@ -119,31 +120,30 @@ export function Header() {
                       "absolute top-full left-1/2 -translate-x-1/2 mt-2 w-72 bg-white rounded-2xl shadow-2xl shadow-charcoal/10 border border-border/60 py-3 z-50 transition-all duration-200 origin-top",
                       productsOpen ? "opacity-100 scale-100 pointer-events-auto" : "opacity-0 scale-95 pointer-events-none"
                     )}>
-                      <Link
-                        href="/products"
+                      <TransitionLink href="/products"
                         className="flex items-center justify-between px-5 py-3 text-[13px] font-semibold text-forest hover:bg-forest-mist transition-colors rounded-lg mx-2"
                       >
                         All Products
                         <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                           <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
                         </svg>
-                      </Link>
+                      </TransitionLink>
                       <div className="h-px bg-border/60 mx-4 my-2" />
                       <div className="grid grid-cols-2 gap-0.5 px-2">
                         {PRODUCT_CATEGORIES.map((cat) => (
-                          <Link
+                          <TransitionLink
                             key={cat.slug}
                             href={`/products?category=${cat.slug}`}
                             className="px-3 py-2.5 text-[12px] text-ink hover:text-forest hover:bg-forest-mist rounded-lg transition-colors leading-snug"
                           >
                             {cat.label}
-                          </Link>
+                          </TransitionLink>
                         ))}
                       </div>
                     </div>
                   </div>
                 ) : (
-                  <Link
+                  <TransitionLink
                     key={link.href}
                     href={link.href}
                     className={cn(
@@ -157,7 +157,7 @@ export function Header() {
                     {pathname === link.href && (
                       <span className="absolute bottom-1 left-4 right-4 h-[2px] bg-forest rounded-full" />
                     )}
-                  </Link>
+                  </TransitionLink>
                 )
               )}
             </nav>
@@ -171,12 +171,11 @@ export function Header() {
                 <Phone className="w-3.5 h-3.5" />
                 {siteConfig.phoneDisplay}
               </a>
-              <Link
-                href="/book-site-visit"
+              <TransitionLink href="/book-site-visit"
                 className="bg-forest text-ivory text-[13px] font-semibold px-5 py-2.5 rounded-xl hover:bg-forest-mid transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-px"
               >
                 Book Site Visit
-              </Link>
+              </TransitionLink>
             </div>
 
             {/* Mobile toggle */}
@@ -197,7 +196,7 @@ export function Header() {
         )}>
           <nav className="container-site py-5 flex flex-col gap-1">
             {navLinks.map((link) => (
-              <Link
+              <TransitionLink
                 key={link.href}
                 href={link.href}
                 className={cn(
@@ -208,15 +207,14 @@ export function Header() {
                 )}
               >
                 {link.label}
-              </Link>
+              </TransitionLink>
             ))}
             <div className="pt-4 border-t border-border mt-2 flex flex-col gap-2.5">
-              <Link
-                href="/book-site-visit"
+              <TransitionLink href="/book-site-visit"
                 className="w-full text-center bg-forest text-ivory text-[14px] font-semibold px-5 py-3.5 rounded-xl hover:bg-forest-mid transition-colors"
               >
                 Book Site Visit — ₹500
-              </Link>
+              </TransitionLink>
               <a
                 href={`tel:${siteConfig.phone}`}
                 className="w-full text-center border border-border text-ink text-[14px] font-medium px-5 py-3.5 rounded-xl hover:border-forest/30 hover:text-forest transition-colors flex items-center justify-center gap-2"
@@ -246,15 +244,14 @@ export function Header() {
             </svg>
             <span className="text-[10px] font-semibold tracking-wide">WhatsApp</span>
           </a>
-          <Link
-            href="/book-site-visit"
+          <TransitionLink href="/book-site-visit"
             className="flex flex-col items-center gap-1 py-3.5 bg-forest text-ivory hover:bg-forest-mid transition-colors"
           >
             <svg className="w-[18px] h-[18px]" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
               <path strokeLinecap="round" strokeLinejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
             </svg>
             <span className="text-[10px] font-semibold tracking-wide">Book Visit</span>
-          </Link>
+          </TransitionLink>
         </div>
       </div>
     </>

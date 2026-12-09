@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Link from "next/link";
+import { TransitionLink } from "@/components/transitions/transition-link";
 import { gsap } from "gsap";
 import { siteConfig } from "@/config/site";
 import { SplitTextReveal, LineReveal } from "@/components/gsap/split-text";
@@ -51,7 +51,7 @@ export function ServiceAreasSection() {
 
         <div ref={gridRef} className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border">
           {siteConfig.serviceAreas.map((area, i) => (
-            <Link
+            <TransitionLink
               key={area}
               data-panel
               href={`/service-areas/${area.toLowerCase()}`}
@@ -76,7 +76,7 @@ export function ServiceAreasSection() {
                   Full installation and support services available
                 </p>
               </div>
-            </Link>
+            </TransitionLink>
           ))}
         </div>
       </div>

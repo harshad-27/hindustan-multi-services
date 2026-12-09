@@ -8,6 +8,7 @@ import { CustomCursor } from "@/components/gsap/custom-cursor";
 import { SiteLoader } from "@/components/loader/site-loader";
 import { LoaderProvider, useLoader } from "@/context/loader-context";
 import { playIntro, resetBridge } from "@/lib/loader-bridge";
+import { PageTransitionOverlay } from "@/components/transitions/page-transition";
 
 function WebsiteShell({ children }: { children: React.ReactNode }) {
   const { markLoaderDone } = useLoader();
@@ -39,6 +40,7 @@ function WebsiteShell({ children }: { children: React.ReactNode }) {
   return (
     <>
       {!loaderUnmounted && <SiteLoader onDismiss={handleDismiss} />}
+      <PageTransitionOverlay />
       <div className="flex min-h-screen flex-col">
         <Header />
         <main className="flex-1 pb-16 lg:pb-0">{children}</main>

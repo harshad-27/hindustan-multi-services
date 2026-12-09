@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
+import { TransitionLink } from "@/components/transitions/transition-link";
 import { siteConfig } from "@/config/site";
 import { PRODUCTS } from "@/constants/products";
 
@@ -33,7 +34,7 @@ export function Footer() {
 
           {/* Brand */}
           <div className="footer-col opacity-0">
-            <Link href="/" className="flex items-center gap-3 mb-6 group w-fit">
+            <TransitionLink href="/" className="flex items-center gap-3 mb-6 group w-fit">
               <div className="w-9 h-9 bg-brass rounded-xl flex items-center justify-center">
                 <span className="font-display font-black text-charcoal text-base leading-none">H</span>
               </div>
@@ -41,7 +42,7 @@ export function Footer() {
                 <span className="font-heading font-bold text-ivory text-[13px] leading-tight block">Hindustan Multi Services</span>
                 <span className="text-ivory/40 text-[10px] tracking-widest uppercase">Since 2016</span>
               </div>
-            </Link>
+            </TransitionLink>
             <p className="text-ivory/50 text-[13px] leading-relaxed mb-7 max-w-[260px]">
               Modern safety and space-saving solutions for your home. Manufacturing in Pune since 2016.
             </p>
@@ -78,15 +79,15 @@ export function Footer() {
             <ul className="flex flex-col gap-2.5">
               {footerProducts.map((p) => (
                 <li key={p.slug}>
-                  <Link href={`/products/${p.slug}`} className="text-[13px] text-ivory/50 hover:text-brass transition-colors duration-200">
+                  <TransitionLink href={`/products/${p.slug}`} className="text-[13px] text-ivory/50 hover:text-brass transition-colors duration-200">
                     {p.name}
-                  </Link>
+                  </TransitionLink>
                 </li>
               ))}
               <li>
-                <Link href="/products" className="text-[13px] text-brass/80 hover:text-brass transition-colors duration-200 font-medium inline-flex items-center gap-1 mt-1">
+                <TransitionLink href="/products" className="text-[13px] text-brass/80 hover:text-brass transition-colors duration-200 font-medium inline-flex items-center gap-1 mt-1">
                   All products →
-                </Link>
+                </TransitionLink>
               </li>
             </ul>
           </div>
@@ -103,9 +104,9 @@ export function Footer() {
                 { href: "/dealers-builders", label: "Dealers & Builders" },
               ].map((l) => (
                 <li key={l.href}>
-                  <Link href={l.href} className="text-[13px] text-ivory/50 hover:text-brass transition-colors duration-200">
+                  <TransitionLink href={l.href} className="text-[13px] text-ivory/50 hover:text-brass transition-colors duration-200">
                     {l.label}
-                  </Link>
+                  </TransitionLink>
                 </li>
               ))}
             </ul>
@@ -117,13 +118,13 @@ export function Footer() {
             <ul className="flex flex-col gap-2.5 mb-7">
               {siteConfig.serviceAreas.map((area) => (
                 <li key={area}>
-                  <Link href={`/service-areas/${area.toLowerCase()}`} className="text-[13px] text-ivory/50 hover:text-brass transition-colors duration-200">
+                  <TransitionLink href={`/service-areas/${area.toLowerCase()}`} className="text-[13px] text-ivory/50 hover:text-brass transition-colors duration-200">
                     {area}
-                  </Link>
+                  </TransitionLink>
                 </li>
               ))}
             </ul>
-            <Link
+            <TransitionLink
               href="/book-site-visit"
               className="inline-flex items-center gap-2 bg-brass text-charcoal text-[13px] font-bold px-5 py-3 rounded-xl hover:bg-brass-hover transition-all duration-200 hover:-translate-y-px hover:shadow-lg hover:shadow-brass/20"
             >
@@ -131,7 +132,7 @@ export function Footer() {
               <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
               </svg>
-            </Link>
+            </TransitionLink>
           </div>
         </div>
       </div>
@@ -146,9 +147,9 @@ export function Footer() {
               { href: "/terms", label: "Terms" },
               { href: "/site-visit-policy", label: "Site Visit Policy" },
             ].map((l) => (
-              <Link key={l.href} href={l.href} className="text-[11px] text-ivory/30 hover:text-ivory/60 transition-colors duration-200">
+              <TransitionLink key={l.href} href={l.href} className="text-[11px] text-ivory/30 hover:text-ivory/60 transition-colors duration-200">
                 {l.label}
-              </Link>
+              </TransitionLink>
             ))}
           </div>
         </div>

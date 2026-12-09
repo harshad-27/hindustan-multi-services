@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, forwardRef, useImperativeHandle } from "react";
-import Link from "next/link";
+import { TransitionLink } from "@/components/transitions/transition-link";
 import { gsap } from "gsap";
 import { SafetyNetCanvas } from "@/components/three/safety-net-canvas";
 import { siteConfig } from "@/config/site";
@@ -122,17 +122,17 @@ export function HeroSection() {
           </p>
 
           <div ref={ctaRef} className="flex flex-col sm:flex-row gap-3 mb-16" style={hiddenStyle}>
-            <Link href="/book-site-visit"
+            <TransitionLink href="/book-site-visit"
               className="group inline-flex items-center gap-4 bg-brass text-charcoal text-[13px] font-bold px-7 py-4 uppercase tracking-[0.1em] hover:bg-brass-hover transition-colors duration-200">
               Book Free Site Visit
               <svg className="w-4 h-4 group-hover:translate-x-1 transition-transform duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
                 <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
               </svg>
-            </Link>
-            <Link href="/products"
+            </TransitionLink>
+            <TransitionLink href="/products"
               className="inline-flex items-center gap-2 border border-ivory/20 text-ivory/65 text-[13px] font-medium px-7 py-4 uppercase tracking-[0.1em] hover:border-ivory/40 hover:text-ivory transition-all duration-200">
               Explore Products
-            </Link>
+            </TransitionLink>
           </div>
 
           <div ref={statsRef} className="flex flex-wrap gap-10" style={hiddenStyle}>
