@@ -5,6 +5,7 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PRODUCTS, PRODUCT_CATEGORIES } from "@/constants/products";
+import { SplitTextReveal, LineReveal } from "@/components/gsap/split-text";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -32,11 +33,15 @@ export function FeaturedProductsSection() {
       <div className="container-site">
         <div className="prod-header flex items-end justify-between mb-14 opacity-0">
           <div>
-            <p className="label-eyebrow mb-4">Our Products</p>
-            <h2 className="font-display text-[clamp(2rem,4.5vw,3.5rem)] text-charcoal leading-[1.05] tracking-[-0.025em]">
-              Built to last,<br />
-              <em className="text-forest not-italic">made in Pune</em>
-            </h2>
+            <LineReveal className="mb-4">
+              <p className="label-eyebrow">Our Products</p>
+            </LineReveal>
+            <SplitTextReveal
+              text="Built to last, made in Pune"
+              as="h2"
+              className="font-display text-[clamp(2rem,4.5vw,3.5rem)] text-charcoal leading-[1.05] tracking-[-0.025em]"
+              stagger={0.07}
+            />
           </div>
           <Link
             href="/products"

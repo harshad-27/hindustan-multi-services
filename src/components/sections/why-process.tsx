@@ -4,6 +4,7 @@ import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { SplitTextReveal, LineReveal } from "@/components/gsap/split-text";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -41,11 +42,15 @@ export function WhyUsSection() {
 
           {/* Left */}
           <div className="why-left opacity-0 lg:sticky lg:top-32">
-            <p className="label-eyebrow mb-5">Why Us</p>
-            <h2 className="font-display text-[clamp(2rem,4vw,3.2rem)] text-charcoal leading-[1.05] tracking-[-0.025em] mb-6">
-              Why homeowners<br />
-              choose <em className="text-forest not-italic">us</em>
-            </h2>
+            <LineReveal className="mb-5">
+              <p className="label-eyebrow">Why Us</p>
+            </LineReveal>
+            <SplitTextReveal
+              text="Why homeowners choose us"
+              as="h2"
+              className="font-display text-[clamp(2rem,4vw,3.2rem)] text-charcoal leading-[1.05] tracking-[-0.025em] mb-6"
+              stagger={0.07}
+            />
             <p className="text-muted text-[14px] leading-relaxed mb-8 max-w-[320px]">
               Since 2016, we've helped families across Pune make their homes safer and more beautiful — with products we manufacture ourselves.
             </p>
@@ -120,11 +125,15 @@ export function ProcessSection() {
 
       <div className="container-site relative z-10">
         <div className="process-head mb-16 opacity-0">
-          <p className="label-eyebrow text-brass/80 mb-4">How It Works</p>
-          <h2 className="font-display text-[clamp(2rem,4.5vw,3.5rem)] text-ivory leading-[1.05] tracking-[-0.025em]">
-            From visit to<br />
-            <em className="text-brass not-italic">installation</em>
-          </h2>
+          <LineReveal className="mb-4">
+            <p className="label-eyebrow text-brass/80">How It Works</p>
+          </LineReveal>
+          <SplitTextReveal
+            text="From visit to installation"
+            as="h2"
+            className="font-display text-[clamp(2rem,4.5vw,3.5rem)] text-ivory leading-[1.05] tracking-[-0.025em]"
+            stagger={0.07}
+          />
         </div>
 
         {/* Horizontal timeline — no cards, just columns with top line */}

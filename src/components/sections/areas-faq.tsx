@@ -5,6 +5,7 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { siteConfig } from "@/config/site";
+import { SplitTextReveal, LineReveal } from "@/components/gsap/split-text";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -30,10 +31,15 @@ export function ServiceAreasSection() {
     <section ref={sectionRef} className="section-padding bg-white">
       <div className="container-site">
         <div className="area-head mb-14 opacity-0">
-          <p className="label-eyebrow mb-4">Where We Serve</p>
-          <h2 className="font-display text-[clamp(2rem,4.5vw,3.5rem)] text-charcoal leading-[1.05] tracking-[-0.025em]">
-            Service Areas
-          </h2>
+          <LineReveal className="mb-4">
+            <p className="label-eyebrow">Where We Serve</p>
+          </LineReveal>
+          <SplitTextReveal
+            text="Service Areas"
+            as="h2"
+            className="font-display text-[clamp(2rem,4.5vw,3.5rem)] text-charcoal leading-[1.05] tracking-[-0.025em]"
+            stagger={0.1}
+          />
         </div>
 
         {/* Full-bleed panels — no rounded corners, no shadow cards */}
@@ -105,10 +111,15 @@ export function FAQSection() {
 
           {/* Left */}
           <div className="faq-head opacity-0 lg:sticky lg:top-32">
-            <p className="label-eyebrow mb-5">FAQs</p>
-            <h2 className="font-display text-[clamp(2rem,4vw,3.2rem)] text-charcoal leading-[1.05] tracking-[-0.025em]">
-              Common<br />questions
-            </h2>
+            <LineReveal className="mb-5">
+              <p className="label-eyebrow">FAQs</p>
+            </LineReveal>
+            <SplitTextReveal
+              text="Common questions"
+              as="h2"
+              className="font-display text-[clamp(2rem,4vw,3.2rem)] text-charcoal leading-[1.05] tracking-[-0.025em]"
+              stagger={0.09}
+            />
           </div>
 
           {/* Right — borderless accordion */}

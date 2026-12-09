@@ -5,6 +5,7 @@ import Link from "next/link";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { siteConfig } from "@/config/site";
+import { SplitTextReveal, LineReveal } from "@/components/gsap/split-text";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -40,11 +41,15 @@ export function CTASection() {
 
           {/* Left — text */}
           <div className="cta-left opacity-0 py-20 lg:py-28 lg:pr-16 border-b lg:border-b-0 lg:border-r border-ivory/8">
-            <p className="label-eyebrow text-brass/70 mb-6">Get Started Today</p>
-            <h2 className="font-display text-[clamp(2.2rem,5vw,4rem)] text-ivory leading-[1.0] tracking-[-0.03em] mb-5">
-              Ready to transform<br />
-              <em className="text-brass not-italic">your home?</em>
-            </h2>
+            <LineReveal className="mb-6">
+              <p className="label-eyebrow text-brass/70">Get Started Today</p>
+            </LineReveal>
+            <SplitTextReveal
+              text="Ready to transform your home?"
+              as="h2"
+              className="font-display text-[clamp(2.2rem,5vw,4rem)] text-ivory leading-[1.0] tracking-[-0.03em] mb-5"
+              stagger={0.07}
+            />
             <p className="text-ivory/45 text-[14px] leading-relaxed max-w-[380px]">
               Book a site visit for just ₹500 — adjusted in your final bill. Our expert visits, measures and recommends the perfect solution.
             </p>
