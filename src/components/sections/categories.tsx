@@ -135,7 +135,17 @@ export function ProductCategoriesSection() {
   useEffect(() => {
     const section = sectionRef.current;
     const track = trackRef.current;
-    if (!section || !track) return;
+    const header = headerRef.current;
+    if (!section || !track || !header) return;
+
+    // Read the actual computed padding-left of container-site and apply to track
+    const syncPadding = () => {
+      const px = window.getComputedStyle(header).paddingLeft;
+      track.style.paddingLeft = px;
+      track.style.paddingRight = px;
+    };
+    syncPadding();
+    window.addEventListener("resize", syncPadding);
 
     const ctx = gsap.context(() => {
       // How far to scroll horizontally
@@ -196,6 +206,7 @@ export function ProductCategoriesSection() {
 
     return () => {
       ctx.revert();
+      window.removeEventListener("resize", syncPadding);
       track.removeEventListener("mousedown", onMouseDown);
       window.removeEventListener("mousemove", onMouseMove);
       window.removeEventListener("mouseup", onMouseUp);
@@ -204,7 +215,6 @@ export function ProductCategoriesSection() {
 
   return (
     <div ref={sectionRef} className="bg-ivory overflow-hidden" style={{ height: "100svh" }}>
-      {/* Section header — fixed inside pinned section */}
       <div ref={headerRef} className="container-site pt-16 pb-8">
         <div>
           <LineReveal className="mb-3">
@@ -220,11 +230,15 @@ export function ProductCategoriesSection() {
         </div>
       </div>
 
-      {/* Horizontal track */}
+      {/* Horizontal track — padding via JS to exactly match container-site */}
       <div
         ref={trackRef}
-        className="flex gap-px bg-border pl-[1.25rem] sm:pl-[2rem] lg:pl-[3rem] xl:pl-[max(4rem,calc((100vw-1280px)/2+4rem))] pr-[1.25rem] sm:pr-[2rem] lg:pr-[3rem] xl:pr-[max(4rem,calc((100vw-1280px)/2+4rem))]"
-        style={{ cursor: "grab", willChange: "transform", width: "max-content" }}
+        className="flex gap-px bg-border"
+        style={{
+          cursor: "grab",
+          willChange: "transform",
+          width: "max-content",
+        }}
       >
         {PRODUCT_CATEGORIES.map((cat, i) => (
           <TransitionLink
