@@ -15,12 +15,10 @@ export function SafetyNetCanvas() {
 
     const scene = new THREE.Scene();
 
-    // OrthographicCamera — maps exactly to pixel space, zero gaps
-    const makeCamera = (w: number, h: number) =>
-      new THREE.OrthographicCamera(-w / 2, w / 2, h / 2, -h / 2, 0.1, 100);
-
-    let camera = makeCamera(W, H);
-    camera.position.z = 10;
+    // PerspectiveCamera — Z deformation is visible as perspective distortion
+    const CAM_Z = 6;
+    const camera = new THREE.PerspectiveCamera(60, W / H, 0.1, 100);
+    camera.position.z = CAM_Z;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true, powerPreference: "high-performance" });
     renderer.setSize(W, H);
@@ -28,80 +26,65 @@ export function SafetyNetCanvas() {
     renderer.setClearColor(0x000000, 0);
     mount.appendChild(renderer.domElement);
 
-    // ── Grid in pixel space ───────────────────────────────────────────────────
-    const SPACING = 48; // px between nodes
+    // ── Grid — sized to always overfill the camera frustum ───────────────────
+    // At z=0, fov=60, cam_z=6: visible height = 2 * tan(30°) * 6 ≈ 6.93 units
+    // visible width = height * aspect
+    const ROWS = 22, COLS = 36, SPACING = 0.38;
 
-    const buildGrid = (w: number, h: number) => {
-      const cols = Math.ceil(w / SPACING) + 2;
-      const rows = Math.ceil(h / SPACING) + 2;
-      const pts: THREE.Vector3[] = [];
+    const origPos: THREE.Vector3[] = [];
+    for (let r = 0; r < ROWS; r++)
+      for (let c = 0; c < COLS; c++)
+        origPos.push(new THREE.Vector3(
+          (c - (COLS - 1) / 2) * SPACING,
+          (r - (ROWS - 1) / 2) * SPACING,
+          0
+        ));
 
-      for (let r = 0; r < rows; r++)
-        for (let c = 0; c < cols; c++)
-          pts.push(new THREE.Vector3(
-            c * SPACING - w / 2 - SPACING / 2,
-            r * SPACING - h / 2 - SPACING / 2,
-            0
-          ));
-
-      return { pts, cols, rows };
-    };
-
-    let { pts: origPos, cols: COLS, rows: ROWS } = buildGrid(W, H);
-
-    const buildLines = (pos: THREE.Vector3[], cols: number, rows: number) => {
-      const lp: THREE.Vector3[] = [];
-      for (let r = 0; r < rows; r++) {
-        for (let c = 0; c < cols; c++) {
-          const i = r * cols + c;
-          if (c < cols - 1) lp.push(pos[i].clone(), pos[i + 1].clone());
-          if (r < rows - 1) lp.push(pos[i].clone(), pos[i + cols].clone());
-          if (c < cols - 1 && r < rows - 1) lp.push(pos[i].clone(), pos[i + cols + 1].clone());
-        }
+    const linePts: THREE.Vector3[] = [];
+    for (let r = 0; r < ROWS; r++) {
+      for (let c = 0; c < COLS; c++) {
+        const i = r * COLS + c;
+        if (c < COLS - 1) linePts.push(origPos[i].clone(), origPos[i + 1].clone());
+        if (r < ROWS - 1) linePts.push(origPos[i].clone(), origPos[i + COLS].clone());
+        if (c < COLS - 1 && r < ROWS - 1) linePts.push(origPos[i].clone(), origPos[i + COLS + 1].clone());
       }
-      return lp;
-    };
+    }
+    const lineOriginals = linePts.map(p => p.clone());
 
-    let lineOriginals = buildLines(origPos, COLS, ROWS);
-
-    const lineGeo = new THREE.BufferGeometry().setFromPoints(lineOriginals);
-    const lineMat = new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.25 });
+    const lineGeo = new THREE.BufferGeometry().setFromPoints(linePts);
+    const lineMat = new THREE.LineBasicMaterial({ color: 0xf59e0b, transparent: true, opacity: 0.22 });
     const netLines = new THREE.LineSegments(lineGeo, lineMat);
     scene.add(netLines);
 
+    const dotArr = new Float32Array(origPos.length * 3);
+    origPos.forEach((p, i) => { dotArr[i*3]=p.x; dotArr[i*3+1]=p.y; dotArr[i*3+2]=p.z; });
     const dotGeo = new THREE.BufferGeometry();
-    const makeDotArr = (pos: THREE.Vector3[]) => {
-      const a = new Float32Array(pos.length * 3);
-      pos.forEach((p, i) => { a[i*3]=p.x; a[i*3+1]=p.y; a[i*3+2]=p.z; });
-      return a;
-    };
-    dotGeo.setAttribute("position", new THREE.BufferAttribute(makeDotArr(origPos), 3));
-    const dotMat = new THREE.PointsMaterial({ color: 0xf59e0b, size: 3, transparent: true, opacity: 0.65, sizeAttenuation: false });
+    dotGeo.setAttribute("position", new THREE.BufferAttribute(dotArr, 3));
+    const dotMat = new THREE.PointsMaterial({ color: 0xf59e0b, size: 0.055, transparent: true, opacity: 0.7, sizeAttenuation: true });
     const dots = new THREE.Points(dotGeo, dotMat);
     scene.add(dots);
 
-    // ── Pointer ───────────────────────────────────────────────────────────────
+    // ── Pointer in NDC (-1..1) ────────────────────────────────────────────────
     const ptr = { tx: 0, ty: 0, x: 0, y: 0, drag: 0, tdrag: 0 };
 
-    // Convert client coords → scene pixel space
-    const toScene = (clientX: number, clientY: number) => {
+    const toNDC = (clientX: number, clientY: number) => {
       const rect = mount.getBoundingClientRect();
       return {
-        x: (clientX - rect.left) - W / 2,
-        y: -(clientY - rect.top) + H / 2,
+        x: ((clientX - rect.left) / rect.width)  *  2 - 1,
+        y: ((clientY - rect.top)  / rect.height) * -2 + 1,
       };
     };
 
     const onMouseMove = (e: MouseEvent) => {
-      const s = toScene(e.clientX, e.clientY);
-      ptr.tx = s.x; ptr.ty = s.y;
+      const n = toNDC(e.clientX, e.clientY);
+      ptr.tx = n.x; ptr.ty = n.y;
       ptr.tdrag = e.buttons === 1 ? 1 : 0;
     };
     const onMouseDown = () => { ptr.tdrag = 1; };
     const onMouseUp   = () => { ptr.tdrag = 0; };
     const onTouchMove = (e: TouchEvent) => {
-      const s = toScene(e.touches[0].clientX, e.touches[0].clientY);
-      ptr.tx = s.x; ptr.ty = s.y; ptr.tdrag = 1;
+      const n = toNDC(e.touches[0].clientX, e.touches[0].clientY);
+      ptr.tx = n.x; ptr.ty = n.y; ptr.tdrag = 1;
     };
     const onTouchEnd = () => { ptr.tdrag = 0; };
 
@@ -111,27 +94,33 @@ export function SafetyNetCanvas() {
     window.addEventListener("touchmove", onTouchMove, { passive: true });
     window.addEventListener("touchend",  onTouchEnd);
 
-    // ── Animation ─────────────────────────────────────────────────────────────
+    // ── Deform ────────────────────────────────────────────────────────────────
     let frameId: number, t = 0;
-    const INFLUENCE = 180; // px radius of mouse effect
+
+    // Map NDC mouse to scene units (same scale as grid)
+    const visH = 2 * Math.tan((60 * Math.PI / 180) / 2) * CAM_Z; // ~6.93
+    const visW = visH * (W / H);
 
     const deform = (attr: THREE.BufferAttribute, originals: THREE.Vector3[]) => {
+      const mx = ptr.x * visW / 2;
+      const my = ptr.y * visH / 2;
+
       for (let i = 0; i < originals.length; i++) {
         const o = originals[i];
-        const dx = o.x - ptr.x;
-        const dy = o.y - ptr.y;
+        const dx = o.x - mx;
+        const dy = o.y - my;
         const dist = Math.sqrt(dx * dx + dy * dy);
 
-        // Ambient slow wave
-        const wave = Math.sin(dist * 0.035 - t * 2.2) * 6 * Math.exp(-dist * 0.004);
+        // Ambient wave — always rippling
+        const wave = Math.sin(dist * 2.2 - t * 1.8) * 0.12 * Math.exp(-dist * 0.28);
 
-        // Mouse ripple — strong, always on hover
-        const ripple = Math.exp(-dist / INFLUENCE) * 28 * Math.sin(dist * 0.05 - t * 5.0);
+        // Mouse ripple — strong Z push, visible as perspective bulge
+        const ripple = Math.exp(-dist * 0.9) * 0.5 * Math.sin(dist * 1.5 - t * 4.5);
 
-        // Drag pull — Z depth push
-        const pull = ptr.drag * Math.exp(-dist / (INFLUENCE * 0.7)) * 40;
+        // Drag — pulls mesh toward camera
+        const pull = ptr.drag * Math.exp(-dist * 0.7) * 1.2;
 
-        attr.setXYZ(i, o.x, o.y, wave + ripple + pull);
+        attr.setXYZ(i, o.x, o.y, o.z + wave + ripple + pull);
       }
       attr.needsUpdate = true;
     };
@@ -142,7 +131,7 @@ export function SafetyNetCanvas() {
 
       ptr.x    += (ptr.tx    - ptr.x)    * 0.08;
       ptr.y    += (ptr.ty    - ptr.y)    * 0.08;
-      ptr.drag += (ptr.tdrag - ptr.drag) * 0.14;
+      ptr.drag += (ptr.tdrag - ptr.drag) * 0.12;
 
       deform(lineGeo.attributes.position as THREE.BufferAttribute, lineOriginals);
       deform(dotGeo.attributes.position  as THREE.BufferAttribute, origPos);
@@ -155,20 +144,9 @@ export function SafetyNetCanvas() {
     const onResize = () => {
       W = mount.clientWidth;
       H = mount.clientHeight;
-
-      // Rebuild grid to fill new size
-      const g = buildGrid(W, H);
-      origPos = g.pts; COLS = g.cols; ROWS = g.rows;
-      lineOriginals = buildLines(origPos, COLS, ROWS);
-
-      lineGeo.setFromPoints(lineOriginals);
-      dotGeo.setAttribute("position", new THREE.BufferAttribute(makeDotArr(origPos), 3));
-
-      camera = makeCamera(W, H);
-      camera.position.z = 10;
-
+      camera.aspect = W / H;
+      camera.updateProjectionMatrix();
       renderer.setSize(W, H);
-      renderer.render(scene, camera);
     };
     window.addEventListener("resize", onResize);
 
