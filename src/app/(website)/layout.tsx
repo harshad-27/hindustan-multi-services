@@ -7,7 +7,7 @@ import { SmoothScrollProvider } from "@/components/providers/smooth-scroll";
 import { CustomCursor } from "@/components/gsap/custom-cursor";
 import { SiteLoader } from "@/components/loader/site-loader";
 import { LoaderProvider, useLoader } from "@/context/loader-context";
-import { playIntro, resetBridge } from "@/lib/loader-bridge";
+import { playIntro, resetBridge, markBridgeDone } from "@/lib/loader-bridge";
 import { PageTransitionOverlay } from "@/components/transitions/page-transition";
 
 function WebsiteShell({ children }: { children: React.ReactNode }) {
@@ -34,6 +34,7 @@ function WebsiteShell({ children }: { children: React.ReactNode }) {
   const handleDismiss = useCallback(() => {
     document.body.style.overflow = "";
     markLoaderDone();         // starts Lenis
+    markBridgeDone();         // flag: loader has run
     setLoaderUnmounted(true); // removes loader DOM
   }, [markLoaderDone]);
 

@@ -5,7 +5,7 @@ import { TransitionLink } from "@/components/transitions/transition-link";
 import { gsap } from "gsap";
 import { SafetyNetCanvas } from "@/components/three/safety-net-canvas";
 import { siteConfig } from "@/config/site";
-import { setHeroStart } from "@/lib/loader-bridge";
+import { setHeroStart, isLoaderDone } from "@/lib/loader-bridge";
 
 interface MaskLineHandle { start: () => void; }
 
@@ -57,23 +57,25 @@ export function HeroSection() {
   const line3Ref      = useRef<MaskLineHandle>(null);
 
   useEffect(() => {
-    // Register hero start — called directly by loader GSAP timeline
-    // Synchronous, zero React overhead
-    setHeroStart(() => {
-      // Curtain: power3.out, 0.6s duration
-      // 50% viewport revealed at t=0.08s — text must be animating from frame 0
-      // Eyebrow + lines: delay 0 — already in motion when curtain reveals them
-      // Sub/CTA/stats: after curtain fully gone (0.6s)
-      line1Ref.current?.start();  // delay 0
-      line2Ref.current?.start();  // delay 0.14
-      line3Ref.current?.start();  // delay 0.28
-
+    const startHero = () => {
+      line1Ref.current?.start();
+      line2Ref.current?.start();
+      line3Ref.current?.start();
       gsap.to(eyebrowRef.current,    { opacity: 1, y: 0, duration: 0.5,  ease: "power3.out", delay: 0    });
       gsap.to(subRef.current,        { opacity: 1, y: 0, duration: 0.55, ease: "power3.out", delay: 0.65 });
       gsap.to(ctaRef.current,        { opacity: 1, y: 0, duration: 0.5,  ease: "power3.out", delay: 0.82 });
       gsap.to(statsRef.current,      { opacity: 1, y: 0, duration: 0.5,  ease: "power3.out", delay: 0.96 });
       gsap.to(scrollHintRef.current, { opacity: 1, y: 0, duration: 0.4,  ease: "power3.out", delay: 1.15 });
-    });
+    };
+
+    if (isLoaderDone()) {
+      // Re-entry via page transition — self-animate after overlay exits
+      const t = gsap.delayedCall(0.15, startHero);
+      return () => { t.kill(); };
+    }
+
+    // First load — loader calls this via bridge
+    setHeroStart(startHero);
 
     // Parallax scrub — independent
     const ctx = gsap.context(() => {
