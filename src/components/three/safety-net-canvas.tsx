@@ -24,7 +24,7 @@ export function SafetyNetCanvas() {
     mount.appendChild(renderer.domElement);
 
     // ── Grid ─────────────────────────────────────────────────────────────────
-    const COLS = 32, ROWS = 20, SPACING = 0.26;
+    const COLS = 40, ROWS = 24, SPACING = 0.26;
     const origPos: THREE.Vector3[] = [];
 
     for (let r = 0; r < ROWS; r++)
@@ -70,7 +70,7 @@ export function SafetyNetCanvas() {
       };
     };
 
-    // Mouse
+    // Mouse — listen on window so content layer doesn't block events
     const onMouseMove = (e: MouseEvent) => {
       const n = toNDC(e.clientX, e.clientY);
       ptr.tx = n.x; ptr.ty = n.y;
@@ -81,18 +81,18 @@ export function SafetyNetCanvas() {
 
     // Touch
     const onTouchMove = (e: TouchEvent) => {
-      const t = e.touches[0];
-      const n = toNDC(t.clientX, t.clientY);
+      const touch = e.touches[0];
+      const n = toNDC(touch.clientX, touch.clientY);
       ptr.tx = n.x; ptr.ty = n.y;
       ptr.tdrag = 1;
     };
     const onTouchEnd = () => { ptr.tdrag = 0; };
 
-    mount.addEventListener("mousemove",  onMouseMove);
-    mount.addEventListener("mousedown",  onMouseDown);
-    mount.addEventListener("mouseup",    onMouseUp);
-    mount.addEventListener("touchmove",  onTouchMove, { passive: true });
-    mount.addEventListener("touchend",   onTouchEnd);
+    window.addEventListener("mousemove",  onMouseMove);
+    window.addEventListener("mousedown",  onMouseDown);
+    window.addEventListener("mouseup",    onMouseUp);
+    window.addEventListener("touchmove",  onTouchMove, { passive: true });
+    window.addEventListener("touchend",   onTouchEnd);
 
     // ── Animation ─────────────────────────────────────────────────────────────
     let frameId: number, t = 0;
@@ -108,15 +108,15 @@ export function SafetyNetCanvas() {
         const dist = Math.sqrt(dx * dx + dy * dy);
 
         // Ambient wave — always present
-        const wave = Math.sin(dist * 1.6 - t * 2.0) * 0.10 * Math.exp(-dist * 0.3);
+        const wave = Math.sin(dist * 1.6 - t * 2.0) * 0.08 * Math.exp(-dist * 0.25);
 
-        // Drag pull — mesh follows pointer when dragging
-        const pull = ptr.drag * Math.exp(-dist * 1.4) * 0.55;
+        // Mouse proximity ripple — strong, always active on hover
+        const ripple = Math.exp(-dist * 0.9) * 0.35 * Math.sin(dist * 2.5 - t * 4.0);
 
-        // Hover ripple — subtle even without drag
-        const hover = (1 - ptr.drag) * Math.exp(-dist * 1.1) * 0.14 * Math.sin(t * 3.5);
+        // Drag pull — mesh physically follows pointer
+        const pull = ptr.drag * Math.exp(-dist * 1.2) * 0.7;
 
-        attr.setXYZ(i, o.x, o.y, o.z + wave + pull * Math.sin(t * 2.5) + hover);
+        attr.setXYZ(i, o.x, o.y, o.z + wave + ripple + pull);
       }
       attr.needsUpdate = true;
     };
@@ -152,11 +152,11 @@ export function SafetyNetCanvas() {
 
     return () => {
       cancelAnimationFrame(frameId);
-      mount.removeEventListener("mousemove",  onMouseMove);
-      mount.removeEventListener("mousedown",  onMouseDown);
-      mount.removeEventListener("mouseup",    onMouseUp);
-      mount.removeEventListener("touchmove",  onTouchMove);
-      mount.removeEventListener("touchend",   onTouchEnd);
+      window.removeEventListener("mousemove",  onMouseMove);
+      window.removeEventListener("mousedown",  onMouseDown);
+      window.removeEventListener("mouseup",    onMouseUp);
+      window.removeEventListener("touchmove",  onTouchMove);
+      window.removeEventListener("touchend",   onTouchEnd);
       window.removeEventListener("resize", onResize);
       renderer.dispose();
       lineGeo.dispose(); lineMat.dispose();

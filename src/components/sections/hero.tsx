@@ -42,7 +42,7 @@ export function HeroSection() {
     // overflow-hidden ensures nothing bleeds out
     <section
       ref={sectionRef}
-      className="relative hero-mesh grain overflow-hidden"
+      className="relative hero-mesh grain overflow-hidden w-full"
       style={{ height: "calc(100svh - var(--header-h, 104px))" }}
     >
       <div className="absolute inset-0 z-0"><SafetyNetCanvas /></div>
