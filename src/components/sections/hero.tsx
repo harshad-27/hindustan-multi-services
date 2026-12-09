@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { TransitionLink } from "@/components/transitions/transition-link";
 import { gsap } from "gsap";
+import { SafetyNetCanvas } from "@/components/three/safety-net-canvas";
 import { siteConfig } from "@/config/site";
 import { setHeroStart, isLoaderDone } from "@/lib/loader-bridge";
 
@@ -44,9 +45,9 @@ export function HeroSection() {
       className="relative hero-mesh grain overflow-hidden"
       style={{ height: "calc(100svh - var(--header-h, 104px))" }}
     >
-      {/* Gradient overlays only — no canvas */}
-      <div className="absolute inset-0 z-0 bg-gradient-to-r from-forest-deep/95 via-forest-deep/60 to-forest-deep/30 pointer-events-none" />
-      <div className="absolute inset-0 z-0 bg-gradient-to-t from-forest-deep/80 via-transparent to-transparent pointer-events-none" />
+      <div className="absolute inset-0 z-0"><SafetyNetCanvas /></div>
+      <div className="absolute inset-0 z-[1] bg-gradient-to-r from-forest-deep/94 via-forest-deep/60 to-transparent pointer-events-none" />
+      <div className="absolute inset-0 z-[1] bg-gradient-to-t from-forest-deep/80 via-transparent to-transparent pointer-events-none" />
 
       {/* Content — flex column, top eyebrow, headline middle-bottom, sub+cta+stats at bottom */}
       <div className="relative z-10 h-full container-site flex flex-col justify-between py-10">
