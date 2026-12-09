@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Manrope, Playfair_Display } from "next/font/google";
+import { DM_Sans, Plus_Jakarta_Sans, Fraunces } from "next/font/google";
 import "@/styles/globals.css";
 import { siteConfig } from "@/config/site";
 import { LocalBusinessSchema } from "@/components/seo/structured-data";
@@ -11,16 +11,16 @@ const dmSans = DM_Sans({
   display: "swap",
 });
 
-const manrope = Manrope({
+const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
-  variable: "--font-manrope",
-  weight: ["600", "700", "800"],
+  variable: "--font-jakarta",
+  weight: ["500", "600", "700", "800"],
   display: "swap",
 });
 
-const playfair = Playfair_Display({
+const fraunces = Fraunces({
   subsets: ["latin"],
-  variable: "--font-playfair",
+  variable: "--font-fraunces",
   weight: ["700", "800", "900"],
   style: ["normal", "italic"],
   display: "swap",
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${manrope.variable} ${playfair.variable}`}>
+    <html lang="en" className={`${dmSans.variable} ${jakarta.variable} ${fraunces.variable}`}>
       <head>
         <LocalBusinessSchema />
       </head>

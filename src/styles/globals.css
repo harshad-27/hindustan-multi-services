@@ -2,9 +2,9 @@
 
 @theme {
   /* ── Typography ─────────────────────────────────────────────────────────── */
-  --font-display: var(--font-playfair), Georgia, serif;   /* Playfair Display — editorial headlines */
-  --font-heading: var(--font-manrope), sans-serif;        /* Manrope 700/800 — section heads */
-  --font-body: var(--font-dm-sans), sans-serif;           /* DM Sans — body copy */
+  --font-display: var(--font-fraunces), Georgia, serif;   /* Fraunces — modern optical serif, hero headlines */
+  --font-heading: var(--font-jakarta), sans-serif;         /* Plus Jakarta Sans — modern geometric, section heads */
+  --font-body: var(--font-dm-sans), sans-serif;            /* DM Sans — body copy */
   --font-sans: var(--font-dm-sans), sans-serif;
   --font-mono: "JetBrains Mono", "Fira Code", monospace;
 
