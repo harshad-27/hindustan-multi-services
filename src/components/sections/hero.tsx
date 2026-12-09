@@ -1,88 +1,55 @@
 "use client";
 
-import { useEffect, useRef, forwardRef, useImperativeHandle } from "react";
+import { useEffect, useRef } from "react";
 import { TransitionLink } from "@/components/transitions/transition-link";
 import { gsap } from "gsap";
 import { SafetyNetCanvas } from "@/components/three/safety-net-canvas";
 import { siteConfig } from "@/config/site";
 import { setHeroStart, isLoaderDone } from "@/lib/loader-bridge";
 
-interface MaskLineHandle { start: () => void; }
-
-const MaskLine = forwardRef<MaskLineHandle, {
-  text: string;
-  className?: string;
-  delay?: number;
-}>(function MaskLine({ text, className, delay = 0 }, ref) {
-  const divRef = useRef<HTMLDivElement>(null);
-
-  useImperativeHandle(ref, () => ({
-    start() {
-      const el = divRef.current;
-      if (!el) return;
-      // Reveal container, then animate words up from their CSS initial position
-      gsap.set(el, { opacity: 1 });
-      gsap.to(el.querySelectorAll("[data-w]"), {
-        yPercent: 0,
-        skewY: 0,
-        duration: 1.0,
-        ease: "power4.out",
-        stagger: 0.08,
-        delay,
-      });
-    },
-  }));
-
-  return (
-    <div ref={divRef} className={className} aria-label={text} style={{ opacity: 0 }}>
-      {text.split(" ").map((word, i) => (
-        <span key={i} className="inline-block overflow-hidden leading-[0.95] mr-[0.22em] last:mr-0">
-          <span data-w className="inline-block" style={{ transform: "translateY(115%) skewY(3deg)" }}>{word}</span>
-        </span>
-      ))}
-    </div>
-  );
-});
-
 export function HeroSection() {
   const sectionRef    = useRef<HTMLElement>(null);
   const contentRef    = useRef<HTMLDivElement>(null);
   const eyebrowRef    = useRef<HTMLDivElement>(null);
+  const line1Ref      = useRef<HTMLDivElement>(null);
+  const line2Ref      = useRef<HTMLDivElement>(null);
+  const line3Ref      = useRef<HTMLDivElement>(null);
   const subRef        = useRef<HTMLParagraphElement>(null);
   const ctaRef        = useRef<HTMLDivElement>(null);
   const statsRef      = useRef<HTMLDivElement>(null);
   const scrollHintRef = useRef<HTMLDivElement>(null);
-  const line1Ref      = useRef<MaskLineHandle>(null);
-  const line2Ref      = useRef<MaskLineHandle>(null);
-  const line3Ref      = useRef<MaskLineHandle>(null);
 
   useEffect(() => {
-    // Set initial hidden state via GSAP — avoids inline transform conflicting with GSAP's transform system
-    gsap.set([eyebrowRef.current, subRef.current, ctaRef.current, statsRef.current, scrollHintRef.current], {
-      opacity: 0, y: 18,
-    });
+    const els = [
+      eyebrowRef.current,
+      line1Ref.current,
+      line2Ref.current,
+      line3Ref.current,
+      subRef.current,
+      ctaRef.current,
+      statsRef.current,
+      scrollHintRef.current,
+    ];
+    gsap.set(els, { opacity: 0, y: 22 });
 
     const startHero = () => {
-      line1Ref.current?.start();
-      line2Ref.current?.start();
-      line3Ref.current?.start();
-      gsap.to(eyebrowRef.current,    { opacity: 1, y: 0, duration: 0.5,  ease: "power3.out", delay: 0    });
-      gsap.to(subRef.current,        { opacity: 1, y: 0, duration: 0.55, ease: "power3.out", delay: 0.65 });
-      gsap.to(ctaRef.current,        { opacity: 1, y: 0, duration: 0.5,  ease: "power3.out", delay: 0.82 });
-      gsap.to(statsRef.current,      { opacity: 1, y: 0, duration: 0.5,  ease: "power3.out", delay: 0.96 });
-      gsap.to(scrollHintRef.current, { opacity: 1, y: 0, duration: 0.4,  ease: "power3.out", delay: 1.15 });
+      gsap.to(eyebrowRef.current, { opacity: 1, y: 0, duration: 0.5,  ease: "power3.out", delay: 0    });
+      gsap.to(line1Ref.current,   { opacity: 1, y: 0, duration: 0.7,  ease: "power3.out", delay: 0.1  });
+      gsap.to(line2Ref.current,   { opacity: 1, y: 0, duration: 0.7,  ease: "power3.out", delay: 0.2  });
+      gsap.to(line3Ref.current,   { opacity: 1, y: 0, duration: 0.7,  ease: "power3.out", delay: 0.3  });
+      gsap.to(subRef.current,     { opacity: 1, y: 0, duration: 0.55, ease: "power3.out", delay: 0.55 });
+      gsap.to(ctaRef.current,     { opacity: 1, y: 0, duration: 0.5,  ease: "power3.out", delay: 0.7  });
+      gsap.to(statsRef.current,   { opacity: 1, y: 0, duration: 0.5,  ease: "power3.out", delay: 0.85 });
+      gsap.to(scrollHintRef.current, { opacity: 1, y: 0, duration: 0.4, ease: "power3.out", delay: 1.0 });
     };
 
     if (isLoaderDone()) {
-      // Re-entry via page transition — self-animate after overlay exits
       const t = gsap.delayedCall(0.15, startHero);
       return () => { t.kill(); };
     }
 
-    // First load — loader calls this via bridge
     setHeroStart(startHero);
 
-    // Parallax scrub — independent
     const ctx = gsap.context(() => {
       gsap.to(contentRef.current, {
         yPercent: 14,
@@ -116,9 +83,15 @@ export function HeroSection() {
           </div>
 
           <div className="mb-7">
-            <MaskLine ref={line1Ref} text="Safety"     delay={0}    className="font-display text-[clamp(3rem,7.5vw,6.5rem)] text-ivory tracking-[-0.03em]" />
-            <MaskLine ref={line2Ref} text="& Space"    delay={0.14} className="font-display italic text-[clamp(3rem,7.5vw,6.5rem)] text-brass tracking-[-0.03em]" />
-            <MaskLine ref={line3Ref} text="Solutions." delay={0.28} className="font-display text-[clamp(3rem,7.5vw,6.5rem)] text-ivory tracking-[-0.03em]" />
+            <div ref={line1Ref} className="font-display text-[clamp(3rem,7.5vw,6.5rem)] text-ivory tracking-[-0.03em] leading-[1.0]">
+              Safety
+            </div>
+            <div ref={line2Ref} className="font-display italic text-[clamp(3rem,7.5vw,6.5rem)] text-brass tracking-[-0.03em] leading-[1.0]">
+              &amp; Space
+            </div>
+            <div ref={line3Ref} className="font-display text-[clamp(3rem,7.5vw,6.5rem)] text-ivory tracking-[-0.03em] leading-[1.0]">
+              Solutions.
+            </div>
           </div>
 
           <p ref={subRef} className="text-ivory/55 text-[14px] md:text-[16px] leading-relaxed max-w-[460px] mb-8">

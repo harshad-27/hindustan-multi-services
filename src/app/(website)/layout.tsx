@@ -18,14 +18,12 @@ function WebsiteShell({ children }: { children: React.ReactNode }) {
     // Lock scroll during loader
     document.body.style.overflow = "hidden";
 
-    // Single rAF — all child useEffects (loader + hero) run synchronously
-    // before the browser's next paint, so by the time rAF fires they're done
-    const raf = requestAnimationFrame(() => {
-      playIntro();
-    });
+    // Single setTimeout(0) — fires after ALL useEffects in the tree have run
+    // rAF can fire before child useEffects on some React versions
+    const t = setTimeout(() => { playIntro(); }, 0);
 
     return () => {
-      cancelAnimationFrame(raf);
+      clearTimeout(t);
       document.body.style.overflow = "";
       resetBridge();
     };
