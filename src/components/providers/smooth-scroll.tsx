@@ -4,17 +4,20 @@ import { useEffect, useRef } from "react";
 import Lenis from "lenis";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { useLoader } from "@/context/loader-context";
 
-// Register ONCE globally — never in individual components
+// Register ONCE globally
 gsap.registerPlugin(ScrollTrigger);
 
 export function SmoothScrollProvider({ children }: { children: React.ReactNode }) {
-  // Stable ref so cleanup removes the exact same function
-  const tickRef = useRef<((time: number) => void) | null>(null);
+  const tickRef  = useRef<((time: number) => void) | null>(null);
+  const lenisRef = useRef<Lenis | null>(null);
+  const { loaderDone } = useLoader();
 
+  // Create Lenis once on mount — but don't start ticking yet
   useEffect(() => {
     const lenis = new Lenis({
-      duration: 0.9,           // was 1.2 — too sluggish
+      duration: 0.9,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       orientation: "vertical",
       smoothWheel: true,
@@ -23,10 +26,26 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
       infinite: false,
     });
 
-    // Sync Lenis scroll position → ScrollTrigger
+    lenisRef.current = lenis;
     lenis.on("scroll", ScrollTrigger.update);
 
-    // Stable function reference stored in ref
+    // Don't add to ticker yet — wait for loaderDone
+    return () => {
+      if (tickRef.current) {
+        gsap.ticker.remove(tickRef.current);
+        tickRef.current = null;
+      }
+      lenis.destroy();
+      lenisRef.current = null;
+    };
+  }, []);
+
+  // Start ticking only after loader exits
+  useEffect(() => {
+    if (!loaderDone) return;
+    const lenis = lenisRef.current;
+    if (!lenis) return;
+
     tickRef.current = (time: number) => lenis.raf(time * 1000);
     gsap.ticker.add(tickRef.current);
     gsap.ticker.lagSmoothing(0);
@@ -36,9 +55,8 @@ export function SmoothScrollProvider({ children }: { children: React.ReactNode }
         gsap.ticker.remove(tickRef.current);
         tickRef.current = null;
       }
-      lenis.destroy();
     };
-  }, []);
+  }, [loaderDone]);
 
   return <>{children}</>;
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useCallback } from "react";
+import { useState, useCallback, useEffect } from "react";
 import { Header } from "@/components/navigation/header";
 import { Footer } from "@/components/layout/footer";
 import { SmoothScrollProvider } from "@/components/providers/smooth-scroll";
@@ -12,16 +12,19 @@ function WebsiteShell({ children }: { children: React.ReactNode }) {
   const { markLoaderDone } = useLoader();
   const [loaderUnmounted, setLoaderUnmounted] = useState(false);
 
+  // Lock scroll on mount, unlock when loader exits
+  useEffect(() => {
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, []);
+
   const handleLoaderComplete = useCallback(() => {
     document.body.style.overflow = "";
-    markLoaderDone();          // signal hero to start animations
-    setLoaderUnmounted(true);  // unmount loader DOM
+    markLoaderDone();
+    setLoaderUnmounted(true);
   }, [markLoaderDone]);
-
-  // Lock scroll while loader is active
-  if (typeof document !== "undefined" && !loaderUnmounted) {
-    document.body.style.overflow = "hidden";
-  }
 
   return (
     <>
