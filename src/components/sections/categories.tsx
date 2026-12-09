@@ -7,7 +7,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { PRODUCT_CATEGORIES } from "@/constants/products";
 import { SplitTextReveal, LineReveal } from "@/components/gsap/split-text";
 
-gsap.registerPlugin(ScrollTrigger);
+// No registerPlugin — done once in SmoothScrollProvider
 
 const trustItems = [
   "In-House Manufacturing",
@@ -156,11 +156,15 @@ export function ProductCategoriesSection() {
       });
 
       // Stagger reveal each panel as it enters viewport
-      gsap.fromTo(".cat-panel", { opacity: 0, y: 30 }, {
-        opacity: 1, y: 0, duration: 0.6, ease: "power3.out",
-        stagger: 0.1,
-        scrollTrigger: { trigger: section, start: "top 85%", once: true },
-      });
+      const panels = section.querySelectorAll<HTMLAnchorElement>("[data-cat-panel]");
+      if (panels.length) {
+        gsap.set(panels, { opacity: 0, y: 24 });
+        gsap.to(panels, {
+          opacity: 1, y: 0, duration: 0.6, ease: "power3.out",
+          stagger: 0.1,
+          scrollTrigger: { trigger: section, start: "top 85%", once: true },
+        });
+      }
 
       return () => st.kill();
     }, section);
@@ -229,7 +233,7 @@ export function ProductCategoriesSection() {
           <Link
             key={cat.slug}
             href={`/products?category=${cat.slug}`}
-            className="cat-panel group flex-shrink-0 w-[320px] md:w-[380px] bg-white hover:bg-forest transition-colors duration-500 flex flex-col opacity-0"
+            className="group flex-shrink-0 w-[320px] md:w-[380px] bg-white hover:bg-forest transition-colors duration-500 flex flex-col" data-cat-panel
             style={{ height: "calc(100svh - 160px)" }}
             draggable={false}
           >

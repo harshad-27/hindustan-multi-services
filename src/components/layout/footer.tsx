@@ -3,11 +3,9 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { siteConfig } from "@/config/site";
 import { PRODUCTS } from "@/constants/products";
 
-gsap.registerPlugin(ScrollTrigger);
 
 const footerProducts = PRODUCTS.slice(0, 6);
 

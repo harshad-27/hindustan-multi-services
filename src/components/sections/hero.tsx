@@ -7,9 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SafetyNetCanvas } from "@/components/three/safety-net-canvas";
 import { siteConfig } from "@/config/site";
 
-gsap.registerPlugin(ScrollTrigger);
+// No registerPlugin here — done once in SmoothScrollProvider
 
-/** Splits a string into word-mask spans and animates them up */
 function MaskLine({
   text,
   className,
@@ -24,21 +23,31 @@ function MaskLine({
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    const words = el.querySelectorAll<HTMLSpanElement>(".w");
-    gsap.fromTo(
-      words,
-      { yPercent: 115, skewY: 4, opacity: 0 },
-      { yPercent: 0, skewY: 0, opacity: 1, duration: 1, ease: "power4.out", stagger: 0.07, delay }
-    );
+
+    const words = el.querySelectorAll<HTMLSpanElement>("[data-w]");
+    if (!words.length) return;
+
+    // gsap.set — no inline style, no SSR flash
+    gsap.set(words, { yPercent: 115, skewY: 4, opacity: 0 });
+
+    const tween = gsap.to(words, {
+      yPercent: 0,
+      skewY: 0,
+      opacity: 1,
+      duration: 1,
+      ease: "power4.out",
+      stagger: 0.07,
+      delay,
+    });
+
+    return () => { tween.kill(); };
   }, [delay]);
 
   return (
     <div ref={ref} className={className} aria-label={text}>
       {text.split(" ").map((word, i) => (
         <span key={i} className="inline-block overflow-hidden leading-[0.95] mr-[0.22em] last:mr-0">
-          <span className="w inline-block" style={{ transform: "translateY(115%)", opacity: 0 }}>
-            {word}
-          </span>
+          <span data-w className="inline-block">{word}</span>
         </span>
       ))}
     </div>
@@ -54,29 +63,38 @@ export function HeroSection() {
   const statsRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    // Eyebrow, sub, cta, stats — sequential fade
-    const tl = gsap.timeline({ delay: 0.3, defaults: { ease: "power3.out" } });
-    tl.fromTo(eyebrowRef.current, { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 0.4)
-      .fromTo(subRef.current,    { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.7 }, 1.6)
-      .fromTo(ctaRef.current,    { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 1.85)
-      .fromTo(statsRef.current,  { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.6 }, 2.0);
+    const ctx = gsap.context(() => {
+      // Set initial states first — prevents any flash
+      gsap.set([eyebrowRef.current, subRef.current, ctaRef.current, statsRef.current], {
+        opacity: 0,
+        y: 18,
+      });
 
-    // Parallax on scroll
-    gsap.to(contentRef.current, {
-      yPercent: 18,
-      ease: "none",
-      scrollTrigger: {
-        trigger: sectionRef.current,
-        start: "top top",
-        end: "bottom top",
-        scrub: 1.2,
-      },
-    });
+      // Sequential timeline — starts after mask lines begin
+      const tl = gsap.timeline({ defaults: { ease: "power3.out" } });
+      tl.to(eyebrowRef.current, { opacity: 1, y: 0, duration: 0.6 }, 0.45)
+        .to(subRef.current,    { opacity: 1, y: 0, duration: 0.7 }, 1.55)
+        .to(ctaRef.current,    { opacity: 1, y: 0, duration: 0.6 }, 1.8)
+        .to(statsRef.current,  { opacity: 1, y: 0, duration: 0.6 }, 1.95);
+
+      // Parallax — content drifts up as hero scrolls out
+      gsap.to(contentRef.current, {
+        yPercent: 16,
+        ease: "none",
+        scrollTrigger: {
+          trigger: sectionRef.current,
+          start: "top top",
+          end: "bottom top",
+          scrub: 1.5,
+        },
+      });
+    }, sectionRef);
+
+    return () => ctx.revert();
   }, []);
 
   return (
     <section ref={sectionRef} className="relative hero-mesh grain overflow-hidden min-h-[100svh] flex items-center">
-      {/* Three.js canvas */}
       <div className="absolute inset-0 z-0">
         <SafetyNetCanvas />
       </div>
@@ -86,16 +104,14 @@ export function HeroSection() {
       <div ref={contentRef} className="container-site relative z-10 py-28 md:py-36">
         <div className="max-w-[760px]">
 
-          {/* Eyebrow */}
-          <div ref={eyebrowRef} className="flex items-center gap-3 mb-10 opacity-0">
+          <div ref={eyebrowRef} className="flex items-center gap-3 mb-10">
             <span className="w-8 h-px bg-brass" />
             <span className="label-eyebrow text-brass/80">
               Pune · PCMC · Lonavala · Est. {siteConfig.established}
             </span>
           </div>
 
-          {/* Headline — 3 mask lines */}
-          <div className="mb-10 space-y-0">
+          <div className="mb-10">
             <MaskLine
               text="Safety"
               delay={0.5}
@@ -113,15 +129,13 @@ export function HeroSection() {
             />
           </div>
 
-          {/* Sub */}
-          <p ref={subRef} className="text-ivory/55 text-[15px] md:text-[17px] leading-relaxed max-w-[460px] mb-10 opacity-0">
+          <p ref={subRef} className="text-ivory/55 text-[15px] md:text-[17px] leading-relaxed max-w-[460px] mb-10">
             Invisible Grills, Mosquito Mesh, Crystal Folding Doors, Blinds,
             Cloth Drying Systems and Safety Nets — manufactured in Pune,
             installed in your home.
           </p>
 
-          {/* CTAs — sharp, no rounded */}
-          <div ref={ctaRef} className="flex flex-col sm:flex-row gap-3 mb-16 opacity-0">
+          <div ref={ctaRef} className="flex flex-col sm:flex-row gap-3 mb-16">
             <Link
               href="/book-site-visit"
               className="group inline-flex items-center gap-4 bg-brass text-charcoal text-[13px] font-bold px-7 py-4 uppercase tracking-[0.1em] hover:bg-brass-hover transition-colors duration-200"
@@ -139,8 +153,7 @@ export function HeroSection() {
             </Link>
           </div>
 
-          {/* Stats */}
-          <div ref={statsRef} className="flex flex-wrap gap-10 opacity-0">
+          <div ref={statsRef} className="flex flex-wrap gap-10">
             {[
               { value: "8+", label: "Years in Pune" },
               { value: "500+", label: "Homes Secured" },
@@ -155,7 +168,6 @@ export function HeroSection() {
         </div>
       </div>
 
-      {/* Scroll indicator */}
       <div className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10">
         <span className="text-ivory/20 text-[9px] font-bold tracking-[0.3em] uppercase">Scroll</span>
         <div className="w-px h-10 bg-gradient-to-b from-ivory/20 to-transparent animate-float" />

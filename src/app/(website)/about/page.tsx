@@ -6,7 +6,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { siteConfig } from "@/config/site";
 
-gsap.registerPlugin(ScrollTrigger);
 
 const values = [
   { num: "01", title: "Quality", desc: "Premium materials and strict quality standards at our Pune manufacturing facility." },

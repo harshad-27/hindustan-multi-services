@@ -3,23 +3,23 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { siteConfig } from "@/config/site";
 import { SplitTextReveal, LineReveal } from "@/components/gsap/split-text";
 
-gsap.registerPlugin(ScrollTrigger);
-
 export function CTASection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const leftRef = useRef<HTMLDivElement>(null);
+  const rightRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(".cta-left", { opacity: 0, x: -40 }, {
-        opacity: 1, x: 0, duration: 0.9, ease: "power3.out",
+      gsap.set([leftRef.current, rightRef.current], { opacity: 0, y: 32 });
+      gsap.to(leftRef.current, {
+        opacity: 1, y: 0, duration: 0.9, ease: "power3.out",
         scrollTrigger: { trigger: sectionRef.current, start: "top 78%", once: true },
       });
-      gsap.fromTo(".cta-right", { opacity: 0, x: 40 }, {
-        opacity: 1, x: 0, duration: 0.9, ease: "power3.out",
+      gsap.to(rightRef.current, {
+        opacity: 1, y: 0, duration: 0.9, ease: "power3.out", delay: 0.15,
         scrollTrigger: { trigger: sectionRef.current, start: "top 78%", once: true },
       });
     }, sectionRef);
@@ -40,7 +40,7 @@ export function CTASection() {
         <div className="grid lg:grid-cols-2 gap-0 border-t border-ivory/8">
 
           {/* Left — text */}
-          <div className="cta-left opacity-0 py-20 lg:py-28 lg:pr-16 border-b lg:border-b-0 lg:border-r border-ivory/8">
+          <div ref={leftRef} className="py-20 lg:py-28 lg:pr-16 border-b lg:border-b-0 lg:border-r border-ivory/8">
             <LineReveal className="mb-6">
               <p className="label-eyebrow text-brass/70">Get Started Today</p>
             </LineReveal>
@@ -56,7 +56,7 @@ export function CTASection() {
           </div>
 
           {/* Right — actions */}
-          <div className="cta-right opacity-0 py-20 lg:py-28 lg:pl-16 flex flex-col justify-center gap-5">
+          <div ref={rightRef} className="py-20 lg:py-28 lg:pl-16 flex flex-col justify-center gap-5">
             <Link
               href="/book-site-visit"
               className="group flex items-center justify-between bg-brass text-charcoal px-7 py-5 hover:bg-brass-hover transition-colors duration-200"

@@ -6,7 +6,6 @@ import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { siteConfig } from "@/config/site";
 
-gsap.registerPlugin(ScrollTrigger);
 
 export default function ContactPage() {
   const heroRef = useRef<HTMLElement>(null);

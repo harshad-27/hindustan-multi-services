@@ -4,22 +4,21 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
+// DO NOT register here — registered once in SmoothScrollProvider
 
 interface SplitTextRevealProps {
   text: string;
-  as?: "h1" | "h2" | "h3" | "p" | "span";
+  as?: "h1" | "h2" | "h3" | "p" | "span"; // kept for API compat, renders as div with aria-label
   className?: string;
   delay?: number;
-  /** If true, triggers on scroll. If false, triggers immediately (for hero). */
   onScroll?: boolean;
-  triggerRef?: React.RefObject<HTMLElement | null>;
   stagger?: number;
 }
 
 /**
- * Splits text into word spans, each wrapped in an overflow-hidden mask.
- * Words animate up from below — the classic Awwwards mask reveal.
+ * Word-mask reveal — each word clips up from below.
+ * Initial state set via gsap.set (not inline style) to avoid SSR flash.
+ * Selectors scoped to containerRef — no cross-component pollution.
  */
 export function SplitTextReveal({
   text,
@@ -27,24 +26,27 @@ export function SplitTextReveal({
   className = "",
   delay = 0,
   onScroll = true,
-  triggerRef,
   stagger = 0.08,
 }: SplitTextRevealProps) {
-  const containerRef = useRef<HTMLElement>(null);
-
+  const containerRef = useRef<HTMLDivElement>(null);
   const words = text.split(" ");
 
   useEffect(() => {
-    const el = containerRef.current;
-    if (!el) return;
+    const container = containerRef.current;
+    if (!container) return;
 
-    const wordEls = el.querySelectorAll<HTMLSpanElement>(".word-inner");
+    // Scope query to this container only — no global pollution
+    const wordEls = container.querySelectorAll<HTMLSpanElement>("[data-word]");
+    if (!wordEls.length) return;
+
+    // Set initial state via GSAP (not inline style) — avoids SSR/hydration flash
+    gsap.set(wordEls, { yPercent: 110, opacity: 0, skewY: 3 });
 
     const animProps: gsap.TweenVars = {
-      y: 0,
+      yPercent: 0,
       opacity: 1,
       skewY: 0,
-      duration: 0.85,
+      duration: 0.9,
       ease: "power4.out",
       stagger,
       delay,
@@ -52,51 +54,55 @@ export function SplitTextReveal({
 
     if (onScroll) {
       animProps.scrollTrigger = {
-        trigger: triggerRef?.current ?? el,
-        start: "top 82%",
+        trigger: container,
+        start: "top 85%",
         once: true,
       };
     }
 
-    gsap.fromTo(
-      wordEls,
-      { y: "110%", opacity: 0, skewY: 3 },
-      animProps
-    );
-  }, [delay, onScroll, stagger, triggerRef]);
+    const tween = gsap.to(wordEls, animProps);
 
+    return () => {
+      tween.kill();
+      if (animProps.scrollTrigger) {
+        ScrollTrigger.getAll()
+          .filter((st) => st.vars.trigger === container)
+          .forEach((st) => st.kill());
+      }
+    };
+  }, [delay, onScroll, stagger]);
+
+  // Use a div wrapper — the semantic heading is provided by aria-label
+  // The actual heading level is set by the parent context
   return (
-    // @ts-expect-error dynamic tag
-    <Tag ref={containerRef} className={className} aria-label={text}>
+    <div ref={containerRef} className={className} aria-label={text}>
       {words.map((word, i) => (
         <span
           key={i}
-          className="inline-block overflow-hidden leading-[1.1] mr-[0.25em] last:mr-0"
+          className="inline-block overflow-hidden leading-[1.1] mr-[0.24em] last:mr-0"
           aria-hidden="true"
         >
-          <span className="word-inner inline-block" style={{ transform: "translateY(110%)", opacity: 0 }}>
+          <span data-word className="inline-block">
             {word}
           </span>
         </span>
       ))}
-    </Tag>
+    </div>
   );
 }
 
 /**
- * Animates a single line — used for eyebrow labels, subtitles.
- * Fades + slides up on scroll.
+ * Single-line fade+slide reveal for eyebrows and subtitles.
+ * Uses gsap.set for initial state — no inline opacity flash.
  */
 export function LineReveal({
   children,
   className = "",
   delay = 0,
-  triggerRef,
 }: {
   children: React.ReactNode;
   className?: string;
   delay?: number;
-  triggerRef?: React.RefObject<HTMLElement | null>;
 }) {
   const ref = useRef<HTMLDivElement>(null);
 
@@ -104,26 +110,31 @@ export function LineReveal({
     const el = ref.current;
     if (!el) return;
 
-    gsap.fromTo(
-      el,
-      { opacity: 0, y: 24 },
-      {
-        opacity: 1,
-        y: 0,
-        duration: 0.7,
-        ease: "power3.out",
-        delay,
-        scrollTrigger: {
-          trigger: triggerRef?.current ?? el,
-          start: "top 84%",
-          once: true,
-        },
-      }
-    );
-  }, [delay, triggerRef]);
+    gsap.set(el, { opacity: 0, y: 20 });
+
+    const tween = gsap.to(el, {
+      opacity: 1,
+      y: 0,
+      duration: 0.7,
+      ease: "power3.out",
+      delay,
+      scrollTrigger: {
+        trigger: el,
+        start: "top 87%",
+        once: true,
+      },
+    });
+
+    return () => {
+      tween.kill();
+      ScrollTrigger.getAll()
+        .filter((st) => st.vars.trigger === el)
+        .forEach((st) => st.kill());
+    };
+  }, [delay]);
 
   return (
-    <div ref={ref} className={className} style={{ opacity: 0 }}>
+    <div ref={ref} className={className}>
       {children}
     </div>
   );

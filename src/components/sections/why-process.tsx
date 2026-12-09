@@ -3,10 +3,7 @@
 import { useEffect, useRef } from "react";
 import Link from "next/link";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { SplitTextReveal, LineReveal } from "@/components/gsap/split-text";
-
-gsap.registerPlugin(ScrollTrigger);
 
 const reasons = [
   { num: "01", title: "In-House Manufacturing", desc: "We fabricate every product at our Dhayari, Pune facility — full quality control from raw material to installation." },
@@ -19,19 +16,29 @@ const reasons = [
 
 export function WhyUsSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const leftRef = useRef<HTMLDivElement>(null);
+  const listRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(".why-left", { opacity: 0, x: -40 }, {
+      const rows = listRef.current?.querySelectorAll<HTMLDivElement>("[data-row]");
+      if (!rows?.length) return;
+
+      gsap.set(leftRef.current, { opacity: 0, x: -32 });
+      gsap.set(rows, { opacity: 0, x: 16 });
+
+      gsap.to(leftRef.current, {
         opacity: 1, x: 0, duration: 0.9, ease: "power3.out",
-        scrollTrigger: { trigger: sectionRef.current, start: "top 75%", once: true },
+        scrollTrigger: { trigger: sectionRef.current, start: "top 78%", once: true },
       });
-      gsap.fromTo(".why-row", { opacity: 0, x: 20 }, {
-        opacity: 1, x: 0, duration: 0.5, ease: "power3.out",
+
+      gsap.to(rows, {
+        opacity: 1, x: 0, duration: 0.55, ease: "power3.out",
         stagger: 0.07,
-        scrollTrigger: { trigger: ".why-list", start: "top 80%", once: true },
+        scrollTrigger: { trigger: listRef.current, start: "top 82%", once: true },
       });
     }, sectionRef);
+
     return () => ctx.revert();
   }, []);
 
@@ -40,8 +47,7 @@ export function WhyUsSection() {
       <div className="container-site">
         <div className="grid lg:grid-cols-[1fr_1.5fr] gap-16 items-start">
 
-          {/* Left */}
-          <div className="why-left opacity-0 lg:sticky lg:top-32">
+          <div ref={leftRef} className="lg:sticky lg:top-32">
             <LineReveal className="mb-5">
               <p className="label-eyebrow">Why Us</p>
             </LineReveal>
@@ -65,12 +71,12 @@ export function WhyUsSection() {
             </Link>
           </div>
 
-          {/* Right — numbered list rows */}
-          <div className="why-list border-t border-border">
+          <div ref={listRef} className="border-t border-border">
             {reasons.map((r) => (
               <div
                 key={r.num}
-                className="why-row group flex gap-6 py-6 border-b border-border hover:pl-2 transition-all duration-300 opacity-0"
+                data-row
+                className="group flex gap-6 py-6 border-b border-border hover:pl-2 transition-all duration-300"
               >
                 <span className="text-[11px] font-bold text-subtle tracking-widest pt-0.5 shrink-0 w-6">{r.num}</span>
                 <div>
@@ -97,19 +103,29 @@ const steps = [
 
 export function ProcessSection() {
   const sectionRef = useRef<HTMLElement>(null);
+  const headRef = useRef<HTMLDivElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(".process-head", { opacity: 0, y: 32 }, {
+      const stepEls = gridRef.current?.querySelectorAll<HTMLDivElement>("[data-step]");
+      if (!stepEls?.length) return;
+
+      gsap.set(headRef.current, { opacity: 0, y: 28 });
+      gsap.set(stepEls, { opacity: 0, y: 36 });
+
+      gsap.to(headRef.current, {
         opacity: 1, y: 0, duration: 0.8, ease: "power3.out",
-        scrollTrigger: { trigger: sectionRef.current, start: "top 78%", once: true },
+        scrollTrigger: { trigger: sectionRef.current, start: "top 80%", once: true },
       });
-      gsap.fromTo(".process-step", { opacity: 0, y: 40 }, {
-        opacity: 1, y: 0, duration: 0.6, ease: "power3.out",
+
+      gsap.to(stepEls, {
+        opacity: 1, y: 0, duration: 0.65, ease: "power3.out",
         stagger: 0.12,
-        scrollTrigger: { trigger: ".process-grid", start: "top 82%", once: true },
+        scrollTrigger: { trigger: gridRef.current, start: "top 84%", once: true },
       });
     }, sectionRef);
+
     return () => ctx.revert();
   }, []);
 
@@ -124,7 +140,7 @@ export function ProcessSection() {
       />
 
       <div className="container-site relative z-10">
-        <div className="process-head mb-16 opacity-0">
+        <div ref={headRef} className="mb-16">
           <LineReveal className="mb-4">
             <p className="label-eyebrow text-brass/80">How It Works</p>
           </LineReveal>
@@ -136,12 +152,12 @@ export function ProcessSection() {
           />
         </div>
 
-        {/* Horizontal timeline — no cards, just columns with top line */}
-        <div className="process-grid grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-ivory/10">
+        <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-ivory/10">
           {steps.map((step) => (
             <div
               key={step.num}
-              className="process-step group pt-8 pb-4 lg:pr-10 opacity-0 border-b lg:border-b-0 lg:border-r border-ivory/10 last:border-r-0 last:border-b-0"
+              data-step
+              className="group pt-8 pb-4 lg:pr-10 border-b lg:border-b-0 lg:border-r border-ivory/10 last:border-r-0 last:border-b-0"
             >
               <span className="text-[11px] font-bold text-brass/60 tracking-widest block mb-6">{step.num}</span>
               <h3 className="font-heading font-semibold text-ivory text-[15px] mb-3 leading-snug">{step.title}</h3>

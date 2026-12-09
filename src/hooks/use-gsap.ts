@@ -4,7 +4,6 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
-gsap.registerPlugin(ScrollTrigger);
 
 /** Fade + slide up on scroll enter */
 export function useScrollReveal(selector: string, options?: gsap.TweenVars) {
