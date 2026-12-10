@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Shield, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { PageHeader } from "@/components/layout/page-header";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -11,21 +12,10 @@ export const metadata: Metadata = {
 export default function ProjectsPage() {
   return (
     <>
-      <section className="bg-forest py-16">
-        <div className="container-site">
-          <nav className="text-ivory/60 text-sm mb-4 flex items-center gap-2">
-            <Link href="/" className="hover:text-ivory transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-ivory">Projects</span>
-          </nav>
-          <h1 className="font-heading font-bold text-3xl md:text-4xl text-ivory mb-3">
-            Our Projects
-          </h1>
-          <p className="text-ivory/70 max-w-xl">
-            Real installations across Pune, PCMC and Lonavala.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        crumbs={[{ label: "Home", href: "/" }, { label: "Projects" }]}
+        title="Our Projects"
+      />
 
       <section className="section-padding bg-ivory">
         <div className="container-site">

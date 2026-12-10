@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { TransitionLink } from "@/components/transitions/transition-link";
 import { PRODUCTS, PRODUCT_CATEGORIES } from "@/constants/products";
 import { siteConfig } from "@/config/site";
+import { PageHeader } from "@/components/layout/page-header";
 
 export const metadata: Metadata = {
   title: "Products",
@@ -23,26 +24,10 @@ async function ProductsContent({ searchParams }: { searchParams: Promise<{ categ
 
   return (
     <>
-      {/* Hero */}
-      <section className="bg-forest relative overflow-hidden py-24 md:py-28">
-        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,1) 1px, transparent 1px)", backgroundSize: "36px 36px" }} />
-        <div className="container-site relative z-10">
-          <nav className="flex items-center gap-2 text-ivory/40 text-[12px] font-medium mb-8">
-            <TransitionLink href="/" className="hover:text-ivory/70 transition-colors">Home</TransitionLink>
-            <span>/</span>
-            <span className="text-ivory/70">Products</span>
-          </nav>
-          <p className="label-eyebrow text-brass/80 mb-5">Our Products</p>
-          <h1 className="font-display text-[clamp(2.8rem,7vw,5rem)] text-ivory leading-[0.95] tracking-[-0.03em] mb-4">
-            {activeCategory ? activeCategory.label : (
-              <>Built to last,<br /><em className="text-brass not-italic">made in Pune</em></>
-            )}
-          </h1>
-          <p className="text-ivory/55 text-[15px] leading-relaxed max-w-[460px]">
-            Premium home safety and space-saving solutions — manufactured in Pune, installed across Pune, PCMC and Lonavala.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        crumbs={[{ label: "Home", href: "/" }, { label: activeCategory ? activeCategory.label : "Products" }]}
+        title={activeCategory ? activeCategory.label : <>Built to last, <em className="text-brass not-italic">made in Pune</em></>}
+      />
 
       <section className="section-padding bg-ivory">
         <div className="container-site">

@@ -5,9 +5,9 @@ import { gsap } from "gsap";
 import { TransitionLink } from "@/components/transitions/transition-link";
 import { usePageEnter } from "@/hooks/use-page-enter";
 import { siteConfig } from "@/config/site";
+import { PageHeader } from "@/components/layout/page-header";
 
 export default function ContactPage() {
-  const heroRef = usePageEnter();
   const bodyRef = useRef<HTMLElement>(null);
 
   useEffect(() => {
@@ -25,24 +25,10 @@ export default function ContactPage() {
 
   return (
     <>
-      <section ref={heroRef} className="bg-forest relative overflow-hidden py-24 md:py-32">
-        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,1) 1px, transparent 1px)", backgroundSize: "36px 36px" }} />
-        <div className="container-site relative z-10">
-          <nav className="flex items-center gap-2 text-ivory/40 text-[12px] font-medium mb-8" data-enter>
-            <TransitionLink href="/" className="hover:text-ivory/70 transition-colors">Home</TransitionLink>
-            <span>/</span>
-            <span className="text-ivory/70">Contact</span>
-          </nav>
-          <p className="label-eyebrow text-brass/80 mb-5" data-enter>Get In Touch</p>
-          <h1 className="font-display text-[clamp(2.8rem,7vw,5.5rem)] text-ivory leading-[0.95] tracking-[-0.03em] mb-6" data-enter>
-            Let's talk about<br />
-            <em className="text-brass not-italic">your home</em>
-          </h1>
-          <p className="text-ivory/55 text-[15px] leading-relaxed max-w-[420px]" data-enter>
-            Reach us by phone, WhatsApp or book a site visit. We're based in Pune and serve Pune, PCMC and Lonavala.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
+        title={<>Let&apos;s talk about <em className="text-brass not-italic">your home</em></>}
+      />
 
       <section ref={bodyRef} className="section-padding bg-ivory">
         <div className="container-site">

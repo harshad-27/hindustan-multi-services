@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Button } from "@/components/ui/button";
 import { siteConfig } from "@/config/site";
 import { PRODUCTS } from "@/constants/products";
+import { PageHeader } from "@/components/layout/page-header";
 
 export const metadata: Metadata = {
   title: "Dealers & Builders Enquiry",
@@ -12,22 +13,10 @@ export const metadata: Metadata = {
 export default function DealersBuildersPage() {
   return (
     <>
-      <section className="bg-forest py-16">
-        <div className="container-site">
-          <nav className="text-ivory/60 text-sm mb-4 flex items-center gap-2">
-            <Link href="/" className="hover:text-ivory transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-ivory">Dealers & Builders</span>
-          </nav>
-          <h1 className="font-heading font-bold text-3xl md:text-4xl text-ivory mb-3">
-            Dealers & Builders Enquiry
-          </h1>
-          <p className="text-ivory/70 max-w-xl">
-            Partner with us for bulk supply and installation. Contact us to discuss
-            your requirements.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        crumbs={[{ label: "Home", href: "/" }, { label: "Dealers & Builders" }]}
+        title="Dealers & Builders Enquiry"
+      />
 
       <section className="section-padding bg-ivory">
         <div className="container-site">

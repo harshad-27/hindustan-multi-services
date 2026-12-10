@@ -6,6 +6,7 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TransitionLink } from "@/components/transitions/transition-link";
 import { usePageEnter } from "@/hooks/use-page-enter";
 import { siteConfig } from "@/config/site";
+import { PageHeader } from "@/components/layout/page-header";
 
 const values = [
   { num: "01", title: "Quality",  desc: "Premium materials and strict quality standards at our Pune manufacturing facility." },
@@ -14,7 +15,6 @@ const values = [
 ];
 
 export default function AboutPage() {
-  const heroRef   = usePageEnter(); // handles hero enter animation
   const storyRef  = useRef<HTMLElement>(null);
   const valuesRef = useRef<HTMLElement>(null);
 
@@ -46,25 +46,10 @@ export default function AboutPage() {
 
   return (
     <>
-      {/* Hero */}
-      <section ref={heroRef} className="bg-forest relative overflow-hidden py-24 md:py-32">
-        <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: "radial-gradient(circle, rgba(255,255,255,1) 1px, transparent 1px)", backgroundSize: "36px 36px" }} />
-        <div className="container-site relative z-10">
-          <nav className="flex items-center gap-2 text-ivory/40 text-[12px] font-medium mb-8" data-enter>
-            <TransitionLink href="/" className="hover:text-ivory/70 transition-colors">Home</TransitionLink>
-            <span>/</span>
-            <span className="text-ivory/70">About Us</span>
-          </nav>
-          <p className="label-eyebrow text-brass/80 mb-5" data-enter>Our Story</p>
-          <h1 className="font-display text-[clamp(2.8rem,7vw,5.5rem)] text-ivory leading-[0.95] tracking-[-0.03em] mb-6" data-enter>
-            Built on Quality,<br />
-            <em className="text-brass not-italic">Safety &amp; Service</em>
-          </h1>
-          <p className="text-ivory/55 text-[15px] md:text-[17px] leading-relaxed max-w-[500px]" data-enter>
-            Manufacturing premium home safety solutions in Pune since 2016.
-          </p>
-        </div>
-      </section>
+      <PageHeader
+        crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
+        title={<>Built on Quality, <em className="text-brass not-italic">Safety &amp; Service</em></>}
+      />
 
       {/* Story */}
       <section ref={storyRef} className="section-padding bg-ivory">
