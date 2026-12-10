@@ -23,8 +23,17 @@ export function Header() {
   const [isOpen, setIsOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [productsOpen, setProductsOpen] = useState(false);
+  const closeTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   const pathname = usePathname();
   const headerRef = useRef<HTMLElement>(null);
+
+  const openProducts  = () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+    setProductsOpen(true);
+  };
+  const closeProducts = () => {
+    closeTimer.current = setTimeout(() => setProductsOpen(false), 150);
+  };
 
   // GSAP entrance
   useEffect(() => {
@@ -42,6 +51,11 @@ export function Header() {
     setIsOpen(false);
     setProductsOpen(false);
   }, [pathname]);
+
+  // Clear close timer on unmount
+  useEffect(() => () => {
+    if (closeTimer.current) clearTimeout(closeTimer.current);
+  }, []);
 
   return (
     <>
@@ -75,21 +89,19 @@ export function Header() {
             </TransitionLink>
 
             {/* Desktop Nav */}
-            <nav className="hidden lg:flex items-center gap-1 flex-1 justify-center">
+            <nav className="hidden lg:flex items-center gap-0 flex-1 justify-center">
               {navLinks.map((link) =>
                 link.hasDropdown ? (
                   <div
                     key={link.href}
                     className="relative"
-                    onMouseEnter={() => setProductsOpen(true)}
-                    onMouseLeave={() => setProductsOpen(false)}
+                    onMouseEnter={openProducts}
+                    onMouseLeave={closeProducts}
                   >
                     <button
                       className={cn(
-                        "flex items-center gap-1 px-4 py-2 text-[13px] font-medium rounded-lg transition-all duration-200 cursor-pointer",
-                        pathname.startsWith("/products")
-                          ? "text-forest bg-forest/6"
-                          : "text-ink hover:text-forest hover:bg-forest/5"
+                        "relative flex items-center gap-1 px-4 py-2 text-[13px] font-medium transition-colors duration-200 cursor-pointer group",
+                        pathname.startsWith("/products") ? "text-forest" : "text-ink hover:text-forest"
                       )}
                     >
                       {link.label}
@@ -99,32 +111,40 @@ export function Header() {
                       >
                         <path strokeLinecap="round" strokeLinejoin="round" d="M19 9l-7 7-7-7" />
                       </svg>
+                      {pathname.startsWith("/products") && (
+                        <span className="absolute bottom-0 left-4 right-4 h-[2px] bg-forest" />
+                      )}
+                      {!pathname.startsWith("/products") && (
+                        <span className="absolute bottom-0 left-4 right-4 h-[2px] bg-brass origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-250 ease-out" />
+                      )}
                     </button>
 
-                    {/* Dropdown */}
+                    {/* Dropdown — pt-2 bridges the gap so mouse never leaves the wrapper */}
                     <div className={cn(
-                      "absolute top-full left-1/2 -translate-x-1/2 mt-2 w-72 bg-white rounded-2xl shadow-2xl shadow-charcoal/10 border border-border/60 py-3 z-50 transition-all duration-200 origin-top",
+                      "absolute top-full left-1/2 -translate-x-1/2 pt-2 w-72 z-50 transition-all duration-200 origin-top",
                       productsOpen ? "opacity-100 scale-100 pointer-events-auto" : "opacity-0 scale-95 pointer-events-none"
                     )}>
-                      <TransitionLink href="/products"
-                        className="flex items-center justify-between px-5 py-3 text-[13px] font-semibold text-forest hover:bg-forest-mist transition-colors rounded-lg mx-2"
-                      >
-                        All Products
-                        <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
-                          <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                        </svg>
-                      </TransitionLink>
-                      <div className="h-px bg-border/60 mx-4 my-2" />
-                      <div className="grid grid-cols-2 gap-0.5 px-2">
-                        {PRODUCT_CATEGORIES.map((cat) => (
-                          <TransitionLink
-                            key={cat.slug}
-                            href={`/products?category=${cat.slug}`}
-                            className="px-3 py-2.5 text-[12px] text-ink hover:text-forest hover:bg-forest-mist rounded-lg transition-colors leading-snug"
-                          >
-                            {cat.label}
-                          </TransitionLink>
-                        ))}
+                      <div className="bg-white shadow-2xl shadow-charcoal/10 border border-border/60 py-3">
+                        <TransitionLink href="/products"
+                          className="flex items-center justify-between px-5 py-3 text-[13px] font-semibold text-forest hover:bg-forest-mist transition-colors mx-2"
+                        >
+                          All Products
+                          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                          </svg>
+                        </TransitionLink>
+                        <div className="h-px bg-border/60 mx-4 my-2" />
+                        <div className="grid grid-cols-2 gap-0.5 px-2">
+                          {PRODUCT_CATEGORIES.map((cat) => (
+                            <TransitionLink
+                              key={cat.slug}
+                              href={`/products?category=${cat.slug}`}
+                              className="px-3 py-2.5 text-[12px] text-ink hover:text-forest hover:bg-forest-mist transition-colors leading-snug"
+                            >
+                              {cat.label}
+                            </TransitionLink>
+                          ))}
+                        </div>
                       </div>
                     </div>
                   </div>
@@ -133,17 +153,18 @@ export function Header() {
                     key={link.href}
                     href={link.href}
                     className={cn(
-                      "relative px-4 py-2 text-[13px] font-medium rounded-lg transition-colors duration-200 overflow-hidden group",
-                      pathname === link.href
-                        ? "text-forest bg-forest/6"
-                        : "text-ink hover:text-forest hover:bg-forest/5"
+                      "relative px-4 py-2 text-[13px] font-medium transition-colors duration-200 group",
+                      pathname === link.href ? "text-forest" : "text-ink hover:text-forest"
                     )}
                   >
                     {link.label}
-                    {/* Animated underline */}
-                    <span className="absolute bottom-1 left-4 right-4 h-[2px] bg-forest rounded-full origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-300 ease-out" />
+                    {/* Permanent active line */}
                     {pathname === link.href && (
-                      <span className="absolute bottom-1 left-4 right-4 h-[2px] bg-forest rounded-full" />
+                      <span className="absolute bottom-0 left-4 right-4 h-[2px] bg-forest" />
+                    )}
+                    {/* Brass hover line — slides in from left, only when not active */}
+                    {pathname !== link.href && (
+                      <span className="absolute bottom-0 left-4 right-4 h-[2px] bg-brass origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-250 ease-out" />
                     )}
                   </TransitionLink>
                 )
@@ -160,7 +181,7 @@ export function Header() {
                 {siteConfig.phoneDisplay}
               </a>
               <TransitionLink href="/book-site-visit"
-                className="bg-forest text-ivory text-[13px] font-semibold px-5 py-2.5 rounded-xl hover:bg-forest-mid transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-px"
+                className="bg-forest text-ivory text-[13px] font-semibold px-5 py-2.5 hover:bg-forest-mid transition-colors duration-200"
               >
                 Book Site Visit
               </TransitionLink>
