@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { DM_Sans, Plus_Jakarta_Sans, Fraunces } from "next/font/google";
+import { DM_Sans, Plus_Jakarta_Sans, Cormorant } from "next/font/google";
 import "@/styles/globals.css";
 import { siteConfig } from "@/config/site";
 import { LocalBusinessSchema } from "@/components/seo/structured-data";
@@ -18,10 +18,10 @@ const jakarta = Plus_Jakarta_Sans({
   display: "swap",
 });
 
-const fraunces = Fraunces({
+const cormorant = Cormorant({
   subsets: ["latin"],
-  variable: "--font-fraunces",
-  weight: ["700", "800", "900"],
+  variable: "--font-cormorant",
+  weight: ["300", "400", "500", "600", "700"],
   style: ["normal", "italic"],
   display: "swap",
 });
@@ -64,7 +64,7 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${dmSans.variable} ${jakarta.variable} ${fraunces.variable}`}>
+    <html lang="en" className={`${dmSans.variable} ${jakarta.variable} ${cormorant.variable}`}>
       <head>
         <LocalBusinessSchema />
       </head>

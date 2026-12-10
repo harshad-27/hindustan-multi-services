@@ -35,20 +35,27 @@ export function FeaturedProductsSection() {
         scrollTrigger: { trigger: listRef.current, start: "top 82%", once: true },
       });
 
-      // Hover — expand number + slide name
+      // Init bg sweep state
+      const bgs = listRef.current?.querySelectorAll<HTMLElement>("[data-bg]");
+      if (bgs?.length) gsap.set(bgs, { scaleX: 0, transformOrigin: "left center" });
+
+      // Hover — expand number + slide name + bg sweep
       rows.forEach((row) => {
         const num   = row.querySelector<HTMLElement>("[data-num]");
         const name  = row.querySelector<HTMLElement>("[data-name]");
         const arrow = row.querySelector<HTMLElement>("[data-arrow]");
         const line  = row.querySelector<HTMLElement>("[data-line]");
+        const bg    = row.querySelector<HTMLElement>("[data-bg]");
 
         const enter = () => {
+          gsap.to(bg,    { scaleX: 1, duration: 0.45, ease: "power3.out" });
           gsap.to(num,   { x: 8, color: "#f59e0b", duration: 0.3, ease: "power2.out" });
           gsap.to(name,  { x: 12, duration: 0.35, ease: "power2.out" });
           gsap.to(arrow, { x: 6, opacity: 1, duration: 0.3, ease: "power2.out" });
           gsap.to(line,  { scaleX: 1, duration: 0.4, ease: "power3.out" });
         };
         const leave = () => {
+          gsap.to(bg,    { scaleX: 0, duration: 0.35, ease: "power2.in" });
           gsap.to(num,   { x: 0, color: "", duration: 0.3, ease: "power2.out" });
           gsap.to(name,  { x: 0, duration: 0.35, ease: "power2.out" });
           gsap.to(arrow, { x: 0, opacity: 0.4, duration: 0.3, ease: "power2.out" });
@@ -99,6 +106,12 @@ export function FeaturedProductsSection() {
               data-row
               className="group relative flex items-center gap-6 py-6 border-b border-border overflow-hidden cursor-pointer"
             >
+              {/* Bg sweep on hover */}
+              <div
+                data-bg
+                className="absolute inset-0 bg-forest-mist pointer-events-none"
+              />
+
               {/* Hover underline */}
               <div
                 data-line

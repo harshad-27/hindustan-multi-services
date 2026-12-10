@@ -37,6 +37,21 @@ export function WhyUsSection() {
         stagger: 0.07,
         scrollTrigger: { trigger: listRef.current, start: "top 82%", once: true },
       });
+
+      // Hover: brass left-border slide + title shift
+      rows.forEach((row) => {
+        const bar   = row.querySelector<HTMLElement>("[data-bar]");
+        const title = row.querySelector<HTMLElement>("[data-title]");
+        gsap.set(bar, { scaleY: 0, transformOrigin: "top center" });
+        row.addEventListener("mouseenter", () => {
+          gsap.to(bar,   { scaleY: 1, duration: 0.28, ease: "power3.out" });
+          gsap.to(title, { x: 8, duration: 0.25, ease: "power2.out" });
+        });
+        row.addEventListener("mouseleave", () => {
+          gsap.to(bar,   { scaleY: 0, duration: 0.22, ease: "power2.in" });
+          gsap.to(title, { x: 0, duration: 0.25, ease: "power2.out" });
+        });
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -76,11 +91,13 @@ export function WhyUsSection() {
               <div
                 key={r.num}
                 data-row
-                className="group flex gap-6 py-6 border-b border-border hover:pl-2 transition-all duration-300"
+                className="relative flex gap-6 py-6 border-b border-border cursor-default"
               >
-                <span className="text-[11px] font-bold text-subtle tracking-widest pt-0.5 shrink-0 w-6">{r.num}</span>
+                {/* Animated brass left bar */}
+                <div data-bar className="absolute left-0 top-0 bottom-0 w-[2px] bg-brass" />
+                <span className="text-[11px] font-bold text-subtle tracking-widest pt-0.5 shrink-0 w-6 pl-3">{r.num}</span>
                 <div>
-                  <h3 className="font-heading font-semibold text-charcoal text-[15px] mb-1.5 group-hover:text-forest transition-colors duration-200">
+                  <h3 data-title className="font-heading font-semibold text-charcoal text-[15px] mb-1.5">
                     {r.title}
                   </h3>
                   <p className="text-muted text-[13px] leading-relaxed">{r.desc}</p>
@@ -124,6 +141,27 @@ export function ProcessSection() {
         stagger: 0.12,
         scrollTrigger: { trigger: gridRef.current, start: "top 84%", once: true },
       });
+
+      // Connecting line draw left→right across steps
+      const line = gridRef.current?.querySelector<HTMLElement>("[data-connector]");
+      if (line) {
+        gsap.set(line, { scaleX: 0, transformOrigin: "left center" });
+        gsap.to(line, {
+          scaleX: 1, duration: 1.2, ease: "power3.inOut",
+          scrollTrigger: { trigger: gridRef.current, start: "top 80%", once: true },
+        });
+      }
+
+      // Step number count-up
+      stepEls.forEach((step, i) => {
+        const dot = step.querySelector<HTMLElement>("[data-dot]");
+        if (!dot) return;
+        gsap.fromTo(dot,
+          { scale: 0 },
+          { scale: 1, duration: 0.4, ease: "back.out(2)", delay: 0.3 + i * 0.12,
+            scrollTrigger: { trigger: gridRef.current, start: "top 84%", once: true } }
+        );
+      });
     }, sectionRef);
 
     return () => ctx.revert();
@@ -152,14 +190,23 @@ export function ProcessSection() {
           />
         </div>
 
-        <div ref={gridRef} className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-ivory/10">
+        <div ref={gridRef} className="relative grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-0 border-t border-ivory/10">
+          {/* Connecting line — desktop only */}
+          <div className="hidden lg:block absolute top-0 left-0 right-0 h-px">
+            <div data-connector className="h-full bg-brass/30" />
+          </div>
+
           {steps.map((step) => (
             <div
               key={step.num}
               data-step
               className="group pt-8 pb-6 lg:px-8 first:pl-0 border-b lg:border-b-0 lg:border-r border-ivory/10 last:border-r-0 last:border-b-0 last:pr-0"
             >
-              <span className="text-[11px] font-bold text-brass/60 tracking-widest block mb-6">{step.num}</span>
+              {/* Dot on the connector line — desktop */}
+              <div className="hidden lg:block relative mb-6">
+                <div data-dot className="w-2 h-2 rounded-full bg-brass" />
+              </div>
+              <span className="lg:hidden text-[11px] font-bold text-brass/60 tracking-widest block mb-6">{step.num}</span>
               <h3 className="font-heading font-semibold text-ivory text-[15px] mb-3 leading-snug">{step.title}</h3>
               <p className="text-ivory/40 text-[13px] leading-relaxed">{step.desc}</p>
             </div>
