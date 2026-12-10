@@ -1,64 +1,51 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { MapPin, ArrowRight } from "lucide-react";
+import { TransitionLink } from "@/components/transitions/transition-link";
 import { siteConfig } from "@/config/site";
-import { PageHeader } from "@/components/layout/page-header";
 
 export const metadata: Metadata = {
   title: "Service Areas",
   description: `${siteConfig.name} provides installation services across Pune, PCMC and Lonavala.`,
 };
 
+const areas = [
+  { slug: "pune",     name: "Pune",     desc: "Full installation across all major Pune localities — Kothrud, Baner, Aundh, Wakad, Hinjewadi and more." },
+  { slug: "pcmc",     name: "PCMC",     desc: "Serving Pimpri-Chinchwad including Pimpri, Chinchwad, Akurdi, Nigdi, Bhosari and Ravet." },
+  { slug: "lonavala", name: "Lonavala", desc: "Residential and holiday home installations in Lonavala, Khandala and surrounding areas." },
+];
+
 export default function ServiceAreasPage() {
-  const areas = [
-    {
-      slug: "pune",
-      name: "Pune",
-      desc: "Full installation and support across all major Pune localities including Kothrud, Baner, Aundh, Wakad and more.",
-    },
-    {
-      slug: "pcmc",
-      name: "PCMC",
-      desc: "Serving Pimpri-Chinchwad Municipal Corporation area including Pimpri, Chinchwad, Akurdi, Nigdi and Bhosari.",
-    },
-    {
-      slug: "lonavala",
-      name: "Lonavala",
-      desc: "Installation services for residential and holiday homes in Lonavala, Khandala and surrounding areas.",
-    },
-  ];
-
   return (
-    <>
-      <PageHeader
-        crumbs={[{ label: "Home", href: "/" }, { label: "Service Areas" }]}
-        title="Where We Work"
-      />
-
-      <section className="section-padding bg-ivory">
-        <div className="container-site">
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            {areas.map((area) => (
-              <Link
-                key={area.slug}
-                href={`/service-areas/${area.slug}`}
-                className="group bg-white rounded-xl p-8 border border-border hover:border-forest/30 hover:shadow-md transition-all duration-200"
-              >
-                <div className="w-12 h-12 bg-forest/10 rounded-full flex items-center justify-center mb-5 group-hover:bg-forest/20 transition-colors">
-                  <MapPin className="w-6 h-6 text-forest" />
-                </div>
-                <h2 className="font-heading font-bold text-xl text-charcoal group-hover:text-forest transition-colors mb-3">
-                  {area.name}
-                </h2>
-                <p className="text-muted text-sm leading-relaxed mb-5">{area.desc}</p>
-                <span className="inline-flex items-center gap-1 text-forest text-sm font-medium group-hover:gap-2 transition-all">
-                  View details <ArrowRight className="w-3.5 h-3.5" />
-                </span>
-              </Link>
-            ))}
-          </div>
+    <div className="bg-ivory min-h-screen">
+      <div className="border-b border-border bg-white">
+        <div className="container-site py-4">
+          <nav className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em]">
+            <TransitionLink href="/" className="text-muted hover:text-forest transition-colors">Home</TransitionLink>
+            <span className="text-border">/</span>
+            <span className="text-forest">Service Areas</span>
+          </nav>
         </div>
-      </section>
-    </>
+      </div>
+
+      <div className="container-site py-12">
+        <h1 className="font-display text-[clamp(1.8rem,3.5vw,2.8rem)] text-charcoal tracking-[-0.02em] mb-10">Where We Work</h1>
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-px bg-border">
+          {areas.map((area) => (
+            <TransitionLink
+              key={area.slug}
+              href={`/service-areas/${area.slug}`}
+              className="group bg-white hover:bg-forest-mist transition-colors duration-200 p-8 flex flex-col gap-4"
+            >
+              <div className="flex items-start justify-between">
+                <h2 className="font-heading font-bold text-charcoal text-[18px] group-hover:text-forest transition-colors">{area.name}</h2>
+                <svg className="w-4 h-4 text-subtle group-hover:text-forest -rotate-45 group-hover:rotate-0 transition-all duration-300 shrink-0" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </div>
+              <p className="text-muted text-[13px] leading-relaxed">{area.desc}</p>
+            </TransitionLink>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }

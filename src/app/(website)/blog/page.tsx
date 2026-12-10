@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
+import { TransitionLink } from "@/components/transitions/transition-link";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -10,46 +9,29 @@ export const metadata: Metadata = {
 
 export default function BlogPage() {
   return (
-    <>
-      <section className="bg-forest py-16">
-        <div className="container-site">
-          <nav className="text-ivory/60 text-sm mb-4 flex items-center gap-2">
-            <Link href="/" className="hover:text-ivory transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-ivory">Blog</span>
+    <div className="bg-ivory min-h-screen">
+      <div className="border-b border-border bg-white">
+        <div className="container-site py-4">
+          <nav className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em]">
+            <TransitionLink href="/" className="text-muted hover:text-forest transition-colors">Home</TransitionLink>
+            <span className="text-border">/</span>
+            <span className="text-forest">Blog</span>
           </nav>
-          <h1 className="font-heading font-bold text-3xl md:text-4xl text-ivory mb-3">
-            Blog & Insights
-          </h1>
-          <p className="text-ivory/70">
-            Home improvement tips, product guides and installation insights.
-          </p>
         </div>
-      </section>
+      </div>
 
-      <section className="section-padding bg-ivory">
-        <div className="container-site">
-          <div className="text-center py-20">
-            <div className="w-12 h-12 bg-forest/10 rounded-full flex items-center justify-center mx-auto mb-4">
-              <svg className="w-6 h-6 text-forest/40" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                <path strokeLinecap="round" strokeLinejoin="round" d="M12 7.5h1.5m-1.5 3h1.5m-7.5 3h7.5m-7.5 3h7.5m3-9h3.375c.621 0 1.125.504 1.125 1.125V18a2.25 2.25 0 01-2.25 2.25M16.5 7.5V18a2.25 2.25 0 002.25 2.25M16.5 7.5V4.875c0-.621-.504-1.125-1.125-1.125H4.125C3.504 3.75 3 4.254 3 4.875V18a2.25 2.25 0 002.25 2.25h13.5M6 7.5h3v3H6v-3z" />
-              </svg>
-            </div>
-            <h2 className="font-heading font-semibold text-xl text-charcoal mb-2">
-              Articles Coming Soon
-            </h2>
-            <p className="text-muted mb-6">
-              We are preparing helpful guides on home safety and our products.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 text-forest font-medium hover:underline"
-            >
-              Contact us in the meantime <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+      <div className="container-site py-16">
+        <h1 className="font-display text-[clamp(1.8rem,3.5vw,2.8rem)] text-charcoal tracking-[-0.02em] mb-12">Blog & Insights</h1>
+        <div className="border-t border-border pt-16 text-center">
+          <p className="text-muted text-[14px] mb-6">Articles and guides coming soon.</p>
+          <TransitionLink href="/contact" className="text-[12px] font-bold text-forest uppercase tracking-[0.12em] inline-flex items-center gap-2 hover:opacity-60 transition-opacity">
+            Contact us in the meantime
+            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </TransitionLink>
         </div>
-      </section>
-    </>
+      </div>
+    </div>
   );
 }

@@ -61,25 +61,17 @@ export default async function ServiceAreaPage({
 
   return (
     <>
-      <section className="bg-forest py-16">
-        <div className="container-site">
-          <nav className="text-ivory/60 text-sm mb-4 flex items-center gap-2">
-            <Link href="/" className="hover:text-ivory transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/service-areas" className="hover:text-ivory transition-colors">Service Areas</Link>
-            <span>/</span>
-            <span className="text-ivory">{area.name}</span>
+      <div className="border-b border-border bg-white">
+        <div className="container-site py-4">
+          <nav className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em]">
+            <Link href="/" className="text-muted hover:text-forest transition-colors">Home</Link>
+            <span className="text-border">/</span>
+            <Link href="/service-areas" className="text-muted hover:text-forest transition-colors">Service Areas</Link>
+            <span className="text-border">/</span>
+            <span className="text-forest">{area.name}</span>
           </nav>
-          <div className="flex items-center gap-2 mb-3">
-            <MapPin className="w-5 h-5 text-brass" />
-            <span className="text-brass text-sm font-medium">Service Area</span>
-          </div>
-          <h1 className="font-heading font-bold text-3xl md:text-4xl text-ivory mb-3">
-            {siteConfig.name} in {area.name}
-          </h1>
-          <p className="text-ivory/70 max-w-xl">{area.description}</p>
         </div>
-      </section>
+      </div>
 
       <section className="section-padding bg-ivory">
         <div className="container-site">

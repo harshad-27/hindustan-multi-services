@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { TransitionLink } from "@/components/transitions/transition-link";
 import { PRODUCTS, PRODUCT_CATEGORIES } from "@/constants/products";
 import { siteConfig } from "@/config/site";
-import { PageHeader } from "@/components/layout/page-header";
 
 export const metadata: Metadata = {
   title: "Products",
@@ -23,87 +22,87 @@ async function ProductsContent({ searchParams }: { searchParams: Promise<{ categ
   const activeCategory = PRODUCT_CATEGORIES.find((c) => c.slug === category);
 
   return (
-    <>
-      <PageHeader
-        crumbs={[{ label: "Home", href: "/" }, { label: activeCategory ? activeCategory.label : "Products" }]}
-        title={activeCategory ? activeCategory.label : <>Built to last, <em className="text-brass not-italic">made in Pune</em></>}
-      />
+    <section className="bg-ivory min-h-screen">
+      <div className="container-site pt-8 pb-16">
 
-      <section className="section-padding bg-ivory">
-        <div className="container-site">
-          <div className="flex flex-col lg:flex-row gap-10">
-            {/* Sidebar */}
-            <aside className="lg:w-52 shrink-0">
-              <p className="text-[11px] font-bold text-muted uppercase tracking-[0.15em] mb-4">Categories</p>
-              <nav className="flex flex-row lg:flex-col gap-1.5 flex-wrap">
+        {/* Breadcrumb */}
+        <nav className="flex items-center gap-2 mb-8 text-[11px] font-medium uppercase tracking-[0.12em]">
+          <TransitionLink href="/" className="text-muted hover:text-forest transition-colors">Home</TransitionLink>
+          <span className="text-border">/</span>
+          <TransitionLink href="/products" className={activeCategory ? "text-muted hover:text-forest transition-colors" : "text-forest"}>Products</TransitionLink>
+          {activeCategory && (
+            <>
+              <span className="text-border">/</span>
+              <span className="text-forest">{activeCategory.label}</span>
+            </>
+          )}
+        </nav>
+
+        <div className="flex flex-col lg:flex-row gap-12">
+
+          {/* Sidebar */}
+          <aside className="lg:w-48 shrink-0">
+            <p className="text-[10px] font-bold text-subtle uppercase tracking-[0.18em] mb-3">Categories</p>
+            <nav className="flex flex-row lg:flex-col gap-1 flex-wrap">
+              <TransitionLink
+                href="/products"
+                className={`text-[13px] px-3 py-2 transition-colors duration-150 ${
+                  !category ? "text-forest font-semibold border-l-2 border-forest pl-3" : "text-muted hover:text-forest"
+                }`}
+              >
+                All Products
+              </TransitionLink>
+              {PRODUCT_CATEGORIES.map((cat) => (
                 <TransitionLink
-                  href="/products"
-                  className={`text-[13px] font-medium px-4 py-2.5 rounded-xl transition-all duration-200 ${
-                    !category ? "bg-forest text-ivory shadow-sm" : "text-ink hover:bg-white hover:text-forest hover:shadow-sm"
+                  key={cat.slug}
+                  href={`/products?category=${cat.slug}`}
+                  className={`text-[13px] px-3 py-2 transition-colors duration-150 ${
+                    category === cat.slug ? "text-forest font-semibold border-l-2 border-forest pl-3" : "text-muted hover:text-forest"
                   }`}
                 >
-                  All Products
+                  {cat.label}
                 </TransitionLink>
-                {PRODUCT_CATEGORIES.map((cat) => (
+              ))}
+            </nav>
+          </aside>
+
+          {/* Grid */}
+          <div className="flex-1">
+            <div className="flex items-baseline justify-between mb-8">
+              <h1 className="font-display text-[clamp(1.6rem,3vw,2.4rem)] text-charcoal tracking-[-0.02em] leading-none">
+                {activeCategory ? activeCategory.label : "All Products"}
+              </h1>
+              <span className="text-muted text-[12px]">{filtered.length} products</span>
+            </div>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-px bg-border">
+              {filtered.map((product) => {
+                const catLabel = PRODUCT_CATEGORIES.find((c) => c.slug === product.category)?.label;
+                return (
                   <TransitionLink
-                    key={cat.slug}
-                    href={`/products?category=${cat.slug}`}
-                    className={`text-[13px] font-medium px-4 py-2.5 rounded-xl transition-all duration-200 ${
-                      category === cat.slug ? "bg-forest text-ivory shadow-sm" : "text-ink hover:bg-white hover:text-forest hover:shadow-sm"
-                    }`}
+                    key={product.slug}
+                    href={`/products/${product.slug}`}
+                    className="group bg-white hover:bg-forest-mist transition-colors duration-200 p-6 flex flex-col gap-4"
                   >
-                    {cat.label}
+                    <div className="flex items-start justify-between">
+                      <span className="text-[10px] font-bold text-brass/70 uppercase tracking-[0.16em]">{catLabel}</span>
+                      <svg className="w-4 h-4 text-subtle group-hover:text-forest -rotate-45 group-hover:rotate-0 transition-all duration-300" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                        <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                      </svg>
+                    </div>
+                    <div>
+                      <h3 className="font-heading font-semibold text-charcoal text-[15px] group-hover:text-forest transition-colors duration-200 mb-2 leading-snug">
+                        {product.name}
+                      </h3>
+                      <p className="text-muted text-[12px] leading-relaxed">{product.shortDesc}</p>
+                    </div>
                   </TransitionLink>
-                ))}
-              </nav>
-            </aside>
-
-            {/* Grid */}
-            <div className="flex-1">
-              <p className="text-muted text-[13px] mb-8">
-                <span className="font-semibold text-charcoal">{filtered.length}</span> product{filtered.length !== 1 ? "s" : ""}
-                {activeCategory ? ` in ${activeCategory.label}` : ""}
-              </p>
-
-              <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-5">
-                {filtered.map((product) => {
-                  const catLabel = PRODUCT_CATEGORIES.find((c) => c.slug === product.category)?.label;
-                  return (
-                    <TransitionLink
-                      key={product.slug}
-                      href={`/products/${product.slug}`}
-                      className="group block bg-white rounded-2xl overflow-hidden border border-border hover:border-forest/20 hover:shadow-xl hover:shadow-forest/8 transition-all duration-400 hover:-translate-y-1"
-                    >
-                      <div className="aspect-[16/10] bg-gradient-to-br from-forest/6 to-forest/12 flex items-center justify-center relative overflow-hidden">
-                        <div className="w-14 h-14 rounded-2xl bg-white/60 backdrop-blur-sm flex items-center justify-center group-hover:scale-110 transition-transform duration-500 shadow-sm">
-                          <svg className="w-7 h-7 text-forest/50" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={1.5}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M9 12.75L11.25 15 15 9.75m-3-7.036A11.959 11.959 0 013.598 6 11.99 11.99 0 003 9.749c0 5.592 3.824 10.29 9 11.623 5.176-1.332 9-6.03 9-11.622 0-1.31-.21-2.571-.598-3.751h-.152c-3.196 0-6.1-1.248-8.25-3.285z" />
-                          </svg>
-                        </div>
-                        <span className="absolute top-3 left-3 text-[10px] font-semibold text-forest/70 bg-white/80 backdrop-blur-sm px-2.5 py-1 rounded-full">
-                          {catLabel}
-                        </span>
-                      </div>
-                      <div className="p-5">
-                        <h3 className="font-heading font-semibold text-charcoal text-[15px] group-hover:text-forest transition-colors duration-200 mb-2">
-                          {product.name}
-                        </h3>
-                        <p className="text-muted text-[13px] leading-relaxed mb-4">{product.shortDesc}</p>
-                        <span className="text-forest text-[13px] font-semibold flex items-center gap-1.5 group-hover:gap-3 transition-all duration-200">
-                          View details
-                          <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
-                            <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
-                          </svg>
-                        </span>
-                      </div>
-                    </TransitionLink>
-                  );
-                })}
-              </div>
+                );
+              })}
             </div>
           </div>
         </div>
-      </section>
-    </>
+      </div>
+    </section>
   );
 }

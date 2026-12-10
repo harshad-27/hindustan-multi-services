@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
+import { TransitionLink } from "@/components/transitions/transition-link";
 import { siteConfig } from "@/config/site";
 
 export const metadata: Metadata = {
@@ -10,16 +10,15 @@ export const metadata: Metadata = {
 export default function SiteVisitPolicyPage() {
   return (
     <>
-      <section className="bg-forest py-16">
-        <div className="container-site">
-          <nav className="text-ivory/60 text-sm mb-4 flex items-center gap-2">
-            <Link href="/" className="hover:text-ivory transition-colors">Home</Link>
-            <span>/</span>
-            <span className="text-ivory">Site Visit Policy</span>
+      <div className="border-b border-border bg-white">
+        <div className="container-site py-4">
+          <nav className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em]">
+            <TransitionLink href="/" className="text-muted hover:text-forest transition-colors">Home</TransitionLink>
+            <span className="text-border">/</span>
+            <span className="text-forest">Site Visit Policy</span>
           </nav>
-          <h1 className="font-heading font-bold text-3xl text-ivory">Site Visit Policy</h1>
         </div>
-      </section>
+      </div>
 
       <section className="section-padding bg-ivory">
         <div className="container-site">

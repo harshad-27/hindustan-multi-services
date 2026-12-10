@@ -1,8 +1,6 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Shield, ArrowRight } from "lucide-react";
+import { TransitionLink } from "@/components/transitions/transition-link";
 import { siteConfig } from "@/config/site";
-import { PageHeader } from "@/components/layout/page-header";
 
 export const metadata: Metadata = {
   title: "Projects",
@@ -11,31 +9,29 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <>
-      <PageHeader
-        crumbs={[{ label: "Home", href: "/" }, { label: "Projects" }]}
-        title="Our Projects"
-      />
-
-      <section className="section-padding bg-ivory">
-        <div className="container-site">
-          <div className="text-center py-20">
-            <Shield className="w-12 h-12 text-forest/20 mx-auto mb-4" />
-            <h2 className="font-heading font-semibold text-xl text-charcoal mb-2">
-              Projects Coming Soon
-            </h2>
-            <p className="text-muted mb-6">
-              We are adding our installation gallery. Check back soon.
-            </p>
-            <Link
-              href="/contact"
-              className="inline-flex items-center gap-2 text-forest font-medium hover:underline"
-            >
-              Contact us to see samples <ArrowRight className="w-4 h-4" />
-            </Link>
-          </div>
+    <div className="bg-ivory min-h-screen">
+      <div className="border-b border-border bg-white">
+        <div className="container-site py-4">
+          <nav className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em]">
+            <TransitionLink href="/" className="text-muted hover:text-forest transition-colors">Home</TransitionLink>
+            <span className="text-border">/</span>
+            <span className="text-forest">Projects</span>
+          </nav>
         </div>
-      </section>
-    </>
+      </div>
+
+      <div className="container-site py-16">
+        <h1 className="font-display text-[clamp(1.8rem,3.5vw,2.8rem)] text-charcoal tracking-[-0.02em] mb-12">Our Projects</h1>
+        <div className="border-t border-border pt-16 text-center">
+          <p className="text-muted text-[14px] mb-6">Installation gallery coming soon.</p>
+          <TransitionLink href="/contact" className="text-[12px] font-bold text-forest uppercase tracking-[0.12em] inline-flex items-center gap-2 hover:opacity-60 transition-opacity">
+            Contact us to see samples
+            <svg className="w-3.5 h-3.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2.5}>
+              <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </TransitionLink>
+        </div>
+      </div>
+    </div>
   );
 }

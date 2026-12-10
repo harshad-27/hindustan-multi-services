@@ -4,9 +4,7 @@ import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { TransitionLink } from "@/components/transitions/transition-link";
-import { usePageEnter } from "@/hooks/use-page-enter";
 import { siteConfig } from "@/config/site";
-import { PageHeader } from "@/components/layout/page-header";
 
 const values = [
   { num: "01", title: "Quality",  desc: "Premium materials and strict quality standards at our Pune manufacturing facility." },
@@ -46,10 +44,15 @@ export default function AboutPage() {
 
   return (
     <>
-      <PageHeader
-        crumbs={[{ label: "Home", href: "/" }, { label: "About Us" }]}
-        title={<>Built on Quality, <em className="text-brass not-italic">Safety &amp; Service</em></>}
-      />
+      <div className="border-b border-border bg-white">
+        <div className="container-site py-4">
+          <nav className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em]">
+            <TransitionLink href="/" className="text-muted hover:text-forest transition-colors">Home</TransitionLink>
+            <span className="text-border">/</span>
+            <span className="text-forest">About Us</span>
+          </nav>
+        </div>
+      </div>
 
       {/* Story */}
       <section ref={storyRef} className="section-padding bg-ivory">

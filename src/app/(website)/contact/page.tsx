@@ -3,9 +3,7 @@
 import { useEffect, useRef } from "react";
 import { gsap } from "gsap";
 import { TransitionLink } from "@/components/transitions/transition-link";
-import { usePageEnter } from "@/hooks/use-page-enter";
 import { siteConfig } from "@/config/site";
-import { PageHeader } from "@/components/layout/page-header";
 
 export default function ContactPage() {
   const bodyRef = useRef<HTMLElement>(null);
@@ -25,10 +23,15 @@ export default function ContactPage() {
 
   return (
     <>
-      <PageHeader
-        crumbs={[{ label: "Home", href: "/" }, { label: "Contact" }]}
-        title={<>Let&apos;s talk about <em className="text-brass not-italic">your home</em></>}
-      />
+      <div className="border-b border-border bg-white">
+        <div className="container-site py-4">
+          <nav className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em]">
+            <TransitionLink href="/" className="text-muted hover:text-forest transition-colors">Home</TransitionLink>
+            <span className="text-border">/</span>
+            <span className="text-forest">Contact</span>
+          </nav>
+        </div>
+      </div>
 
       <section ref={bodyRef} className="section-padding bg-ivory">
         <div className="container-site">

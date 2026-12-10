@@ -152,26 +152,18 @@ export default async function ProductDetailPage({
           { name: product.name, url: `${siteConfig.url}/products/${slug}` },
         ]}
       />
-      {/* Breadcrumb + Header */}
-      <section className="bg-forest py-14">
-        <div className="container-site">
-          <nav className="text-ivory/60 text-sm mb-4 flex items-center gap-2 flex-wrap">
-            <Link href="/" className="hover:text-ivory transition-colors">Home</Link>
-            <span>/</span>
-            <Link href="/products" className="hover:text-ivory transition-colors">Products</Link>
-            <span>/</span>
-            <span className="text-ivory">{product.name}</span>
+      {/* Breadcrumb */}
+      <div className="border-b border-border bg-white">
+        <div className="container-site py-4">
+          <nav className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em]">
+            <Link href="/" className="text-muted hover:text-forest transition-colors">Home</Link>
+            <span className="text-border">/</span>
+            <Link href="/products" className="text-muted hover:text-forest transition-colors">Products</Link>
+            <span className="text-border">/</span>
+            <span className="text-forest">{product.name}</span>
           </nav>
-          <div className="flex items-center gap-2 mb-3">
-            <span className="text-xs text-brass font-medium uppercase tracking-widest bg-brass/20 px-2.5 py-1 rounded-full">
-              {category?.label}
-            </span>
-          </div>
-          <h1 className="font-heading font-bold text-3xl md:text-4xl text-ivory">
-            {product.name}
-          </h1>
         </div>
-      </section>
+      </div>
 
       {/* Main Content */}
       <section className="section-padding bg-ivory">
