@@ -3,6 +3,7 @@
 import { useEffect, useRef, useCallback } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 // ── Module-level navigate ref ─────────────────────────────────────────────────
 // Any component calls navigate(href) — overlay plays exit, then router.push
@@ -70,6 +71,8 @@ export function PageTransitionOverlay() {
         duration: 0.4,
         ease: "power3.inOut",
         onComplete: () => {
+          // Kill all ScrollTriggers before navigating — prevents firing on unmounted elements
+          ScrollTrigger.getAll().forEach((st) => st.kill());
           router.push(href);
         },
       }

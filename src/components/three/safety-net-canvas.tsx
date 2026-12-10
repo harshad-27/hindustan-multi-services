@@ -183,7 +183,10 @@ export function SafetyNetCanvas() {
       renderer.dispose();
       lineGeo.dispose(); lineMat.dispose();
       dotGeo.dispose();  dotMat.dispose();
-      mount.innerHTML = "";
+      // Guard: only clear if canvas is still a child (avoids removeChild crash on nav)
+      if (mount.contains(renderer.domElement)) {
+        mount.removeChild(renderer.domElement);
+      }
     };
   }, []);
 
