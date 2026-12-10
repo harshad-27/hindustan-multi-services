@@ -15,7 +15,7 @@ export default function TermsPage() {
           <nav className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em]">
             <TransitionLink href="/" className="text-muted hover:text-forest transition-colors">Home</TransitionLink>
             <span className="text-border">/</span>
-            <span className="text-forest">Terms & Conditions</span>
+            <span className="text-forest">Terms &amp; Conditions</span>
           </nav>
         </div>
       </div>

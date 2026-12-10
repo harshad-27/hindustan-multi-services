@@ -21,7 +21,7 @@ export default function BlogPage() {
       </div>
 
       <div className="container-site py-16">
-        <h1 className="font-display text-[clamp(1.8rem,3.5vw,2.8rem)] text-charcoal tracking-[-0.02em] mb-12">Blog & Insights</h1>
+        <h1 className="font-display text-[clamp(1.8rem,3.5vw,2.8rem)] text-charcoal tracking-[-0.02em] mb-12">Blog &amp; Insights</h1>
         <div className="border-t border-border pt-16 text-center">
           <p className="text-muted text-[14px] mb-6">Articles and guides coming soon.</p>
           <TransitionLink href="/contact" className="text-[12px] font-bold text-forest uppercase tracking-[0.12em] inline-flex items-center gap-2 hover:opacity-60 transition-opacity">

@@ -15,10 +15,17 @@ export function Footer() {
 
   useEffect(() => {
     const ctx = gsap.context(() => {
-      gsap.fromTo(".footer-col", { opacity: 0, y: 30 }, {
+      const cols = footerRef.current?.querySelectorAll<HTMLElement>(".footer-col");
+      if (!cols?.length) return;
+      gsap.set(cols, { opacity: 0, y: 30 });
+      gsap.to(cols, {
         opacity: 1, y: 0, duration: 0.7, ease: "power3.out",
         stagger: 0.1,
-        scrollTrigger: { trigger: footerRef.current, start: "top 90%", once: true },
+        scrollTrigger: {
+          trigger: footerRef.current,
+          start: "top 95%",
+          once: true,
+        },
       });
     }, footerRef);
     return () => ctx.revert();
@@ -33,7 +40,7 @@ export function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr] gap-10 lg:gap-8">
 
           {/* Brand */}
-          <div className="footer-col opacity-0">
+          <div className="footer-col">
             <TransitionLink href="/" className="flex items-center gap-3 mb-6 group w-fit">
               <div className="w-9 h-9 bg-brass rounded-xl flex items-center justify-center">
                 <span className="font-display font-black text-charcoal text-base leading-none">H</span>
@@ -74,7 +81,7 @@ export function Footer() {
           </div>
 
           {/* Products */}
-          <div className="footer-col opacity-0">
+          <div className="footer-col">
             <h3 className="font-heading font-semibold text-ivory text-[12px] uppercase tracking-[0.12em] mb-5">Products</h3>
             <ul className="flex flex-col gap-2.5">
               {footerProducts.map((p) => (
@@ -93,7 +100,7 @@ export function Footer() {
           </div>
 
           {/* Company */}
-          <div className="footer-col opacity-0">
+          <div className="footer-col">
             <h3 className="font-heading font-semibold text-ivory text-[12px] uppercase tracking-[0.12em] mb-5">Company</h3>
             <ul className="flex flex-col gap-2.5">
               {[
@@ -113,7 +120,7 @@ export function Footer() {
           </div>
 
           {/* Areas + CTA */}
-          <div className="footer-col opacity-0">
+          <div className="footer-col">
             <h3 className="font-heading font-semibold text-ivory text-[12px] uppercase tracking-[0.12em] mb-5">Service Areas</h3>
             <ul className="flex flex-col gap-2.5 mb-7">
               {siteConfig.serviceAreas.map((area) => (

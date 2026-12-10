@@ -17,14 +17,14 @@ export default function DealersBuildersPage() {
           <nav className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.12em]">
             <TransitionLink href="/" className="text-muted hover:text-forest transition-colors">Home</TransitionLink>
             <span className="text-border">/</span>
-            <span className="text-forest">Dealers & Builders</span>
+            <span className="text-forest">Dealers &amp; Builders</span>
           </nav>
         </div>
       </div>
 
       <div className="container-site py-12">
         <div className="max-w-2xl mx-auto">
-          <h1 className="font-display text-[clamp(1.8rem,3.5vw,2.8rem)] text-charcoal tracking-[-0.02em] mb-3">Dealers & Builders Enquiry</h1>
+          <h1 className="font-display text-[clamp(1.8rem,3.5vw,2.8rem)] text-charcoal tracking-[-0.02em] mb-3">Dealers &amp; Builders Enquiry</h1>
           <p className="text-muted text-[14px] leading-relaxed mb-8">Partner with us for bulk supply and installation. Wholesale rates shared after discussion.</p>
           <DealerForm />
         </div>
