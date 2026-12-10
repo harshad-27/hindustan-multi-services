@@ -134,12 +134,12 @@ export function Header() {
                           </svg>
                         </TransitionLink>
                         <div className="h-px bg-border/60 mx-4 my-2" />
-                        <div className="grid grid-cols-2 gap-0.5 px-2">
+                        <div className="flex flex-col px-2">
                           {PRODUCT_CATEGORIES.map((cat) => (
                             <TransitionLink
                               key={cat.slug}
                               href={`/products?category=${cat.slug}`}
-                              className="px-3 py-2.5 text-[12px] text-ink hover:text-forest hover:bg-forest-mist transition-colors leading-snug"
+                              className="px-3 py-2 text-[12px] text-ink hover:text-forest hover:bg-forest-mist transition-colors leading-snug"
                             >
                               {cat.label}
                             </TransitionLink>
