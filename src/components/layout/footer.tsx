@@ -17,15 +17,11 @@ export function Footer() {
     const ctx = gsap.context(() => {
       const cols = footerRef.current?.querySelectorAll<HTMLElement>(".footer-col");
       if (!cols?.length) return;
-      gsap.set(cols, { opacity: 0, y: 30 });
-      gsap.to(cols, {
-        opacity: 1, y: 0, duration: 0.7, ease: "power3.out",
-        stagger: 0.1,
-        scrollTrigger: {
-          trigger: footerRef.current,
-          start: "top 95%",
-          once: true,
-        },
+      gsap.set(cols, { opacity: 1 });
+      gsap.from(cols, {
+        opacity: 0, y: 20, duration: 0.6, ease: "power3.out",
+        stagger: 0.08,
+        delay: 0.1,
       });
     }, footerRef);
     return () => ctx.revert();
