@@ -65,7 +65,7 @@ export default function AboutPage() {
               </h2>
               <div className="space-y-4 text-muted text-[14px] leading-relaxed">
                 <p>Hindustan Multi Services was established in 2016 with a clear mission: to provide modern, high-quality safety and space-saving solutions for homes and commercial spaces across Pune.</p>
-                <p>Operating from our manufacturing facility in Dhayari, Pune, we design and fabricate every product in-house — ensuring quality control at every step, from raw material to final installation.</p>
+                <p>Operating from our manufacturing facility in <a href={siteConfig.googleMapsUrl} target="_blank" rel="noopener noreferrer" className="text-forest font-medium underline underline-offset-2 hover:text-charcoal transition-colors duration-200">Dhayari, Pune</a>, we design and fabricate every product in-house — ensuring quality control at every step, from raw material to final installation.</p>
                 <p>Today, we serve customers across Pune, PCMC and Lonavala, offering Invisible Grills, Mosquito Mesh, Crystal Folding Doors, Blinds, Cloth Drying Systems and Safety Nets.</p>
               </div>
             </div>

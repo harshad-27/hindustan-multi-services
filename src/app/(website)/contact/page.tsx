@@ -80,19 +80,22 @@ export default function ContactPage() {
                 </div>
               </div>
 
-              <div data-card className="flex items-center gap-6 py-7">
+              <a href={siteConfig.googleMapsUrl} target="_blank" rel="noopener noreferrer" data-card className="group flex items-center gap-6 py-7 hover:pl-3 transition-all duration-300">
                 <div className="w-10 h-10 bg-forest/8 flex items-center justify-center shrink-0">
                   <svg className="w-4 h-4 text-forest" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                     <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
                     <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
                   </svg>
                 </div>
-                <div>
+                <div className="flex-1">
                   <p className="text-[10px] font-bold text-subtle uppercase tracking-[0.15em] mb-1">Location</p>
-                  <p className="font-heading font-semibold text-charcoal text-[14px]">Dhayari, Pune, Maharashtra</p>
-                  <p className="text-muted text-[12px]">Exact address on confirmation</p>
+                  <p className="font-heading font-semibold text-charcoal text-[14px] group-hover:text-forest transition-colors duration-200">Dhayari, Pune, Maharashtra</p>
+                  <p className="text-muted text-[12px]">View on Google Maps</p>
                 </div>
-              </div>
+                <svg className="w-4 h-4 text-subtle group-hover:text-forest group-hover:translate-x-1 transition-all duration-200" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
+                  <path strokeLinecap="round" strokeLinejoin="round" d="M9 5l7 7-7 7" />
+                </svg>
+              </a>
             </div>
 
             <div>

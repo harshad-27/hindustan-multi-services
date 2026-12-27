@@ -8,6 +8,7 @@ export const siteConfig = {
   phoneDisplay: "+91 84466 88226",
   whatsapp: "918446688226",
   email: "",
+  googleMapsUrl: "https://maps.app.goo.gl/49ugVJyMsFzPXwhw7",
   address: {
     area: "Dhayari",
     city: "Pune",

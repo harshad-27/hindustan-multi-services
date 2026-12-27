@@ -7,6 +7,7 @@ export function LocalBusinessSchema() {
     name: siteConfig.name,
     description: siteConfig.description,
     url: siteConfig.url,
+    hasMap: siteConfig.googleMapsUrl,
     telephone: siteConfig.phone,
     foundingDate: String(siteConfig.established),
     address: {

@@ -66,13 +66,17 @@ export function Footer() {
                 </svg>
                 WhatsApp Us
               </a>
-              <div className="flex items-start gap-2.5 text-[13px] text-ivory/50">
+              <a
+                href={siteConfig.googleMapsUrl}
+                target="_blank" rel="noopener noreferrer"
+                className="flex items-start gap-2.5 text-[13px] text-ivory/50 hover:text-brass transition-colors duration-200 w-fit"
+              >
                 <svg className="w-3.5 h-3.5 shrink-0 mt-0.5" fill="none" viewBox="0 0 24 24" stroke="currentColor" strokeWidth={2}>
                   <path strokeLinecap="round" strokeLinejoin="round" d="M15 10.5a3 3 0 11-6 0 3 3 0 016 0z" />
                   <path strokeLinecap="round" strokeLinejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1115 0z" />
                 </svg>
                 Dhayari, Pune, Maharashtra
-              </div>
+              </a>
             </div>
           </div>
 
